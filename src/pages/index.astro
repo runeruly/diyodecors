@@ -25,14 +25,14 @@ import { services } from '../data/services.js';
         <div class="floating-diyos"></div>
 
         <!-- Hero Slider Controls -->
-        <button class="hero-nav hero-prev" aria-label="Previous Slide"><i class="fas fa-chevron-left"></i></button>
-        <button class="hero-nav hero-next" aria-label="Next Slide"><i class="fas fa-chevron-right"></i></button>
-        <div class="hero-dots" role="tablist" aria-label="Hero slide navigation">
-            <span class="hero-dot active" data-index="0" role="tab" aria-label="Slide 1"></span>
-            <span class="hero-dot" data-index="1" role="tab" aria-label="Slide 2"></span>
-            <span class="hero-dot" data-index="2" role="tab" aria-label="Slide 3"></span>
-            <span class="hero-dot" data-index="3" role="tab" aria-label="Slide 4"></span>
-            <span class="hero-slide-counter" aria-live="polite">01 / 04</span>
+        <button type="button" class="hero-nav hero-prev" aria-label="Previous Slide"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+        <button type="button" class="hero-nav hero-next" aria-label="Next Slide"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+        <div class="hero-dots" role="group" aria-label="Hero slide navigation">
+            <button type="button" class="hero-dot active" data-index="0" aria-label="Slide 1" aria-current="true"></button>
+            <button type="button" class="hero-dot" data-index="1" aria-label="Slide 2" aria-current="false"></button>
+            <button type="button" class="hero-dot" data-index="2" aria-label="Slide 3" aria-current="false"></button>
+            <button type="button" class="hero-dot" data-index="3" aria-label="Slide 4" aria-current="false"></button>
+            <span class="hero-slide-counter" aria-hidden="true">01 / 04</span>
         </div>
 
         <div class="hero-content">
@@ -66,22 +66,22 @@ import { services } from '../data/services.js';
             
             <div class="prestige-pillars">
                 <div class="prestige-pillar">
-                    <div class="pillar-icon"><i class="fas fa-gem"></i></div>
+                    <div class="pillar-icon"><i class="fas fa-gem" aria-hidden="true"></i></div>
                     <h4>100% Bespoke</h4>
                     <span>Custom-tailored palettes &amp; concepts</span>
                 </div>
                 <div class="prestige-pillar">
-                    <div class="pillar-icon"><i class="fas fa-om"></i></div>
+                    <div class="pillar-icon"><i class="fas fa-om" aria-hidden="true"></i></div>
                     <h4>Cultural &amp; Modern</h4>
                     <span>Authentic heritage meets luxury</span>
                 </div>
                 <div class="prestige-pillar">
-                    <div class="pillar-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+                    <div class="pillar-icon"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></div>
                     <h4>Full-Service Setup</h4>
                     <span>Stress-free delivery &amp; teardown</span>
                 </div>
                 <div class="prestige-pillar">
-                    <div class="pillar-icon"><i class="fas fa-location-dot"></i></div>
+                    <div class="pillar-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
                     <h4>DMV Specialists</h4>
                     <span>Serving Washington DC, MD &amp; VA</span>
                 </div>
@@ -98,19 +98,19 @@ import { services } from '../data/services.js';
             <h2>Our <span class="text-gold editorial-italic">Expertise</span></h2>
             <p>From grand celebrations to intimate traditional ceremonies, we provide bespoke decoration services
                 tailored to your vision.</p>
-            <div class="services-filters" role="tablist" aria-label="Filter services by category">
-                <button class="service-filter-btn active" data-service-filter="all" role="tab" aria-selected="true">All Services</button>
-                <button class="service-filter-btn" data-service-filter="traditional" role="tab" aria-selected="false">Sacred &amp; Traditional</button>
-                <button class="service-filter-btn" data-service-filter="weddings" role="tab" aria-selected="false">Weddings &amp; Milestones</button>
-                <button class="service-filter-btn" data-service-filter="modern" role="tab" aria-selected="false">Modern Celebrations</button>
+            <div class="services-filters" role="group" aria-label="Filter services by category">
+                <button type="button" class="service-filter-btn active" data-service-filter="all" aria-pressed="true">All Services</button>
+                <button type="button" class="service-filter-btn" data-service-filter="traditional" aria-pressed="false">Sacred &amp; Traditional</button>
+                <button type="button" class="service-filter-btn" data-service-filter="weddings" aria-pressed="false">Weddings &amp; Milestones</button>
+                <button type="button" class="service-filter-btn" data-service-filter="modern" aria-pressed="false">Modern Celebrations</button>
             </div>
-            <p class="mobile-swipe-hint"><i class="fa-solid fa-hand-pointer"></i> Swipe sideways to explore our services <i class="fa-solid fa-arrow-right-long"></i></p>
+            <p class="mobile-swipe-hint"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Swipe sideways to explore our services <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></p>
         </div>
 
         <div class="services-carousel-wrapper">
-            <button class="services-nav services-prev" aria-label="Previous Service"><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="services-nav services-prev" aria-label="Previous Service"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
             
-            <div class="services-grid">
+            <div class="services-grid" role="region" aria-label="Services showcase" tabindex="0">
                 {services.map((svc) => (
                     <div class="service-card spotlight-card" data-service-category={svc.category}>
                         <div class="service-img">
@@ -118,12 +118,12 @@ import { services } from '../data/services.js';
                         </div>
                         <div class="service-content">
                             <div class="service-icon">
-                                {svc.icons.map((ic) => <i class={ic}></i>)}
+                                {svc.icons.map((ic) => <i class={ic} aria-hidden="true"></i>)}
                             </div>
                             <h3>{svc.cardTitle}</h3>
                             <p>{svc.cardDesc}</p>
                             <div class="service-actions">
-                                <a href={svc.slug} class="service-link">Explore Details <i class="fa-solid fa-arrow-right-long"></i></a>
+                                <a href={svc.slug} class="service-link">Explore Details <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
                                 <a href={`contact?service=${svc.slug}`} class="service-inquire-btn">Inquire</a>
                             </div>
                         </div>
@@ -131,9 +131,9 @@ import { services } from '../data/services.js';
                 ))}
             </div>
 
-            <button class="services-nav services-next" aria-label="Next Service"><i class="fas fa-chevron-right"></i></button>
+            <button type="button" class="services-nav services-next" aria-label="Next Service"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
         </div>
-        <div class="services-dots"></div>
+        <div class="services-dots" role="group" aria-label="Service carousel pagination"></div>
     </section>
 
     <!-- Featured Creations + Interactive Stage Hotspot Showcase -->
@@ -149,25 +149,25 @@ import { services } from '../data/services.js';
         <div class="how-steps">
             <div class="how-step spotlight-card reveal-up">
                 <span class="how-step-num">1</span>
-                <div class="how-step-icon"><i class="fa-solid fa-comments"></i></div>
+                <div class="how-step-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></div>
                 <h3>Reach Out</h3>
                 <p>Send us an inquiry or message on WhatsApp with your event type, date, and vision.</p>
             </div>
             <div class="how-step spotlight-card reveal-up">
                 <span class="how-step-num">2</span>
-                <div class="how-step-icon"><i class="fa-solid fa-handshake"></i></div>
+                <div class="how-step-icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i></div>
                 <h3>Free Consultation</h3>
                 <p>We discuss your theme, colors, and layout, and check availability within 24 hours.</p>
             </div>
             <div class="how-step spotlight-card reveal-up">
                 <span class="how-step-num">3</span>
-                <div class="how-step-icon"><i class="fa-solid fa-file-signature"></i></div>
+                <div class="how-step-icon"><i class="fa-solid fa-file-signature" aria-hidden="true"></i></div>
                 <h3>Custom Proposal</h3>
                 <p>Receive a tailored design and quote, then lock in your date with a small deposit.</p>
             </div>
             <div class="how-step spotlight-card reveal-up">
                 <span class="how-step-num">4</span>
-                <div class="how-step-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <div class="how-step-icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></div>
                 <h3>We Set Up</h3>
                 <p>Our team transforms your venue on the day, so you simply enjoy every magical moment.</p>
             </div>

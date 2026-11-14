@@ -61,14 +61,37 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Mobile Menu Toggle
+    // Mobile Menu Toggle & Drawer Accessibility
     const mobileBtn = document.querySelector('.mobile-menu-btn');
     const nav = document.querySelector('nav ul');
-    
-    const closeMobileMenu = () => {
+    const mainEl = document.querySelector('main');
+    const footerEl = document.querySelector('footer');
+    const contactBarEl = document.querySelector('.mobile-contact-bar');
+    const mobileNavMq = window.matchMedia('(max-width: 768px)');
+
+    const syncMobileNavState = (isOpen) => {
+        const isMobile = mobileNavMq.matches;
+        if (nav) {
+            nav.inert = isMobile ? !isOpen : false;
+        }
+        const inertOutside = isMobile && isOpen;
+        [mainEl, footerEl, contactBarEl].forEach((el) => {
+            if (el) el.inert = inertOutside;
+        });
+        document.documentElement.classList.toggle('mobile-nav-open', inertOutside);
+        if (lenis) {
+            if (inertOutside) {
+                lenis.stop();
+            } else {
+                lenis.start();
+            }
+        }
+    };
+
+    const closeMobileMenu = (restoreFocus = false) => {
         if (!nav || !nav.classList.contains('active')) return;
         nav.classList.remove('active');
-        document.body.style.overflow = '';
+        syncMobileNavState(false);
         if (mobileBtn) {
             mobileBtn.setAttribute('aria-expanded', 'false');
             const icon = mobileBtn.querySelector('i');
@@ -76,14 +99,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 icon.classList.remove('fa-times');
                 icon.classList.add('fa-bars');
             }
+            if (restoreFocus) {
+                mobileBtn.focus();
+            }
         }
     };
+
+    syncMobileNavState(false);
+    mobileNavMq.addEventListener('change', () => {
+        if (!mobileNavMq.matches) {
+            closeMobileMenu(false);
+        }
+        syncMobileNavState(false);
+    });
 
     if (mobileBtn && nav) {
         mobileBtn.addEventListener('click', () => {
             const isActive = nav.classList.toggle('active');
-            document.body.style.overflow = isActive ? 'hidden' : '';
             mobileBtn.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+            syncMobileNavState(isActive);
             const icon = mobileBtn.querySelector('i');
             if (icon) {
                 if (isActive) {
@@ -94,13 +128,23 @@ document.addEventListener('DOMContentLoaded', () => {
                     icon.classList.add('fa-bars');
                 }
             }
+            if (isActive) {
+                const firstLink = nav.querySelector('a');
+                if (firstLink) firstLink.focus();
+            }
         });
     }
 
-    // Close mobile menu when clicking outside
+    // Close mobile menu when clicking outside or pressing Escape
     document.addEventListener('click', (e) => {
         if (nav && nav.classList.contains('active') && mobileBtn && !e.target.closest('nav') && !e.target.closest('.mobile-menu-btn')) {
-            closeMobileMenu();
+            closeMobileMenu(false);
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav && nav.classList.contains('active')) {
+            closeMobileMenu(true);
         }
     });
 
@@ -168,59 +212,117 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Constrain Event Date Picker to Future Dates
+    // Constrain Event Date Picker to Future Dates (Location-Agnostic Local Calendar Date)
+    const getLocalTodayIso = () => {
+        if (typeof Temporal !== 'undefined' && Temporal.Now && typeof Temporal.Now.plainDateISO === 'function') {
+            return Temporal.Now.plainDateISO().toString();
+        }
+        const now = new Date();
+        const year = String(now.getFullYear());
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    };
+
     const dateInput = document.getElementById('date');
     if (dateInput) {
-        const today = new Date().toISOString().split('T')[0];
-        dateInput.min = today;
+        dateInput.min = getLocalTodayIso();
     }
 
-    // Contact Form Submission (Web3Forms)
+    // Contact Form Submission (Web3Forms) & Post-Interaction Validation
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
+        const formStatus = document.getElementById('formStatus');
+        const supportsUserInvalid = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('selector(:user-invalid)');
+        const formControls = contactForm.querySelectorAll('.form-control');
+
+        const syncFieldValidity = (field) => {
+            const valid = field.checkValidity();
+            field.setAttribute('aria-invalid', valid ? 'false' : 'true');
+            if (!supportsUserInvalid) {
+                field.classList.toggle('user-invalid-fallback', !valid);
+                field.classList.toggle('user-valid-fallback', valid && Boolean(field.value));
+            }
+        };
+
+        formControls.forEach((field) => {
+            field.addEventListener('blur', () => {
+                field.dataset.interacted = 'true';
+                syncFieldValidity(field);
+            });
+            field.addEventListener('input', () => {
+                if (field.dataset.interacted === 'true') {
+                    syncFieldValidity(field);
+                }
+            });
+            field.addEventListener('change', () => {
+                field.dataset.interacted = 'true';
+                syncFieldValidity(field);
+            });
+        });
+
+        contactForm.addEventListener('invalid', (e) => {
+            const field = e.target;
+            if (field && field.classList && field.classList.contains('form-control')) {
+                field.dataset.interacted = 'true';
+                syncFieldValidity(field);
+            }
+        }, true);
+
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
             const btn = contactForm.querySelector('button[type="submit"]');
-            const originalText = btn ? btn.textContent : 'Send Inquiry';
-            
+            const originalHtml = btn ? btn.innerHTML : 'Send Inquiry';
+
             if (btn) {
-                btn.innerHTML = '<span class="spinner"></span> Sending...';
+                btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Sending...';
                 btn.disabled = true;
             }
-            
+            if (formStatus) {
+                formStatus.textContent = 'Sending your inquiry...';
+            }
+
             const formData = new FormData(contactForm);
- 
+
             const resetButton = () => {
                 setTimeout(() => {
                     if (btn) {
-                        btn.textContent = originalText;
+                        btn.innerHTML = originalHtml;
                         btn.disabled = false;
                         btn.style.background = '';
                     }
                 }, 4000);
             };
- 
+
             try {
                 const response = await fetch('https://api.web3forms.com/submit', {
                     method: 'POST',
                     body: formData
                 });
-                
+
                 const data = await response.json();
-                
+
                 if (data.success) {
                     if (btn) {
                         btn.textContent = 'Message Sent!';
                         btn.style.background = '#28a745';
                     }
+                    if (formStatus) {
+                        formStatus.textContent = 'Message sent successfully.';
+                    }
                     contactForm.reset();
-                    
+                    formControls.forEach((field) => {
+                        delete field.dataset.interacted;
+                        field.removeAttribute('aria-invalid');
+                        field.classList.remove('user-invalid-fallback', 'user-valid-fallback');
+                    });
+
                     // Transition form to success message
                     setTimeout(() => {
                         contactForm.style.transition = 'opacity 0.4s ease';
                         contactForm.style.opacity = '0';
-                        
+
                         setTimeout(() => {
                             contactForm.style.display = 'none';
                             const successMsg = document.getElementById('formSuccess');
@@ -231,6 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 // Trigger reflow
                                 successMsg.offsetHeight;
                                 successMsg.style.opacity = '1';
+                                successMsg.focus();
                             }
                         }, 400);
                     }, 800);
@@ -239,12 +342,18 @@ document.addEventListener('DOMContentLoaded', () => {
                         btn.textContent = 'Error sending message.';
                         btn.style.background = '#dc3545';
                     }
+                    if (formStatus) {
+                        formStatus.textContent = 'Error sending message. Please try again.';
+                    }
                     resetButton();
                 }
             } catch (error) {
                 if (btn) {
                     btn.textContent = 'Network Error.';
                     btn.style.background = '#dc3545';
+                }
+                if (formStatus) {
+                    formStatus.textContent = 'Network error. Please check your connection and try again.';
                 }
                 resetButton();
             }
@@ -273,7 +382,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const setHeroSlide = (index) => {
             heroSlides.forEach(s => s.classList.remove('active'));
-            heroDots.forEach(d => d.classList.remove('active'));
+            heroDots.forEach(d => {
+                d.classList.remove('active');
+                d.setAttribute('aria-current', 'false');
+            });
 
             currentHeroSlide = (index + heroSlides.length) % heroSlides.length;
 
@@ -283,6 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
             heroSlides[currentHeroSlide].classList.add('active');
             if (heroDots[currentHeroSlide]) {
                 heroDots[currentHeroSlide].classList.add('active');
+                heroDots[currentHeroSlide].setAttribute('aria-current', 'true');
             }
             if (heroCounter) {
                 const currentStr = String(currentHeroSlide + 1).padStart(2, '0');
@@ -534,8 +647,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (filterBtns.length > 0 && portfolioCards.length > 0) {
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
+                filterBtns.forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-pressed', 'false');
+                });
                 btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
                 
                 const filter = btn.getAttribute('data-filter');
                 
@@ -554,7 +671,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Modal Lightbox Controller
+    // Native <dialog> Modal Lightbox Controller
     if (lightbox && portfolioCards.length > 0) {
         const lightboxImage = document.getElementById('lightboxImage');
         const lightboxTag = document.getElementById('lightboxTag');
@@ -562,7 +679,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const lightboxLocation = document.getElementById('lightboxLocation');
         const lightboxDesc = document.getElementById('lightboxDesc');
         const lightboxClose = lightbox.querySelector('.lightbox-close');
-        const lightboxOverlay = lightbox.querySelector('.lightbox-overlay');
         const lightboxPrev = lightbox.querySelector('.lightbox-prev');
         const lightboxNext = lightbox.querySelector('.lightbox-next');
         const lightboxBookBtn = document.getElementById('lightboxBookBtn');
@@ -587,11 +703,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
             currentLightboxIndex = cardIndex;
             const targetCard = visibleCards[currentLightboxIndex] || visibleCards[0];
+            const cardTitle = targetCard.getAttribute('data-title') || '';
 
-            if (lightboxImage) lightboxImage.src = targetCard.getAttribute('data-image') || '';
+            if (lightboxImage) {
+                lightboxImage.src = targetCard.getAttribute('data-image') || '';
+                lightboxImage.alt = cardTitle ? `${cardTitle} portfolio decoration` : 'Portfolio Image';
+            }
             if (lightboxTag) lightboxTag.textContent = targetCard.querySelector('.portfolio-tag')?.textContent || 'Event';
-            if (lightboxTitle) lightboxTitle.textContent = targetCard.getAttribute('data-title') || '';
-            if (lightboxLocation) lightboxLocation.innerHTML = `<i class="fas fa-map-marker-alt text-gold"></i> ${targetCard.getAttribute('data-location') || ''}`;
+            if (lightboxTitle) lightboxTitle.textContent = cardTitle;
+            if (lightboxLocation) {
+                lightboxLocation.textContent = '';
+                const pinIcon = document.createElement('i');
+                pinIcon.className = 'fas fa-map-marker-alt text-gold';
+                pinIcon.setAttribute('aria-hidden', 'true');
+                lightboxLocation.appendChild(pinIcon);
+                lightboxLocation.appendChild(document.createTextNode(` ${targetCard.getAttribute('data-location') || ''}`));
+            }
             if (lightboxDesc) lightboxDesc.textContent = targetCard.getAttribute('data-desc') || '';
 
             const category = targetCard.getAttribute('data-category') || '';
@@ -600,19 +727,37 @@ document.addEventListener('DOMContentLoaded', () => {
                 lightboxBookBtn.href = serviceParam ? `contact?service=${serviceParam}` : 'contact';
             }
 
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden';
-            if (lightboxClose) lightboxClose.focus();
+            const wasOpen = lightbox.open || lightbox.hasAttribute('open');
+            if (typeof lightbox.showModal === 'function') {
+                if (!lightbox.open) lightbox.showModal();
+            } else {
+                lightbox.setAttribute('open', '');
+            }
+            if (lenis) lenis.stop();
+            if (!wasOpen && lightboxClose) lightboxClose.focus();
         };
 
         const closeLightbox = () => {
-            lightbox.classList.remove('active');
-            document.body.style.overflow = '';
-            if (document.activeElement && lightbox.contains(document.activeElement)) {
-                const lastCard = visibleCards[currentLightboxIndex];
-                if (lastCard) lastCard.focus();
+            if (typeof lightbox.close === 'function' && lightbox.open) {
+                lightbox.close();
+            } else {
+                lightbox.removeAttribute('open');
+                if (lenis) lenis.start();
             }
         };
+
+        lightbox.addEventListener('close', () => {
+            if (lenis) lenis.start();
+        });
+
+        // Light-dismiss fallback for browsers without closedby="any" (e.g., Safari)
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox || !e.target.closest('.lightbox-content')) {
+                    closeLightbox();
+                }
+            });
+        }
 
         portfolioCards.forEach((card) => {
             card.addEventListener('click', () => {
@@ -630,7 +775,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-        if (lightboxOverlay) lightboxOverlay.addEventListener('click', closeLightbox);
 
         if (lightboxPrev) {
             lightboxPrev.addEventListener('click', (e) => {
@@ -651,10 +795,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         document.addEventListener('keydown', (e) => {
-            if (lightbox.classList.contains('active')) {
-                if (e.key === 'Escape') closeLightbox();
+            const isOpen = lightbox.open || lightbox.hasAttribute('open');
+            if (isOpen) {
                 if (e.key === 'ArrowRight' && lightboxNext) lightboxNext.click();
                 if (e.key === 'ArrowLeft' && lightboxPrev) lightboxPrev.click();
+                if (e.key === 'Escape' && typeof lightbox.showModal !== 'function') closeLightbox();
             }
         });
 
@@ -776,20 +921,36 @@ document.addEventListener('DOMContentLoaded', () => {
         const allServiceCards = Array.from(servicesGrid.querySelectorAll('.service-card'));
         const getVisibleServiceCards = () => allServiceCards.filter(card => !card.classList.contains('is-filtered-out'));
 
+        const syncActiveServiceDot = (targetCard) => {
+            if (!servicesDotsContainer || !targetCard) return;
+            const visibleCards = getVisibleServiceCards();
+            const targetIndex = visibleCards.indexOf(targetCard);
+            if (targetIndex < 0) return;
+            const dots = servicesDotsContainer.querySelectorAll('.services-dot');
+            dots.forEach((dot, idx) => {
+                const isActive = idx === targetIndex;
+                dot.classList.toggle('active', isActive);
+                dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+            });
+        };
+
         // Generate pagination dots for visible cards
         const renderServiceDots = () => {
             if (!servicesDotsContainer) return;
             const visibleCards = getVisibleServiceCards();
             servicesDotsContainer.innerHTML = '';
             visibleCards.forEach((card, idx) => {
-                const dot = document.createElement('span');
+                const dot = document.createElement('button');
+                dot.type = 'button';
                 dot.classList.add('services-dot');
                 if (idx === 0) dot.classList.add('active');
                 dot.setAttribute('data-index', idx);
+                dot.setAttribute('aria-current', idx === 0 ? 'true' : 'false');
                 dot.setAttribute('aria-label', `Go to service ${idx + 1}`);
                 servicesDotsContainer.appendChild(dot);
 
                 dot.addEventListener('click', () => {
+                    syncActiveServiceDot(card);
                     const targetLeft = card.offsetLeft - (servicesGrid.clientWidth - card.offsetWidth) / 2;
                     servicesGrid.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
                 });
@@ -804,10 +965,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 btn.addEventListener('click', () => {
                     serviceFilterBtns.forEach(b => {
                         b.classList.remove('active');
-                        b.setAttribute('aria-selected', 'false');
+                        b.setAttribute('aria-pressed', 'false');
                     });
                     btn.classList.add('active');
-                    btn.setAttribute('aria-selected', 'true');
+                    btn.setAttribute('aria-pressed', 'true');
 
                     const selectedCategory = btn.getAttribute('data-service-filter');
 
@@ -850,40 +1011,50 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Active dot sync on scroll
-        let isTicking = false;
-        servicesGrid.addEventListener('scroll', () => {
-            if (!isTicking) {
-                window.requestAnimationFrame(() => {
-                    const visibleCards = getVisibleServiceCards();
-                    if (servicesDotsContainer && visibleCards.length > 0) {
-                        const dots = servicesDotsContainer.querySelectorAll('.services-dot');
-                        const gridRect = servicesGrid.getBoundingClientRect();
-                        const gridCenter = gridRect.left + gridRect.width / 2;
+        // Active dot sync via native scrollsnapchange (with scroll+rAF fallback)
+        if ('onscrollsnapchange' in HTMLElement.prototype) {
+            servicesGrid.addEventListener('scrollsnapchange', (e) => {
+                if (e.snapTargetInline) {
+                    syncActiveServiceDot(e.snapTargetInline);
+                }
+            });
+        } else {
+            let isTicking = false;
+            servicesGrid.addEventListener('scroll', () => {
+                if (!isTicking) {
+                    window.requestAnimationFrame(() => {
+                        const visibleCards = getVisibleServiceCards();
+                        if (servicesDotsContainer && visibleCards.length > 0) {
+                            const dots = servicesDotsContainer.querySelectorAll('.services-dot');
+                            const gridRect = servicesGrid.getBoundingClientRect();
+                            const gridCenter = gridRect.left + gridRect.width / 2;
 
-                        let closestIndex = 0;
-                        let minDistance = Infinity;
+                            let closestIndex = 0;
+                            let minDistance = Infinity;
 
-                        visibleCards.forEach((card, idx) => {
-                            const cardRect = card.getBoundingClientRect();
-                            const cardCenter = cardRect.left + cardRect.width / 2;
-                            const distance = Math.abs(cardCenter - gridCenter);
+                            visibleCards.forEach((card, idx) => {
+                                const cardRect = card.getBoundingClientRect();
+                                const cardCenter = cardRect.left + cardRect.width / 2;
+                                const distance = Math.abs(cardCenter - gridCenter);
 
-                            if (distance < minDistance) {
-                                minDistance = distance;
-                                closestIndex = idx;
-                            }
-                        });
+                                if (distance < minDistance) {
+                                    minDistance = distance;
+                                    closestIndex = idx;
+                                }
+                            });
 
-                        dots.forEach((dot, idx) => {
-                            dot.classList.toggle('active', idx === closestIndex);
-                        });
-                    }
-                    isTicking = false;
-                });
-                isTicking = true;
-            }
-        }, { passive: true });
+                            dots.forEach((dot, idx) => {
+                                const isActive = idx === closestIndex;
+                                dot.classList.toggle('active', isActive);
+                                dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+                            });
+                        }
+                        isTicking = false;
+                    });
+                    isTicking = true;
+                }
+            }, { passive: true });
+        }
     }
 
     // ==========================================================================
@@ -902,6 +1073,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const isMatch = pill.getAttribute('data-hotspot-index') === indexStr;
                 pill.classList.toggle('active', isMatch);
                 pill.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+                pill.setAttribute('tabindex', isMatch ? '0' : '-1');
             });
             hotspotPanels.forEach((panel) => {
                 panel.classList.toggle('active', panel.getAttribute('data-hotspot-panel') === indexStr);
@@ -915,10 +1087,29 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        hotspotPills.forEach((pill) => {
+        const hotspotPillList = Array.from(hotspotPills);
+        hotspotPillList.forEach((pill, idx) => {
             pill.addEventListener('click', (e) => {
                 e.stopPropagation();
                 activateHotspot(pill.getAttribute('data-hotspot-index'));
+            });
+            pill.addEventListener('keydown', (e) => {
+                let targetIdx = null;
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    targetIdx = (idx + 1) % hotspotPillList.length;
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    targetIdx = (idx - 1 + hotspotPillList.length) % hotspotPillList.length;
+                } else if (e.key === 'Home') {
+                    targetIdx = 0;
+                } else if (e.key === 'End') {
+                    targetIdx = hotspotPillList.length - 1;
+                }
+                if (targetIdx !== null) {
+                    e.preventDefault();
+                    const targetPill = hotspotPillList[targetIdx];
+                    activateHotspot(targetPill.getAttribute('data-hotspot-index'));
+                    targetPill.focus();
+                }
             });
         });
     }
@@ -982,6 +1173,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const progressBar = document.querySelector('.scroll-progress-bar');
     const parallaxContainers = document.querySelectorAll('.curtain-reveal');
     const marqueeTracks = document.querySelectorAll('.marquee-track');
+    const supportsScrollTimeline = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('animation-timeline', 'scroll()');
+    const supportsViewTimeline = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
     let lastScrollY = window.scrollY;
     let marqueeResetTimer;
     let cachedMaxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0);
@@ -991,8 +1184,10 @@ document.addEventListener('DOMContentLoaded', () => {
         cachedViewportHeight = window.innerHeight;
         cachedMaxScroll = Math.max(document.documentElement.scrollHeight - cachedViewportHeight, 0);
     };
-    window.addEventListener('resize', updateScrollMetrics, { passive: true });
-    window.addEventListener('load', updateScrollMetrics, { once: true });
+    if (!supportsScrollTimeline || !supportsViewTimeline) {
+        window.addEventListener('resize', updateScrollMetrics, { passive: true });
+        window.addEventListener('load', updateScrollMetrics, { once: true });
+    }
 
     // Cache Web Animations for marquee tracks once instead of querying on every scroll tick
     let cachedMarqueeAnims = [];
@@ -1006,16 +1201,16 @@ document.addEventListener('DOMContentLoaded', () => {
     let pendingScrollY = window.scrollY;
 
     const applyVisualScroll = (scrollY) => {
-        // 1. Update Top Gold Scroll Progress Bar
-        if (progressBar) {
+        // 1. Update Top Gold Scroll Progress Bar (fallback when CSS Scroll-Driven Animations are unsupported)
+        if (progressBar && !supportsScrollTimeline) {
             const ratio = cachedMaxScroll > 0 ? Math.min(Math.max(scrollY / cachedMaxScroll, 0), 1) : 0;
             progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
         }
 
         if (prefersReducedMotion) return;
 
-        // 2. Subtle Vertical Parallax on Curtain-Reveal Images (desktop only)
-        if (isFinePointer && parallaxContainers.length > 0) {
+        // 2. Subtle Vertical Parallax on Curtain-Reveal Images (fallback when ViewTimeline is unsupported)
+        if (!supportsViewTimeline && isFinePointer && parallaxContainers.length > 0) {
             const viewportHalf = cachedViewportHeight / 2;
             parallaxContainers.forEach((container) => {
                 const rect = container.getBoundingClientRect();
@@ -1044,27 +1239,31 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    const handleVisualScroll = (scrollY) => {
-        pendingScrollY = scrollY;
-        if (!scrollFramePending) {
-            scrollFramePending = true;
-            window.requestAnimationFrame(() => {
-                applyVisualScroll(pendingScrollY);
-                scrollFramePending = false;
-            });
-        }
-    };
+    const needsVisualScroll = !supportsScrollTimeline || (!prefersReducedMotion && ((!supportsViewTimeline && isFinePointer && parallaxContainers.length > 0) || cachedMarqueeAnims.length > 0));
 
-    if (lenis) {
-        lenis.on('scroll', (e) => {
-            handleVisualScroll(e.scroll);
-        });
-    } else {
-        window.addEventListener('scroll', () => {
-            handleVisualScroll(window.scrollY);
-        }, { passive: true });
+    if (needsVisualScroll) {
+        const handleVisualScroll = (scrollY) => {
+            pendingScrollY = scrollY;
+            if (!scrollFramePending) {
+                scrollFramePending = true;
+                window.requestAnimationFrame(() => {
+                    applyVisualScroll(pendingScrollY);
+                    scrollFramePending = false;
+                });
+            }
+        };
+
+        if (lenis) {
+            lenis.on('scroll', (e) => {
+                handleVisualScroll(e.scroll);
+            });
+        } else {
+            window.addEventListener('scroll', () => {
+                handleVisualScroll(window.scrollY);
+            }, { passive: true });
+        }
+        applyVisualScroll(window.scrollY);
     }
-    applyVisualScroll(window.scrollY);
 });
 
 function createDiyoParticle(container) {

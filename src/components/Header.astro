@@ -10,12 +10,12 @@ const servicesHref = isHome ? '#services' : '/#services';
         <span>DiyoDecors</span>
     </a>
 
-    <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
-        <i class="fas fa-bars"></i>
+    <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav-list">
+        <i class="fas fa-bars" aria-hidden="true"></i>
     </button>
 
-    <nav aria-label="Main navigation">
-        <ul>
+    <nav aria-label="Main">
+        <ul id="primary-nav-list">
             <li><a href={homeHref} class={activePage === 'home' ? 'active' : ''}>Home</a></li>
             <li><a href="about" class={activePage === 'about' ? 'active' : ''}>About Us</a></li>
             <li><a href={servicesHref} class={activePage === 'services' ? 'active' : ''}>Services</a></li>

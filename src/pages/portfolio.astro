@@ -10,7 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   activePage="portfolio"
 >
     <!-- Page Header -->
-    <div class="page-header" id="main-content">
+    <div class="page-header">
         <div class="floating-diyos"></div>
         <h1>Our <span class="text-gold editorial-italic">Portfolio</span></h1>
     </div>
@@ -24,12 +24,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <!-- Category Filter Tabs -->
-        <div class="portfolio-filters">
-            <button class="filter-btn active" data-filter="all">All Projects</button>
-            <button class="filter-btn" data-filter="traditional">Traditional Ceremonies</button>
-            <button class="filter-btn" data-filter="graduations">Graduations</button>
-            <button class="filter-btn" data-filter="weddings">Weddings &amp; Anniversaries</button>
-            <button class="filter-btn" data-filter="birthdays">Birthdays &amp; Baby Showers</button>
+        <div class="portfolio-filters" role="group" aria-label="Filter portfolio projects by category">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects</button>
+            <button type="button" class="filter-btn" data-filter="traditional" aria-pressed="false">Traditional Ceremonies</button>
+            <button type="button" class="filter-btn" data-filter="graduations" aria-pressed="false">Graduations</button>
+            <button type="button" class="filter-btn" data-filter="weddings" aria-pressed="false">Weddings &amp; Anniversaries</button>
+            <button type="button" class="filter-btn" data-filter="birthdays" aria-pressed="false">Birthdays &amp; Baby Showers</button>
         </div>
 
         <!-- Filterable Portfolio Grid -->
@@ -39,13 +39,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="portfolio-img-wrap">
                     <img src="assets/images/portfolio/pasni_1_enhanced.webp" width="1024" height="1024" alt="Pasni Ceremony Stage" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
-                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus"></i></span>
+                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
                 </div>
                 <div class="portfolio-card-info">
                     <span class="portfolio-tag">Traditional</span>
                     <h3>Pasni Ceremony Stage</h3>
-                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold"></i> Germantown, MD</p>
+                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Germantown, MD</p>
                 </div>
             </div>
 
@@ -54,13 +54,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="portfolio-img-wrap">
                     <img src="assets/images/portfolio/pasni_2_enhanced.webp" width="800" height="800" alt="Pasni Celebration Hall" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
-                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus"></i></span>
+                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
                 </div>
                 <div class="portfolio-card-info">
                     <span class="portfolio-tag">Traditional</span>
                     <h3>Pasni Celebration Hall</h3>
-                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold"></i> Germantown, MD</p>
+                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Germantown, MD</p>
                 </div>
             </div>
 
@@ -69,13 +69,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="portfolio-img-wrap">
                     <img src="assets/images/portfolio/graduation_1_enhanced.webp" width="800" height="800" alt="Congrats Kabya Graduation Arch" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
-                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus"></i></span>
+                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
                 </div>
                 <div class="portfolio-card-info">
                     <span class="portfolio-tag">Graduations</span>
                     <h3>Graduation Backdrop Arch</h3>
-                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold"></i> Rockville, MD</p>
+                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Rockville, MD</p>
                 </div>
             </div>
 
@@ -84,13 +84,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="portfolio-img-wrap">
                     <img src="assets/images/portfolio/graduation_2_enhanced.webp" width="800" height="800" alt="Graduation Table Details" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
-                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus"></i></span>
+                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
                 </div>
                 <div class="portfolio-card-info">
                     <span class="portfolio-tag">Graduations</span>
                     <h3>Graduation Table Details</h3>
-                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold"></i> Rockville, MD</p>
+                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Rockville, MD</p>
                 </div>
             </div>
 
@@ -99,13 +99,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="portfolio-img-wrap">
                     <img src="assets/images/hero-wedding.webp" width="800" height="800" alt="Luxury Wedding Mandap" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
-                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus"></i></span>
+                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
                 </div>
                 <div class="portfolio-card-info">
                     <span class="portfolio-tag">Weddings</span>
                     <h3>Luxury Wedding Mandap</h3>
-                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold"></i> Bethesda, MD</p>
+                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Bethesda, MD</p>
                 </div>
             </div>
 
@@ -114,13 +114,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="portfolio-img-wrap">
                     <img src="assets/images/service-bartabanda.webp" width="800" height="800" alt="Bartabanda Ceremony Setup" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
-                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus"></i></span>
+                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
                 </div>
                 <div class="portfolio-card-info">
                     <span class="portfolio-tag">Traditional</span>
                     <h3>Bartabanda Sacred Setup</h3>
-                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold"></i> Gaithersburg, MD</p>
+                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Gaithersburg, MD</p>
                 </div>
             </div>
 
@@ -129,13 +129,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="portfolio-img-wrap">
                     <img src="assets/images/service-gunyo-cholo.webp" width="800" height="800" alt="Gunyo Cholo Backdrop" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
-                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus"></i></span>
+                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
                 </div>
                 <div class="portfolio-card-info">
                     <span class="portfolio-tag">Traditional</span>
                     <h3>Gunyo Cholo Backdrop</h3>
-                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold"></i> Silver Spring, MD</p>
+                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Silver Spring, MD</p>
                 </div>
             </div>
 
@@ -144,13 +144,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="portfolio-img-wrap">
                     <img src="assets/images/service-birthday.webp" width="800" height="800" alt="Vibrant Birthday Backdrop" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
-                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus"></i></span>
+                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
                 </div>
                 <div class="portfolio-card-info">
                     <span class="portfolio-tag">Birthdays</span>
                     <h3>Vibrant Birthday Backdrop</h3>
-                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold"></i> Fairfax, VA</p>
+                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Fairfax, VA</p>
                 </div>
             </div>
 
@@ -159,13 +159,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="portfolio-img-wrap">
                     <img src="assets/images/service-babyshower.webp" width="800" height="800" alt="Soft Pastel Baby Shower" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
-                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus"></i></span>
+                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
                 </div>
                 <div class="portfolio-card-info">
                     <span class="portfolio-tag">Birthdays</span>
                     <h3>Pastel Baby Shower Setup</h3>
-                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold"></i> Tysons, VA</p>
+                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Tysons, VA</p>
                 </div>
             </div>
 
@@ -174,13 +174,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="portfolio-img-wrap">
                     <img src="assets/images/service-anniversaries.webp" width="800" height="800" alt="Milestone Anniversary Setup" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
-                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus"></i></span>
+                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
                 </div>
                 <div class="portfolio-card-info">
                     <span class="portfolio-tag">Weddings</span>
                     <h3>Milestone Anniversary Setup</h3>
-                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold"></i> Washington, DC</p>
+                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Washington, DC</p>
                 </div>
             </div>
 
@@ -189,13 +189,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="portfolio-img-wrap">
                     <img src="assets/images/service-diwali.webp" width="800" height="800" alt="Diwali Light Festival Setup" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
-                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus"></i></span>
+                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
                 </div>
                 <div class="portfolio-card-info">
                     <span class="portfolio-tag">Traditional</span>
                     <h3>Diwali Festival Setup</h3>
-                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold"></i> Germantown, MD</p>
+                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Germantown, MD</p>
                 </div>
             </div>
 
@@ -204,25 +204,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="portfolio-img-wrap">
                     <img src="assets/images/service-pujas.webp" width="800" height="800" alt="Spiritual Puja Altar" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
-                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus"></i></span>
+                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
                 </div>
                 <div class="portfolio-card-info">
                     <span class="portfolio-tag">Traditional</span>
                     <h3>Spiritual Puja Altar</h3>
-                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold"></i> Frederick, MD</p>
+                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Frederick, MD</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Full-Screen Modal Lightbox -->
-    <div id="portfolioLightbox" class="portfolio-lightbox" role="dialog" aria-modal="true" aria-label="Portfolio project details">
-        <div class="lightbox-overlay"></div>
+    <dialog id="portfolioLightbox" class="portfolio-lightbox" closedby="any" aria-labelledby="lightboxTitle">
         <div class="lightbox-content">
-            <button class="lightbox-close" aria-label="Close Lightbox"><i class="fas fa-times"></i></button>
-            <button class="lightbox-nav lightbox-prev" aria-label="Previous Project"><i class="fas fa-chevron-left"></i></button>
-            <button class="lightbox-nav lightbox-next" aria-label="Next Project"><i class="fas fa-chevron-right"></i></button>
+            <button type="button" class="lightbox-close" aria-label="Close Lightbox"><i class="fas fa-times" aria-hidden="true"></i></button>
+            <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous Project"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+            <button type="button" class="lightbox-nav lightbox-next" aria-label="Next Project"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
             <div class="lightbox-body">
                 <div class="lightbox-img-container">
                     <img id="lightboxImage" src="" alt="Portfolio Image">
@@ -230,13 +229,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="lightbox-details">
                     <span id="lightboxTag" class="portfolio-tag">Category</span>
                     <h2 id="lightboxTitle">Project Title</h2>
-                    <p id="lightboxLocation" class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold"></i> Location</p>
+                    <p id="lightboxLocation" class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Location</p>
                     <p id="lightboxDesc">Description</p>
                     <a href="contact" id="lightboxBookBtn" class="btn btn-primary">Book Similar Setup</a>
                 </div>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <!-- Call to Action -->
     <section class="cta">

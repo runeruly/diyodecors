@@ -10,7 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   activePage="contact"
 >
     <!-- Page Header -->
-    <div class="page-header" id="main-content">
+    <div class="page-header">
         <div class="floating-diyos"></div>
         <h1>Contact <span class="text-gold editorial-italic">Us</span></h1>
     </div>
@@ -25,7 +25,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     event. Reach out to us for a consultation and let us bring the Diyo glow to your celebration.</p>
 
                 <div class="info-item">
-                    <div class="info-icon"><i class="fas fa-car"></i></div>
+                    <div class="info-icon"><i class="fas fa-car" aria-hidden="true"></i></div>
                     <div class="info-text">
                         <h4>Service Area</h4>
                         <p>Serving the DC, MD, and VA area</p>
@@ -33,19 +33,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </div>
 
                 <div class="info-item">
-                    <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                    <div class="info-icon"><i class="fas fa-phone-alt" aria-hidden="true"></i></div>
                     <div class="info-text">
                         <h4>Call Us</h4>
                         <div class="phone-list">
                             <p><a href="tel:+13012817165">+1 (301) 281-7165</a> <span class="phone-name">(Umana)</span></p>
                             <p><a href="tel:+12403967635">+1 (240) 396-7635</a> <span class="phone-name">(Deepa)</span></p>
-                            <p class="phone-hours"><i class="far fa-clock"></i> Mon-Fri: 9am - 9pm</p>
+                            <p class="phone-hours"><i class="far fa-clock" aria-hidden="true"></i> Mon-Fri: 9am - 9pm</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="info-item">
-                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="info-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
                     <div class="info-text">
                         <h4>Email Us</h4>
                         <p><a href="mailto:contact@diyodecors.com">contact@diyodecors.com</a></p>
@@ -54,7 +54,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
                 <!-- What to Expect Box -->
                 <div class="expectations-box" style="margin-top: 30px; padding: 22px; background: rgba(255, 251, 239, 0.7); border: 1px solid rgba(179, 139, 34, 0.3); border-radius: 15px;">
-                    <h3 style="font-family: var(--font-heading); font-size: 1.15rem; margin-bottom: 12px; color: var(--primary-dark-gold);"><i class="fas fa-clock text-gold"></i> What to Expect Next</h3>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.15rem; margin-bottom: 12px; color: var(--primary-dark-gold);"><i class="fas fa-clock text-gold" aria-hidden="true"></i> What to Expect Next</h3>
                     <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 0.92rem; color: var(--text-dark);">
                         <li style="display: flex; gap: 8px; align-items: flex-start;">
                             <strong style="color: var(--primary-dark-gold);">1.</strong>
@@ -72,9 +72,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </div>
 
                 <div class="social-links" style="margin-top: 30px;">
-                    <a href="https://www.facebook.com/share/1BFWro3nC5/" target="_blank" rel="noopener noreferrer" aria-label="DiyoDecors on Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/diyo_decors" target="_blank" rel="noopener noreferrer" aria-label="DiyoDecors on Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.tiktok.com/@diyo.decors" target="_blank" rel="noopener noreferrer" aria-label="DiyoDecors on TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.facebook.com/share/1BFWro3nC5/" target="_blank" rel="noopener noreferrer" aria-label="DiyoDecors on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="https://www.instagram.com/diyo_decors" target="_blank" rel="noopener noreferrer" aria-label="DiyoDecors on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    <a href="https://www.tiktok.com/@diyo.decors" target="_blank" rel="noopener noreferrer" aria-label="DiyoDecors on TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
                 </div>
             </div>
 
@@ -82,9 +82,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <h2>Event Inquiry</h2>
                 <p style="margin-bottom: 25px; color: var(--text-muted); font-size: 0.95rem;">Fill out the form below to check date availability and schedule your consultation.</p>
 
-                <div id="formSuccess" class="form-success-message" style="display: none;">
+                <div id="formSuccess" class="form-success-message" style="display: none;" role="status" aria-live="polite" tabindex="-1">
                     <div class="success-icon" style="font-size: 3.5rem; color: var(--primary-dark-gold); margin-bottom: 20px;">
-                        <i class="fa-solid fa-circle-check"></i>
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
                     </div>
                     <h3 style="font-size: 1.8rem; margin-bottom: 15px;">Thank You For Your Interest</h3>
                     <p style="font-size: 1.05rem; line-height: 1.6; margin-bottom: 25px; opacity: 0.85;">
@@ -96,16 +96,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
                     <input type="hidden" name="access_key" value="642eb93d-3905-4756-874a-f1a2a328f48e">
                     <input type="hidden" name="subject" value="New Premium Inquiry from DiyoDecors Website">
-                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" aria-hidden="true" autocomplete="off">
 
                     <div class="form-row">
                         <div class="form-group">
                             <label for="name">Your Name <span class="required-star">*</span></label>
-                            <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" required>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" autocomplete="name" required>
                         </div>
                         <div class="form-group">
                             <label for="email">Email Address <span class="required-star">*</span></label>
-                            <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" required>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required>
                         </div>
                     </div>
 
@@ -168,7 +168,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <div class="form-row">
                         <div class="form-group">
                             <label for="phone">Phone Number <span class="optional-tag">(Optional)</span></label>
-                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="+1 (301) 000-0000">
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="+1 (301) 000-0000" autocomplete="tel" inputmode="tel">
                         </div>
                         <div class="form-group">
                             <label for="venue_details">Venue Name &amp; Location <span class="optional-tag">(Optional)</span></label>
@@ -181,7 +181,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <textarea id="message" name="message" class="form-control" style="min-height: 100px;" placeholder="Tell us more about your design vision, preferred colors, traditional requirements (Mandap, Pasni, etc.), or questions..."></textarea>
                     </div>
 
-                    <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1rem; padding: 14px 20px;">Send Inquiry <i class="fas fa-paper-plane" style="margin-left: 6px;"></i></button>
+                    <div id="formStatus" class="sr-only" role="status" aria-live="polite"></div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1rem; padding: 14px 20px;">Send Inquiry <i class="fas fa-paper-plane" style="margin-left: 6px;" aria-hidden="true"></i></button>
                 </form>
             </div>
 

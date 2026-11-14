@@ -62,7 +62,7 @@ const localBusinessSchema = extraSchema || {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://api.web3forms.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules' https://api.web3forms.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com;">
     <meta name="description" content={description}>
     <title>{title}</title>
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
@@ -100,6 +100,7 @@ const localBusinessSchema = extraSchema || {
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/styles.css?v=2.2.3">
+    <link rel="expect" href="#main-content" blocking="render">
 
     <!-- Google Fonts: Cinzel + Cormorant Garamond (Luxury Editorial Serif) + Montserrat (trimmed to used weights) -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -121,17 +122,34 @@ const localBusinessSchema = extraSchema || {
 <body>
 
     <div class="scroll-progress-bar" aria-hidden="true"></div>
-    <a class="skip-link" href={isHome ? '#home' : '#main-content'}>Skip to main content</a>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <Header activePage={activePage} />
 
-    <slot />
+    <main id="main-content" tabindex="-1">
+        <slot />
+    </main>
 
     <Footer isHome={isHome} />
 
     <!-- Scripts -->
     <script is:inline defer src="assets/js/lenis.min.js"></script>
     <script is:inline defer src="assets/js/script.js?v=2.2.3"></script>
+    <script is:inline type="speculationrules">
+    {
+      "prefetch": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/assets/*" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+    </script>
 </body>
 
 </html>

@@ -44,7 +44,7 @@ const hotspots = [
                 <img src="assets/images/portfolio/pasni_1_enhanced.webp" width="1024" height="1024" alt="Pasni Ceremony Stage in Germantown, MD" loading="lazy" decoding="async">
                 
                 <!-- Interactive Pins on Stage Photo -->
-                <div class="hotspot-pins-layer" aria-label="Stage detail hotspots">
+                <div class="hotspot-pins-layer" role="group" aria-label="Stage detail hotspots">
                     {hotspots.map((spot, idx) => (
                         <button
                             type="button"
@@ -65,10 +65,13 @@ const hotspots = [
                     {hotspots.map((spot, idx) => (
                         <button
                             type="button"
+                            id={`hotspot-tab-${idx}`}
                             class={`hotspot-pill-btn${idx === 0 ? ' active' : ''}`}
                             data-hotspot-index={idx}
                             role="tab"
                             aria-selected={idx === 0 ? 'true' : 'false'}
+                            aria-controls={`hotspot-panel-${idx}`}
+                            tabindex={idx === 0 ? 0 : -1}
                         >
                             {spot.num}
                         </button>
@@ -76,7 +79,14 @@ const hotspots = [
                 </div>
                 <div class="hotspot-detail-panels">
                     {hotspots.map((spot, idx) => (
-                        <div class={`hotspot-detail-item${idx === 0 ? ' active' : ''}`} data-hotspot-panel={idx}>
+                        <div
+                            id={`hotspot-panel-${idx}`}
+                            class={`hotspot-detail-item${idx === 0 ? ' active' : ''}`}
+                            data-hotspot-panel={idx}
+                            role="tabpanel"
+                            aria-labelledby={`hotspot-tab-${idx}`}
+                            tabindex="0"
+                        >
                             <span class="portfolio-tag">Detail {spot.num} &bull; Germantown, MD</span>
                             <h3>{spot.title}</h3>
                             <p>{spot.desc}</p>
@@ -91,7 +101,7 @@ const hotspots = [
             <div class="featured-work-overlay">
                 <span class="portfolio-tag">Weddings</span>
                 <h3>Grand Floral Wedding Mandap</h3>
-                <p><i class="fas fa-map-marker-alt text-gold"></i> Bethesda, MD</p>
+                <p><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Bethesda, MD</p>
             </div>
         </a>
 
@@ -100,12 +110,12 @@ const hotspots = [
             <div class="featured-work-overlay">
                 <span class="portfolio-tag">Milestones</span>
                 <h3>Bespoke Graduation Arch &amp; Lounge</h3>
-                <p><i class="fas fa-map-marker-alt text-gold"></i> Rockville, MD</p>
+                <p><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Rockville, MD</p>
             </div>
         </a>
     </div>
 
     <div class="featured-portfolio-cta">
-        <a href="portfolio" class="btn btn-outline">Explore Full Portfolio <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></a>
+        <a href="portfolio" class="btn btn-outline">Explore Full Portfolio <i class="fas fa-arrow-right" style="margin-left: 8px;" aria-hidden="true"></i></a>
     </div>
 </section>

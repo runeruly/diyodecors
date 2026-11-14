@@ -34,7 +34,7 @@ const faqSchema = {
   faqSchema={faqSchema}
 >
     <!-- Page Header -->
-    <div class="page-header" id="main-content">
+    <div class="page-header">
         <div class="floating-diyos"></div>
         <h1>{service.h1Prefix} <span class="text-gold editorial-italic">Decoration</span></h1>
     </div>
@@ -60,7 +60,7 @@ const faqSchema = {
             <div class="included-grid">
                 {service.included.map((item) => (
                     <div class="included-item spotlight-card">
-                        <i class="fas fa-check"></i>
+                        <i class="fas fa-check" aria-hidden="true"></i>
                         <span>{item}</span>
                     </div>
                 ))}
@@ -82,10 +82,10 @@ const faqSchema = {
     </section>
 
     <!-- FAQ -->
-    <section class="service-faq-section">
+    <section class="service-faq-section" aria-labelledby="faq-heading">
         <div class="section-header">
             <span class="editorial-pretitle dark-pretitle">Common Inquiries</span>
-            <h2>Frequently Asked <span class="text-gold editorial-italic">Questions</span></h2>
+            <h2 id="faq-heading">Frequently Asked <span class="text-gold editorial-italic">Questions</span></h2>
             <p>{service.faqSubtitle}</p>
         </div>
         <div class="service-faq-list">
