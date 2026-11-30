@@ -4,7 +4,7 @@ name: Diyo Luxury Prestige
 description: Visual identity and design system for DiyoDecors, conveying warmth, elegance, and premium cultural event design.
 colors:
   primary: "#e2b740"       # Diyo Gold
-  primary-dark: "#b38b22"  # Deep Gold (high contrast for light sand backgrounds)
+  primary-dark: "#78590e"  # Deep Gold (high contrast for light sand backgrounds)
   orange: "#ff7b00"        # Flicker Orange
   red: "#c02626"           # Crimson Accent
   clay: "#8b4513"          # Clay Brown
@@ -77,7 +77,7 @@ The website uses a **dual-theme** paradigm:
 The color palette represents fire, clay, and gold:
 
 - **Diyo Gold (`#e2b740`):** Represents the flame, luxury, and prestige. Used as primary accents, link hover states, and light borders.
-- **Deep Gold (`#b38b22`):** A darker, higher-contrast variant of the Diyo Gold. Specifically used on the **Warm Sand** theme for text and outline buttons to maintain accessibility.
+- **Deep Gold (`#78590e`):** A darker, higher-contrast variant of the Diyo Gold. Specifically used on the **Warm Sand** theme for text and outline buttons to maintain accessibility.
 - **Flicker Orange (`#ff7b00`):** Evokes fire and heat. Used in gradients, glow effects, and hover transitions.
 - **Midnight Charcoal (`#0d0806`):** The dominant dark background. Deep and rich, preventing the cold look of pure black (`#000`).
 - **Warm Sand (`#eadfc5`):** The dominant light section background. Earthy and elegant, avoiding the clinical look of pure white (`#fff`).
