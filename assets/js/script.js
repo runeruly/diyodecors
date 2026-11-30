@@ -233,11 +233,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
         const formStatus = document.getElementById('formStatus');
+        const formError = document.getElementById('formError');
         const supportsUserInvalid = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('selector(:user-invalid)');
         const formControls = contactForm.querySelectorAll('.form-control');
 
         const syncFieldValidity = (field) => {
-            const valid = field.checkValidity();
+            const valid = field.validity.valid;
             field.setAttribute('aria-invalid', valid ? 'false' : 'true');
             if (!supportsUserInvalid) {
                 field.classList.toggle('user-invalid-fallback', !valid);
@@ -275,6 +276,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const btn = contactForm.querySelector('button[type="submit"]');
             const originalHtml = btn ? btn.innerHTML : 'Send Inquiry';
 
+            if (formError) {
+                formError.hidden = true;
+                formError.textContent = '';
+            }
             if (btn) {
                 btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Sending...';
                 btn.disabled = true;
@@ -285,14 +290,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const formData = new FormData(contactForm);
 
-            const resetButton = () => {
-                setTimeout(() => {
-                    if (btn) {
-                        btn.innerHTML = originalHtml;
-                        btn.disabled = false;
-                        btn.style.background = '';
-                    }
-                }, 4000);
+            const restoreButton = () => {
+                if (btn) {
+                    btn.innerHTML = originalHtml;
+                    btn.disabled = false;
+                    btn.style.background = '';
+                }
+            };
+
+            const showFormError = (message) => {
+                restoreButton();
+                if (formError) {
+                    formError.textContent = message;
+                    formError.hidden = false;
+                }
+                if (formStatus) {
+                    formStatus.textContent = message;
+                }
             };
 
             try {
@@ -338,24 +352,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         }, 400);
                     }, 800);
                 } else {
-                    if (btn) {
-                        btn.textContent = 'Error sending message.';
-                        btn.style.background = '#dc3545';
-                    }
-                    if (formStatus) {
-                        formStatus.textContent = 'Error sending message. Please try again.';
-                    }
-                    resetButton();
+                    showFormError('We could not send your inquiry right now. Your details are still here—please try again, or call/WhatsApp us at +1 (301) 281-7165.');
                 }
             } catch (error) {
-                if (btn) {
-                    btn.textContent = 'Network Error.';
-                    btn.style.background = '#dc3545';
-                }
-                if (formStatus) {
-                    formStatus.textContent = 'Network error. Please check your connection and try again.';
-                }
-                resetButton();
+                showFormError('Network error—we could not reach our server. Check your connection and try again, or call/WhatsApp us at +1 (301) 281-7165.');
             }
         });
     }

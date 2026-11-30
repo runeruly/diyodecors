@@ -5,7 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="Contact Us | DiyoDecors"
   description="Contact DiyoDecors - Get in touch with us for premium event decoration services."
   ogTitle="Contact Us | DiyoDecors - Book Event Styling & Decoration"
-  ogDescription="Reach out to DiyoDecors for a personalized event consultation in DC, MD, and VA. Elevate your celebration with our luxury decoration services."
+  ogDescription="Reach out to DiyoDecors for a personalized event consultation in DC, MD, and VA. Custom event styling and decoration for weddings, ceremonies, and milestones."
   canonicalPath="contact.html"
   activePage="contact"
 >
@@ -80,7 +80,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
             <div class="contact-form">
                 <h2>Event Inquiry</h2>
-                <p style="margin-bottom: 25px; color: var(--text-muted); font-size: 0.95rem;">Fill out the form below to check date availability and schedule your consultation.</p>
+                <p style="margin-bottom: 25px; color: #4a3b32; font-size: 0.95rem;">Fill out the form below to check date availability and schedule your consultation.</p>
 
                 <div id="formSuccess" class="form-success-message" style="display: none;" role="status" aria-live="polite" tabindex="-1">
                     <div class="success-icon" style="font-size: 3.5rem; color: var(--primary-dark-gold); margin-bottom: 20px;">
@@ -129,7 +129,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                                 <option value="other">Other</option>
                             </select>
                             <div id="custom-event-group" style="display: none; margin-top: 10px;">
-                                <label for="custom_event" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 5px; display: block;">Specify Event Type</label>
+                                <label for="custom_event" style="font-size: 0.85rem; color: #4a3b32; margin-bottom: 5px; display: block;">Specify Event Type</label>
                                 <input type="text" id="custom_event" name="custom_event_type" class="form-control" placeholder="E.g., Graduation, Engagement, Corporate Event">
                             </div>
                         </div>
@@ -143,7 +143,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <div class="form-group">
                             <label for="guest_count">Guest Count <span class="optional-tag">(Optional)</span></label>
                             <select id="guest_count" name="guest_count" class="form-control">
-                                <option value="">Select Guest Count (Optional)</option>
+                                <option value="">Select guest count</option>
                                 <option value="under_50">Under 50 guests</option>
                                 <option value="50_100">50 - 100 guests</option>
                                 <option value="100_200">100 - 200 guests</option>
@@ -155,7 +155,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <div class="form-group">
                             <label for="budget">Decor Budget <span class="optional-tag">(Optional)</span></label>
                             <select id="budget" name="budget" class="form-control">
-                                <option value="">Select Budget Range (Optional)</option>
+                                <option value="">Select budget range</option>
                                 <option value="under_500">Under $500</option>
                                 <option value="500_1000">$500 - $1,000</option>
                                 <option value="1000_2500">$1,000 - $2,500</option>
@@ -182,6 +182,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     </div>
 
                     <div id="formStatus" class="sr-only" role="status" aria-live="polite"></div>
+                    <div id="formError" class="form-error-message" role="alert" hidden></div>
                     <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1rem; padding: 14px 20px;">Send Inquiry <i class="fas fa-paper-plane" style="margin-left: 6px;" aria-hidden="true"></i></button>
                 </form>
             </div>

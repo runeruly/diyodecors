@@ -1548,6 +1548,17 @@ section {
     padding: 20px 0;
 }
 
+.form-error-message {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #fef2f2;
+    border: 1px solid #b91c1c;
+    color: #7f1d1d;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
 .contact-section .btn-primary:hover {
     background: var(--primary-gold);
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
@@ -3594,50 +3605,19 @@ a, button, .service-card, .portfolio-card, .filter-btn, summary, .hotspot-pin, .
     }
 }
 
-/* 2. 24K Liquid Gold Foil Shimmer on Headings */
+/* 2. Solid Gold Accent on Headings (high-contrast variant on Light Sand Sections) */
 .hero h1 .text-gold,
 .page-header h1 .text-gold,
 .section-header h2 .text-gold,
 .cta h2 .text-gold {
-    background: linear-gradient(
-        110deg,
-        #cfa12c 0%,
-        #e2b740 25%,
-        #fff7d6 48%,
-        #f59e0b 65%,
-        #e2b740 85%,
-        #cfa12c 100%
-    );
-    background-size: 220% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: liquidGoldShimmer 6.5s linear infinite;
+    color: var(--primary-gold);
     display: inline-block;
 }
 
-/* High-contrast Burnished Gold Shimmer for Light Sand Sections */
 .intro-teaser .section-header h2 .text-gold,
 .about .section-header h2 .text-gold,
 .service-faq-section .section-header h2 .text-gold {
-    background: linear-gradient(
-        110deg,
-        #7a590f 0%,
-        #b38b22 28%,
-        #d4a017 50%,
-        #8c6712 72%,
-        #b38b22 100%
-    );
-    background-size: 220% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: liquidGoldShimmer 6.5s linear infinite;
-}
-
-@keyframes liquidGoldShimmer {
-    0% { background-position: 0% center; }
-    100% { background-position: 220% center; }
+    color: var(--primary-dark-gold);
 }
 
 /* 3. Animated Hero Slide Progress Fill Bar */

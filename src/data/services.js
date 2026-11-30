@@ -39,7 +39,7 @@ export const services = [
       },
       {
         q: 'Do you work with our venue or vendors?',
-        a: 'We collaborate with your venue and coordinate with planners, florists, and caterers to ensure a seamless experience.'
+        a: 'We collaborate with your venue and coordinate with planners, florists, and caterers so setup and teardown run on schedule.'
       }
     ]
   },
@@ -457,7 +457,7 @@ export const services = [
       'Romantic candlelit stages, crystal accents & rich drapery',
       'Custom photo memory walls celebrating your journey',
       'Floral centerpieces & sweetheart table styling',
-      'Seamless setup at restaurants, homes, or banquet venues'
+      'Full delivery, setup, and teardown at restaurants, homes, or banquet venues'
     ],
     gallery: [
       'assets/images/service-diwali.webp',
