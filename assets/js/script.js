@@ -148,10 +148,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Generate Floating Diyos Particles (scaled for device capability)
+    // Generate Subtle Floating Diyos Particles (scaled for device capability)
     const floatingContainer = document.querySelector('.floating-diyos');
     if (floatingContainer && !prefersReducedMotionEarly) {
-        const particleCount = isFinePointerDevice ? 12 : 6;
+        const particleCount = isFinePointerDevice ? 6 : 3;
         for (let i = 0; i < particleCount; i++) {
             createDiyoParticle(floatingContainer);
         }
@@ -579,16 +579,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Setup Scroll Reveal Animations
-    if ('IntersectionObserver' in window) {
+    // Setup Scroll Reveal Animations (reveal once, skip spatial reveals under reduced motion)
+    if ('IntersectionObserver' in window && !prefersReducedMotionEarly) {
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('revealed');
-                } else {
-                    if (entry.boundingClientRect.top > 0) {
-                        entry.target.classList.remove('revealed');
-                    }
+                    revealObserver.unobserve(entry.target);
                 }
             });
         }, {
@@ -1115,7 +1112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================================================
-    // Candlelit Card Spotlight, 3D Card Tilt & Magnetic Buttons (Desktop)
+    // Candlelit Card Spotlight (Desktop)
     // ==========================================================================
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
@@ -1133,50 +1130,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3D Perspective Tilt on Service & Portfolio Cards
-    if (isFinePointer && !prefersReducedMotion) {
-        const tiltCards = document.querySelectorAll('.service-card, .portfolio-card');
-        tiltCards.forEach((card) => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const centerX = rect.left + rect.width / 2;
-                const centerY = rect.top + rect.height / 2;
-                const rotateX = ((e.clientY - centerY) / (rect.height / 2)) * -4.5;
-                const rotateY = ((e.clientX - centerX) / (rect.width / 2)) * 4.5;
-                card.style.transform = `perspective(900px) translateY(-8px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
-            }, { passive: true });
-
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = '';
-            });
-        });
-
-        // Subtle Magnetic Pull on Hero & Primary CTA Buttons
-        const magneticBtns = document.querySelectorAll('.hero-btns .btn, .cta .btn, .nav-cta');
-        magneticBtns.forEach((btn) => {
-            btn.addEventListener('mousemove', (e) => {
-                const rect = btn.getBoundingClientRect();
-                const deltaX = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
-                const deltaY = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
-                btn.style.transform = `translate3d(${deltaX.toFixed(1)}px, ${deltaY.toFixed(1)}px, 0)`;
-            }, { passive: true });
-
-            btn.addEventListener('mouseleave', () => {
-                btn.style.transform = '';
-            });
-        });
-    }
-
     // ==========================================================================
-    // Top Golden Scroll Progress Thread, Parallax & Marquee Velocity Boost
+    // Top Golden Scroll Progress Thread & Subtle Parallax Fallback
     // ==========================================================================
     const progressBar = document.querySelector('.scroll-progress-bar');
     const parallaxContainers = document.querySelectorAll('.curtain-reveal');
-    const marqueeTracks = document.querySelectorAll('.marquee-track');
     const supportsScrollTimeline = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('animation-timeline', 'scroll()');
     const supportsViewTimeline = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
-    let lastScrollY = window.scrollY;
-    let marqueeResetTimer;
     let cachedMaxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0);
     let cachedViewportHeight = window.innerHeight;
 
@@ -1187,14 +1147,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!supportsScrollTimeline || !supportsViewTimeline) {
         window.addEventListener('resize', updateScrollMetrics, { passive: true });
         window.addEventListener('load', updateScrollMetrics, { once: true });
-    }
-
-    // Cache Web Animations for marquee tracks once instead of querying on every scroll tick
-    let cachedMarqueeAnims = [];
-    if (marqueeTracks.length > 0 && typeof Element.prototype.getAnimations === 'function') {
-        marqueeTracks.forEach((track) => {
-            cachedMarqueeAnims.push(...track.getAnimations());
-        });
     }
 
     let scrollFramePending = false;
@@ -1216,30 +1168,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 const rect = container.getBoundingClientRect();
                 if (rect.bottom > 0 && rect.top < cachedViewportHeight) {
                     const centerOffset = (rect.top + rect.height / 2 - viewportHalf) / viewportHalf;
-                    const shiftY = (centerOffset * -12).toFixed(1);
+                    const shiftY = (centerOffset * -10).toFixed(1);
                     container.style.setProperty('--parallax-y', `${shiftY}px`);
                 }
             });
         }
-
-        // 3. Marquee Scroll-Velocity Boost
-        if (cachedMarqueeAnims.length > 0) {
-            const delta = Math.abs(scrollY - lastScrollY);
-            lastScrollY = scrollY;
-            const boost = Math.min(1 + delta * 0.08, 3.2);
-            for (let i = 0; i < cachedMarqueeAnims.length; i++) {
-                cachedMarqueeAnims[i].playbackRate = boost;
-            }
-            clearTimeout(marqueeResetTimer);
-            marqueeResetTimer = setTimeout(() => {
-                for (let i = 0; i < cachedMarqueeAnims.length; i++) {
-                    cachedMarqueeAnims[i].playbackRate = 1;
-                }
-            }, 150);
-        }
     };
 
-    const needsVisualScroll = !supportsScrollTimeline || (!prefersReducedMotion && ((!supportsViewTimeline && isFinePointer && parallaxContainers.length > 0) || cachedMarqueeAnims.length > 0));
+    const needsVisualScroll = !supportsScrollTimeline || (!prefersReducedMotion && !supportsViewTimeline && isFinePointer && parallaxContainers.length > 0);
 
     if (needsVisualScroll) {
         const handleVisualScroll = (scrollY) => {

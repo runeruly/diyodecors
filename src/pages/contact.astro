@@ -21,7 +21,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
             <div class="contact-info">
                 <h2>Get in Touch</h2>
-                <p style="margin-bottom: 40px; opacity: 0.85;">We would love to hear about your upcoming
+                <p class="contact-intro">We would love to hear about your upcoming
                     event. Reach out to us for a consultation and let us bring the Diyo glow to your celebration.</p>
 
                 <div class="info-item">
@@ -53,25 +53,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </div>
 
                 <!-- What to Expect Box -->
-                <div class="expectations-box" style="margin-top: 30px; padding: 22px; background: rgba(255, 251, 239, 0.7); border: 1px solid rgba(179, 139, 34, 0.3); border-radius: 15px;">
-                    <h3 style="font-family: var(--font-heading); font-size: 1.15rem; margin-bottom: 12px; color: var(--primary-dark-gold);"><i class="fas fa-clock text-gold" aria-hidden="true"></i> What to Expect Next</h3>
-                    <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 0.92rem; color: var(--text-dark);">
-                        <li style="display: flex; gap: 8px; align-items: flex-start;">
-                            <strong style="color: var(--primary-dark-gold);">1.</strong>
+                <div class="expectations-box">
+                    <h3 class="expectations-title"><i class="fas fa-clock text-gold" aria-hidden="true"></i> What to Expect Next</h3>
+                    <ul class="expectations-list">
+                        <li>
+                            <strong class="expectations-num">1.</strong>
                             <span><strong>Fast Confirmation:</strong> We check date availability within 24 hours.</span>
                         </li>
-                        <li style="display: flex; gap: 8px; align-items: flex-start;">
-                            <strong style="color: var(--primary-dark-gold);">2.</strong>
+                        <li>
+                            <strong class="expectations-num">2.</strong>
                             <span><strong>Consultation:</strong> We discuss your preferred theme, colors, and layout ideas.</span>
                         </li>
-                        <li style="display: flex; gap: 8px; align-items: flex-start;">
-                            <strong style="color: var(--primary-dark-gold);">3.</strong>
+                        <li>
+                            <strong class="expectations-num">3.</strong>
                             <span><strong>Custom Proposal:</strong> We provide a tailored design quote to lock in your date.</span>
                         </li>
                     </ul>
                 </div>
 
-                <div class="social-links" style="margin-top: 30px;">
+                <div class="social-links contact-social-links">
                     <a href="https://www.facebook.com/share/1BFWro3nC5/" target="_blank" rel="noopener noreferrer" aria-label="DiyoDecors on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
                     <a href="https://www.instagram.com/diyo_decors" target="_blank" rel="noopener noreferrer" aria-label="DiyoDecors on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
                     <a href="https://www.tiktok.com/@diyo.decors" target="_blank" rel="noopener noreferrer" aria-label="DiyoDecors on TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
@@ -79,42 +79,42 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </div>
 
             <div class="contact-form">
-                <h2>Event Inquiry</h2>
-                <p style="margin-bottom: 25px; color: #4a3b32; font-size: 0.95rem;">Fill out the form below to check date availability and schedule your consultation.</p>
+                <h2 id="inquiry-form-heading">Book Your Free Consultation</h2>
+                <p class="form-intro">Fill out the form below to check date availability and schedule your consultation.</p>
 
-                <div id="formSuccess" class="form-success-message" style="display: none;" role="status" aria-live="polite" tabindex="-1">
-                    <div class="success-icon" style="font-size: 3.5rem; color: var(--primary-dark-gold); margin-bottom: 20px;">
+                <div id="formSuccess" class="form-success-message" role="status" aria-live="polite" tabindex="-1">
+                    <div class="success-icon">
                         <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
                     </div>
-                    <h3 style="font-size: 1.8rem; margin-bottom: 15px;">Thank You For Your Interest</h3>
-                    <p style="font-size: 1.05rem; line-height: 1.6; margin-bottom: 25px; opacity: 0.85;">
-                        We have received your premium event inquiry. Our team will review your requirements and reach out to you shortly to schedule your consultation.
+                    <h3 class="success-title">Thank You For Your Interest</h3>
+                    <p class="success-text">
+                        We have received your event consultation request. Our team will review your details and reach out within 24 hours to confirm availability.
                     </p>
-                    <a href="/" class="btn btn-outline" style="font-size: 0.85rem; padding: 10px 25px;">Back to Home</a>
+                    <a href="/" class="btn btn-outline success-back-btn">Back to Home</a>
                 </div>
 
-                <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" aria-labelledby="inquiry-form-heading">
                     <input type="hidden" name="access_key" value="642eb93d-3905-4756-874a-f1a2a328f48e">
                     <input type="hidden" name="subject" value="New Premium Inquiry from DiyoDecors Website">
-                    <div style="display: none;">
+                    <div class="honeypot-field" aria-hidden="true">
                         <label for="botcheck">Leave this field empty</label>
-                        <input type="checkbox" id="botcheck" name="botcheck" autocomplete="off">
+                        <input type="checkbox" id="botcheck" name="botcheck" autocomplete="off" tabindex="-1">
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="name">Your Name <span class="required-star">*</span></label>
-                            <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" autocomplete="name" required>
+                            <label for="name">Your Name <span class="required-star" aria-hidden="true">*</span></label>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" autocomplete="name" enterkeyhint="next" required>
                         </div>
                         <div class="form-group">
-                            <label for="email">Email Address <span class="required-star">*</span></label>
-                            <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required>
+                            <label for="email">Email Address <span class="required-star" aria-hidden="true">*</span></label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required>
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="event">Event Type <span class="required-star">*</span></label>
+                            <label for="event">Event Type <span class="required-star" aria-hidden="true">*</span></label>
                             <select id="event" name="event_type" class="form-control" required>
                                 <option value="">Select Event Type</option>
                                 <option value="wedding">Wedding</option>
@@ -131,14 +131,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                                 <option value="dance_choreography">Dance Choreography</option>
                                 <option value="other">Other</option>
                             </select>
-                            <div id="custom-event-group" style="display: none; margin-top: 10px;">
-                                <label for="custom_event" style="font-size: 0.85rem; color: #4a3b32; margin-bottom: 5px; display: block;">Specify Event Type</label>
-                                <input type="text" id="custom_event" name="custom_event_type" class="form-control" placeholder="E.g., Graduation, Engagement, Corporate Event">
+                            <div id="custom-event-group" class="custom-event-group">
+                                <label for="custom_event" class="custom-event-label">Specify Event Type</label>
+                                <input type="text" id="custom_event" name="custom_event_type" class="form-control" placeholder="E.g., Graduation, Engagement, Corporate Event" enterkeyhint="next">
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="date">Event Date <span class="required-star">*</span></label>
-                            <input type="date" id="date" name="event_date" class="form-control" style="color-scheme: light;" required>
+                            <label for="date">Event Date <span class="required-star" aria-hidden="true">*</span></label>
+                            <input type="date" id="date" name="event_date" class="form-control form-date-input" required>
                         </div>
                     </div>
 
@@ -171,22 +171,28 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <div class="form-row">
                         <div class="form-group">
                             <label for="phone">Phone Number <span class="optional-tag">(Optional)</span></label>
-                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="+1 (301) 000-0000" autocomplete="tel" inputmode="tel">
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="+1 (301) 000-0000" autocomplete="tel" inputmode="tel" enterkeyhint="next">
                         </div>
                         <div class="form-group">
                             <label for="venue_details">Venue Name &amp; Location <span class="optional-tag">(Optional)</span></label>
-                            <input type="text" id="venue_details" name="venue_details" class="form-control" placeholder="E.g., Ritz-Carlton, Tysons Corner, VA">
+                            <input type="text" id="venue_details" name="venue_details" class="form-control" placeholder="E.g., Ritz-Carlton, Tysons Corner, VA" enterkeyhint="next">
                         </div>
                     </div>
 
                     <div class="form-group">
+                        <label for="inspiration_links">Inspiration Photos / Moodboard Link <span class="optional-tag">(Optional)</span></label>
+                        <input type="text" id="inspiration_links" name="inspiration_links" class="form-control" placeholder="Paste a Pinterest board, Instagram post, or Google Drive link" inputmode="url" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="inspiration-help">
+                        <span id="inspiration-help" class="form-field-hint">Have screenshots on your phone? You can also share photos directly with us on <a href="https://wa.me/13012817165?text=Hi%20DiyoDecors%2C%20here%20are%20some%20inspiration%20photos%20for%20my%20upcoming%20event." target="_blank" rel="noopener noreferrer">WhatsApp</a>.</span>
+                    </div>
+
+                    <div class="form-group">
                         <label for="message">Event Vision, Themes or Special Requirements <span class="optional-tag">(Optional)</span></label>
-                        <textarea id="message" name="message" class="form-control" style="min-height: 100px;" placeholder="Tell us more about your design vision, preferred colors, traditional requirements (Mandap, Pasni, etc.), or questions..."></textarea>
+                        <textarea id="message" name="message" class="form-control form-textarea" placeholder="Tell us more about your design vision, preferred colors, traditional requirements (Mandap, Pasni, etc.), or questions..."></textarea>
                     </div>
 
                     <div id="formStatus" class="sr-only" role="status" aria-live="polite"></div>
                     <div id="formError" class="form-error-message" role="alert" hidden></div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1rem; padding: 14px 20px;">Send Inquiry <i class="fas fa-paper-plane" style="margin-left: 6px;" aria-hidden="true"></i></button>
+                    <button type="submit" class="btn btn-primary form-submit-btn">Request Free Consultation <i class="fas fa-paper-plane" aria-hidden="true"></i></button>
                 </form>
             </div>
 
