@@ -116,7 +116,7 @@
                 <div class="info-item">
                     <div class="info-icon"><i class="fas fa-car" aria-hidden="true"></i></div>
                     <div class="info-text">
-                        <h4>Service Area</h4>
+                        <h3>Service Area</h3>
                         <p>Serving the DC, MD, and VA area</p>
                     </div>
                 </div>
@@ -124,7 +124,7 @@
                 <div class="info-item">
                     <div class="info-icon"><i class="fas fa-phone-alt" aria-hidden="true"></i></div>
                     <div class="info-text">
-                        <h4>Call Us</h4>
+                        <h3>Call Us</h3>
                         <div class="phone-list">
                             <p><a href="tel:+13012817165">+1 (301) 281-7165</a> <span class="phone-name">(Umana)</span></p>
                             <p><a href="tel:+12403967635">+1 (240) 396-7635</a> <span class="phone-name">(Deepa)</span></p>
@@ -136,7 +136,7 @@
                 <div class="info-item">
                     <div class="info-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
                     <div class="info-text">
-                        <h4>Email Us</h4>
+                        <h3>Email Us</h3>
                         <p><a href="mailto:contact@diyodecors.com">contact@diyodecors.com</a></p>
                     </div>
                 </div>
@@ -185,7 +185,10 @@
                 <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
                     <input type="hidden" name="access_key" value="642eb93d-3905-4756-874a-f1a2a328f48e">
                     <input type="hidden" name="subject" value="New Premium Inquiry from DiyoDecors Website">
-                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" aria-hidden="true" autocomplete="off">
+                    <div style="display: none;">
+                        <label for="botcheck">Leave this field empty</label>
+                        <input type="checkbox" id="botcheck" name="botcheck" autocomplete="off">
+                    </div>
 
                     <div class="form-row">
                         <div class="form-group">
@@ -298,7 +301,7 @@
         </div>
 
         <div class="footer-links">
-            <h4>Quick Links</h4>
+            <h2>Quick Links</h2>
             <ul>
                 <li><a href="/">Home</a></li>
                 <li><a href="about">About Us</a></li>
@@ -309,7 +312,7 @@
         </div>
 
         <div class="footer-links">
-            <h4>Services</h4>
+            <h2>Services</h2>
             <ul>
                 <li><a href="weddings">Weddings</a></li>
                 <li><a href="birthdays">Birthdays</a></li>
@@ -319,7 +322,7 @@
         </div>
 
         <div class="footer-links">
-            <h4>Contact Info</h4>
+            <h2>Contact Info</h2>
             <ul>
                 <li><i class="fas fa-phone text-gold" aria-hidden="true"></i> <a href="tel:+13012817165">+1 (301) 281-7165</a> (Umana)</li>
                 <li><i class="fas fa-phone text-gold" aria-hidden="true"></i> <a href="tel:+12403967635">+1 (240) 396-7635</a> (Deepa)</li>
@@ -337,7 +340,7 @@
 
 <!-- Floating Luxury Quick-Contact Capsule -->
 <div class="mobile-contact-bar" role="region" aria-label="Quick contact actions">
-    <a href="tel:+13012817165" class="mc-bar-btn mc-call" aria-label="Call DiyoDecors">
+    <a href="tel:+13012817165" class="mc-bar-btn mc-call" aria-label="Call Us at DiyoDecors">
         <span class="mc-icon-wrap"><i class="fas fa-phone-alt" aria-hidden="true"></i></span>
         <span class="mc-label">Call Us</span>
     </a>

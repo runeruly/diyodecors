@@ -692,7 +692,7 @@ section {
     margin-bottom: 12px;
 }
 
-.prestige-pillar h4 {
+.prestige-pillar h3 {
     font-family: var(--font-heading);
     font-size: 1.05rem;
     color: #1a0f0a;
@@ -728,7 +728,7 @@ section {
         font-size: 1rem;
         margin-bottom: 8px;
     }
-    .prestige-pillar h4 {
+    .prestige-pillar h3 {
         font-size: 0.92rem;
     }
     .prestige-pillar span {
@@ -1449,7 +1449,7 @@ section {
     flex-shrink: 0;
 }
 
-.info-text h4 {
+.info-text h3 {
     font-size: 1.1rem;
     margin-bottom: 5px;
     color: #1a0f0a;
@@ -1694,7 +1694,7 @@ footer {
     transform: translateY(-3px);
 }
 
-.footer-links h4 {
+.footer-links h2 {
     color: #fff;
     font-size: 1.2rem;
     margin-bottom: 25px;
@@ -1702,7 +1702,7 @@ footer {
     padding-bottom: 10px;
 }
 
-.footer-links h4::after {
+.footer-links h2::after {
     content: '';
     position: absolute;
     bottom: 0;
@@ -1860,8 +1860,8 @@ footer {
     }
     .hero-dots { 
         bottom: 18px;
-        padding: 6px 14px;
-        gap: 8px;
+        padding: 3px 10px;
+        gap: 2px;
     }
     .service-link {
         font-size: 0.78rem;
@@ -1923,7 +1923,7 @@ footer {
         gap: 35px;
         margin-bottom: 40px;
     }
-    .footer-links h4 {
+    .footer-links h2 {
         margin-bottom: 18px;
     }
     .footer-links ul li {
@@ -2304,30 +2304,49 @@ footer {
     z-index: 5;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 2px;
     background: rgba(13, 8, 6, 0.55);
     border: 1px solid rgba(226, 183, 64, 0.25);
-    padding: 8px 16px;
+    padding: 3px 12px;
     border-radius: 50px;
     backdrop-filter: blur(6px);
     white-space: nowrap;
 }
 
 .hero-dot {
-    width: 10px;
-    height: 10px;
+    width: 24px;
+    height: 24px;
     padding: 0;
     appearance: none;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.35);
-    border: 1px solid rgba(226, 183, 64, 0.4);
+    background: transparent;
+    border: none;
     cursor: pointer;
     transition: var(--transition);
     flex-shrink: 0;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-dot::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(226, 183, 64, 0.4);
+    transition: var(--transition);
 }
 
 .hero-dot.active,
 .hero-dot:hover {
+    width: 34px;
+    border-radius: 12px;
+}
+
+.hero-dot:hover::before {
     background: var(--primary-gold);
     width: 28px;
     border-radius: 10px;
@@ -3624,14 +3643,15 @@ a, button, .service-card, .portfolio-card, .filter-btn, summary, .hotspot-pin, .
 }
 
 /* 3. Animated Hero Slide Progress Fill Bar */
-.hero-dot {
-    position: relative;
-    overflow: hidden;
+.hero-dot.active {
+    width: 38px;
 }
 
-.hero-dot.active {
+.hero-dot.active::before {
     background: rgba(226, 183, 64, 0.25);
     width: 34px;
+    height: 10px;
+    border-radius: 10px;
     border-color: rgba(226, 183, 64, 0.65);
     box-shadow: 0 0 12px rgba(226, 183, 64, 0.35);
 }
@@ -3639,9 +3659,13 @@ a, button, .service-card, .portfolio-card, .filter-btn, summary, .hotspot-pin, .
 .hero-dot.active::after {
     content: '';
     position: absolute;
-    inset: 0;
+    left: 2px;
+    right: 2px;
+    top: 50%;
+    height: 10px;
+    margin-top: -5px;
     background: linear-gradient(90deg, var(--primary-gold), #fff3b0);
-    border-radius: inherit;
+    border-radius: 10px;
     transform-origin: left center;
     animation: heroProgressFill 5s linear forwards;
 }

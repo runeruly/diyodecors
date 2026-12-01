@@ -51,7 +51,7 @@ const hotspots = [
                             class={`hotspot-pin${idx === 0 ? ' active' : ''}`}
                             style={`top: ${spot.top}; left: ${spot.left};`}
                             data-hotspot-index={idx}
-                            aria-label={`Inspect detail ${spot.num}: ${spot.title}`}
+                            aria-label={`Inspect detail ${idx + 1}: ${spot.title}`}
                         >
                             <span>{idx + 1}</span>
                         </button>
