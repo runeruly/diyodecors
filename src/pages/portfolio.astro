@@ -1,15 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AiConceptDialog from '../components/AiConceptDialog.astro';
+import { getSrcset } from '../data/responsiveImages.js';
+
+const cardSizes = '(max-width: 640px) 100vw, (max-width: 992px) 50vw, 33vw';
 
 const pasniPhotos = JSON.stringify([
   {
     src: 'assets/images/portfolio/pasni_1_enhanced.webp',
+    srcset: getSrcset('assets/images/portfolio/pasni_1_enhanced.webp'),
     caption: 'Pasni Ceremony Stage',
     pos: 'center center'
   },
   {
     src: 'assets/images/portfolio/pasni_2_enhanced.webp',
+    srcset: getSrcset('assets/images/portfolio/pasni_2_enhanced.webp'),
     caption: 'Pasni Celebration Hall',
     pos: 'center center'
   }
@@ -18,11 +23,13 @@ const pasniPhotos = JSON.stringify([
 const graduationPhotos = JSON.stringify([
   {
     src: 'assets/images/portfolio/graduation_1_enhanced.webp',
+    srcset: getSrcset('assets/images/portfolio/graduation_1_enhanced.webp'),
     caption: 'Congrats Kabya Graduation Arch',
     pos: 'center 24%'
   },
   {
     src: 'assets/images/portfolio/graduation_2_enhanced.webp',
+    srcset: getSrcset('assets/images/portfolio/graduation_2_enhanced.webp'),
     caption: 'Graduation Table Details & Favor Boxes',
     pos: 'center 68%'
   }
@@ -31,11 +38,13 @@ const graduationPhotos = JSON.stringify([
 const gunyoCholoPhotos = JSON.stringify([
   {
     src: 'assets/images/portfolio/gunyo_cholo_1_enhanced.webp',
+    srcset: getSrcset('assets/images/portfolio/gunyo_cholo_1_enhanced.webp'),
     caption: 'Ceremony Backdrop & Brass Altar',
     pos: 'center 46%'
   },
   {
     src: 'assets/images/portfolio/gunyo_cholo_2_enhanced.webp',
+    srcset: getSrcset('assets/images/portfolio/gunyo_cholo_2_enhanced.webp'),
     caption: 'Ceremony Blessing Portrait',
     pos: 'center 38%'
   }
@@ -81,7 +90,7 @@ const gunyoCholoPhotos = JSON.stringify([
                 <button type="button" class="card-photo-nav card-photo-next" aria-label="Next Pasni Ceremony photo"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
                 <span class="card-photo-counter" aria-hidden="true">1 / 2</span>
                 <div class="portfolio-img-wrap">
-                    <img src="assets/images/portfolio/pasni_1_enhanced.webp" width="1248" height="832" alt="Pasni Ceremony Stage" loading="lazy" decoding="async">
+                    <img src="assets/images/portfolio/pasni_1_enhanced.webp" srcset={getSrcset('assets/images/portfolio/pasni_1_enhanced.webp')} sizes={cardSizes} width="1248" height="832" alt="Pasni Ceremony Stage" loading="lazy" decoding="async">
                     <div class="card-photo-dots" aria-hidden="true">
                         <span class="card-photo-dot active"></span>
                         <span class="card-photo-dot"></span>
@@ -104,7 +113,7 @@ const gunyoCholoPhotos = JSON.stringify([
                 <button type="button" class="card-photo-nav card-photo-next" aria-label="Next Graduation Celebration photo"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
                 <span class="card-photo-counter" aria-hidden="true">1 / 2</span>
                 <div class="portfolio-img-wrap">
-                    <img src="assets/images/portfolio/graduation_1_enhanced.webp" width="864" height="1152" style="object-position: center 24%;" alt="Congrats Kabya Graduation Arch" loading="lazy" decoding="async">
+                    <img src="assets/images/portfolio/graduation_1_enhanced.webp" srcset={getSrcset('assets/images/portfolio/graduation_1_enhanced.webp')} sizes={cardSizes} width="864" height="1152" style="object-position: center 24%;" alt="Congrats Kabya Graduation Arch" loading="lazy" decoding="async">
                     <div class="card-photo-dots" aria-hidden="true">
                         <span class="card-photo-dot active"></span>
                         <span class="card-photo-dot"></span>
@@ -127,7 +136,7 @@ const gunyoCholoPhotos = JSON.stringify([
                 <button type="button" class="card-photo-nav card-photo-next" aria-label="Next Gunyo Cholo photo"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
                 <span class="card-photo-counter" aria-hidden="true">1 / 2</span>
                 <div class="portfolio-img-wrap">
-                    <img src="assets/images/portfolio/gunyo_cholo_1_enhanced.webp" width="864" height="1152" style="object-position: center 46%;" alt="Ceremony Backdrop & Brass Altar" loading="lazy" decoding="async">
+                    <img src="assets/images/portfolio/gunyo_cholo_1_enhanced.webp" srcset={getSrcset('assets/images/portfolio/gunyo_cholo_1_enhanced.webp')} sizes={cardSizes} width="864" height="1152" style="object-position: center 46%;" alt="Ceremony Backdrop & Brass Altar" loading="lazy" decoding="async">
                     <div class="card-photo-dots" aria-hidden="true">
                         <span class="card-photo-dot active"></span>
                         <span class="card-photo-dot"></span>
@@ -146,11 +155,11 @@ const gunyoCholoPhotos = JSON.stringify([
             <!-- Item 7: Bartabanda Ceremony Setup -->
             <article class="portfolio-card spotlight-card" data-category="traditional" data-ai-concept="true" data-service="bartabanda" data-title="Bartabanda Ceremony Setup" data-location="Gaithersburg, MD" data-desc="Authentic sacred thread ceremony setup incorporating traditional brass vessels, fresh marigold garlands, and ritual seating." data-image="assets/images/service-bartabanda.webp">
                 <button type="button" class="portfolio-card-trigger" aria-haspopup="dialog" aria-label="View details for Bartabanda Sacred Setup"></button>
-                <button type="button" class="ai-concept-badge" data-ai-concept="Bartabanda Sacred Setup" data-ai-service="bartabanda" aria-haspopup="dialog" aria-label="Concept preview info for Bartabanda Sacred Setup" title="AI Concept Preview">
+                <button type="button" class="ai-concept-badge" data-ai-concept="Bartabanda Sacred Setup" data-ai-service="bartabanda" aria-haspopup="dialog" aria-label="Concept preview info for Bartabanda Sacred Setup">
                     <svg class="ai-sparkle-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M10 2.5L11.9 7.6L17 9.5L11.9 11.4L10 16.5L8.1 11.4L3 9.5L8.1 7.6L10 2.5ZM18.5 13L19.6 15.9L22.5 17L19.6 18.1L18.5 21L17.4 18.1L14.5 17L17.4 15.9L18.5 13ZM18 3.5L18.8 5.7L21 6.5L18.8 7.3L18 9.5L17.2 7.3L15 6.5L17.2 5.7L18 3.5Z"/></svg>
                 </button>
                 <div class="portfolio-img-wrap">
-                    <img src="assets/images/service-bartabanda.webp" width="800" height="800" alt="Bartabanda Ceremony Setup" loading="lazy" decoding="async">
+                    <img src="assets/images/service-bartabanda.webp" srcset={getSrcset('assets/images/service-bartabanda.webp')} sizes={cardSizes} width="800" height="800" alt="Bartabanda Ceremony Setup" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
                         <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
@@ -165,11 +174,11 @@ const gunyoCholoPhotos = JSON.stringify([
             <!-- Item 8: Birthday Party Backdrop -->
             <article class="portfolio-card spotlight-card" data-category="birthdays" data-ai-concept="true" data-service="birthdays" data-title="Vibrant Birthday Backdrop" data-location="Fairfax, VA" data-desc="Creative theme decoration with organic balloon sculptures, personalized backdrop signage, and cake table display." data-image="assets/images/service-birthday.webp">
                 <button type="button" class="portfolio-card-trigger" aria-haspopup="dialog" aria-label="View details for Vibrant Birthday Backdrop"></button>
-                <button type="button" class="ai-concept-badge" data-ai-concept="Vibrant Birthday Backdrop" data-ai-service="birthdays" aria-haspopup="dialog" aria-label="Concept preview info for Vibrant Birthday Backdrop" title="AI Concept Preview">
+                <button type="button" class="ai-concept-badge" data-ai-concept="Vibrant Birthday Backdrop" data-ai-service="birthdays" aria-haspopup="dialog" aria-label="Concept preview info for Vibrant Birthday Backdrop">
                     <svg class="ai-sparkle-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M10 2.5L11.9 7.6L17 9.5L11.9 11.4L10 16.5L8.1 11.4L3 9.5L8.1 7.6L10 2.5ZM18.5 13L19.6 15.9L22.5 17L19.6 18.1L18.5 21L17.4 18.1L14.5 17L17.4 15.9L18.5 13ZM18 3.5L18.8 5.7L21 6.5L18.8 7.3L18 9.5L17.2 7.3L15 6.5L17.2 5.7L18 3.5Z"/></svg>
                 </button>
                 <div class="portfolio-img-wrap">
-                    <img src="assets/images/service-birthday.webp" width="800" height="800" alt="Vibrant Birthday Backdrop" loading="lazy" decoding="async">
+                    <img src="assets/images/service-birthday.webp" srcset={getSrcset('assets/images/service-birthday.webp')} sizes={cardSizes} width="800" height="800" alt="Vibrant Birthday Backdrop" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
                         <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
@@ -184,11 +193,11 @@ const gunyoCholoPhotos = JSON.stringify([
             <!-- Item 9: Baby Shower Celebration -->
             <article class="portfolio-card spotlight-card" data-category="birthdays" data-ai-concept="true" data-service="babyshower" data-title="Soft Pastel Baby Shower" data-location="Tysons, VA" data-desc="Soft, elegant pastel arch and floral setup to welcome the new arrival in style." data-image="assets/images/service-babyshower.webp">
                 <button type="button" class="portfolio-card-trigger" aria-haspopup="dialog" aria-label="View details for Pastel Baby Shower Setup"></button>
-                <button type="button" class="ai-concept-badge" data-ai-concept="Pastel Baby Shower Setup" data-ai-service="babyshower" aria-haspopup="dialog" aria-label="Concept preview info for Pastel Baby Shower Setup" title="AI Concept Preview">
+                <button type="button" class="ai-concept-badge" data-ai-concept="Pastel Baby Shower Setup" data-ai-service="babyshower" aria-haspopup="dialog" aria-label="Concept preview info for Pastel Baby Shower Setup">
                     <svg class="ai-sparkle-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M10 2.5L11.9 7.6L17 9.5L11.9 11.4L10 16.5L8.1 11.4L3 9.5L8.1 7.6L10 2.5ZM18.5 13L19.6 15.9L22.5 17L19.6 18.1L18.5 21L17.4 18.1L14.5 17L17.4 15.9L18.5 13ZM18 3.5L18.8 5.7L21 6.5L18.8 7.3L18 9.5L17.2 7.3L15 6.5L17.2 5.7L18 3.5Z"/></svg>
                 </button>
                 <div class="portfolio-img-wrap">
-                    <img src="assets/images/service-babyshower.webp" width="800" height="800" alt="Soft Pastel Baby Shower" loading="lazy" decoding="async">
+                    <img src="assets/images/service-babyshower.webp" srcset={getSrcset('assets/images/service-babyshower.webp')} sizes={cardSizes} width="800" height="800" alt="Soft Pastel Baby Shower" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
                         <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
@@ -203,11 +212,11 @@ const gunyoCholoPhotos = JSON.stringify([
             <!-- Item 10: Milestone Anniversary Gala -->
             <article class="portfolio-card spotlight-card" data-category="weddings" data-ai-concept="true" data-service="anniversaries" data-title="Milestone Anniversary Setup" data-location="Washington, DC" data-desc="Sophisticated decor with crystal accents, deep burgundy drapes, and warm candle illumination." data-image="assets/images/service-anniversaries.webp">
                 <button type="button" class="portfolio-card-trigger" aria-haspopup="dialog" aria-label="View details for Milestone Anniversary Setup"></button>
-                <button type="button" class="ai-concept-badge" data-ai-concept="Milestone Anniversary Setup" data-ai-service="anniversaries" aria-haspopup="dialog" aria-label="Concept preview info for Milestone Anniversary Setup" title="AI Concept Preview">
+                <button type="button" class="ai-concept-badge" data-ai-concept="Milestone Anniversary Setup" data-ai-service="anniversaries" aria-haspopup="dialog" aria-label="Concept preview info for Milestone Anniversary Setup">
                     <svg class="ai-sparkle-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M10 2.5L11.9 7.6L17 9.5L11.9 11.4L10 16.5L8.1 11.4L3 9.5L8.1 7.6L10 2.5ZM18.5 13L19.6 15.9L22.5 17L19.6 18.1L18.5 21L17.4 18.1L14.5 17L17.4 15.9L18.5 13ZM18 3.5L18.8 5.7L21 6.5L18.8 7.3L18 9.5L17.2 7.3L15 6.5L17.2 5.7L18 3.5Z"/></svg>
                 </button>
                 <div class="portfolio-img-wrap">
-                    <img src="assets/images/service-anniversaries.webp" width="800" height="800" alt="Milestone Anniversary Setup" loading="lazy" decoding="async">
+                    <img src="assets/images/service-anniversaries.webp" srcset={getSrcset('assets/images/service-anniversaries.webp')} sizes={cardSizes} width="800" height="800" alt="Milestone Anniversary Setup" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
                         <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
@@ -222,11 +231,11 @@ const gunyoCholoPhotos = JSON.stringify([
             <!-- Item 11: Diwali Festival Setup -->
             <article class="portfolio-card spotlight-card" data-category="traditional" data-ai-concept="true" data-service="diwali" data-title="Diwali Light Festival Setup" data-location="Germantown, MD" data-desc="Radiant festival decor featuring handcrafted diyos, floral rangoli patterns, and warm ambient string lights." data-image="assets/images/service-diwali.webp">
                 <button type="button" class="portfolio-card-trigger" aria-haspopup="dialog" aria-label="View details for Diwali Festival Setup"></button>
-                <button type="button" class="ai-concept-badge" data-ai-concept="Diwali Festival Setup" data-ai-service="diwali" aria-haspopup="dialog" aria-label="Concept preview info for Diwali Festival Setup" title="AI Concept Preview">
+                <button type="button" class="ai-concept-badge" data-ai-concept="Diwali Festival Setup" data-ai-service="diwali" aria-haspopup="dialog" aria-label="Concept preview info for Diwali Festival Setup">
                     <svg class="ai-sparkle-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M10 2.5L11.9 7.6L17 9.5L11.9 11.4L10 16.5L8.1 11.4L3 9.5L8.1 7.6L10 2.5ZM18.5 13L19.6 15.9L22.5 17L19.6 18.1L18.5 21L17.4 18.1L14.5 17L17.4 15.9L18.5 13ZM18 3.5L18.8 5.7L21 6.5L18.8 7.3L18 9.5L17.2 7.3L15 6.5L17.2 5.7L18 3.5Z"/></svg>
                 </button>
                 <div class="portfolio-img-wrap">
-                    <img src="assets/images/service-diwali.webp" width="800" height="800" alt="Diwali Light Festival Setup" loading="lazy" decoding="async">
+                    <img src="assets/images/service-diwali.webp" srcset={getSrcset('assets/images/service-diwali.webp')} sizes={cardSizes} width="800" height="800" alt="Diwali Light Festival Setup" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
                         <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
@@ -241,11 +250,11 @@ const gunyoCholoPhotos = JSON.stringify([
             <!-- Item 12: Special Puja Mandap -->
             <article class="portfolio-card spotlight-card" data-category="traditional" data-ai-concept="true" data-service="pujas" data-title="Spiritual Puja Altar" data-location="Frederick, MD" data-desc="Serene and peaceful traditional altar with yellow marigolds, brass kalash items, and sacred drapery." data-image="assets/images/service-pujas.webp">
                 <button type="button" class="portfolio-card-trigger" aria-haspopup="dialog" aria-label="View details for Spiritual Puja Altar"></button>
-                <button type="button" class="ai-concept-badge" data-ai-concept="Spiritual Puja Altar" data-ai-service="pujas" aria-haspopup="dialog" aria-label="Concept preview info for Spiritual Puja Altar" title="AI Concept Preview">
+                <button type="button" class="ai-concept-badge" data-ai-concept="Spiritual Puja Altar" data-ai-service="pujas" aria-haspopup="dialog" aria-label="Concept preview info for Spiritual Puja Altar">
                     <svg class="ai-sparkle-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M10 2.5L11.9 7.6L17 9.5L11.9 11.4L10 16.5L8.1 11.4L3 9.5L8.1 7.6L10 2.5ZM18.5 13L19.6 15.9L22.5 17L19.6 18.1L18.5 21L17.4 18.1L14.5 17L17.4 15.9L18.5 13ZM18 3.5L18.8 5.7L21 6.5L18.8 7.3L18 9.5L17.2 7.3L15 6.5L17.2 5.7L18 3.5Z"/></svg>
                 </button>
                 <div class="portfolio-img-wrap">
-                    <img src="assets/images/service-pujas.webp" width="800" height="800" alt="Spiritual Puja Altar" loading="lazy" decoding="async">
+                    <img src="assets/images/service-pujas.webp" srcset={getSrcset('assets/images/service-pujas.webp')} sizes={cardSizes} width="800" height="800" alt="Spiritual Puja Altar" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
                         <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>

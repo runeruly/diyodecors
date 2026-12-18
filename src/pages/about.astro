@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSrcset } from '../data/responsiveImages.js';
 ---
 <BaseLayout
   title="About Us | DiyoDecors"
@@ -16,7 +17,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
 
     <!-- About Section -->
-    <section class="about" style="padding-top: 60px;">
+    <section class="about">
         <!-- Founders Section (Top) -->
         <div class="about-founders">
             <div class="section-header">
@@ -32,8 +33,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         <div class="founder-3d-glare" aria-hidden="true"></div>
                         <div class="founder-info-overlay">
                             <div class="founder-socials">
-                                <a href="contact" data-phone-dial="umana" class="social-icon" title="Call Umana" aria-label="Call Umana"><i class="fas fa-phone" aria-hidden="true"></i></a>
-                                <a href="mailto:contact@diyodecors.com" class="social-icon" title="Email Umana" aria-label="Email Umana"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                                <a href="contact" data-phone-dial="umana" class="social-icon" aria-label="Call Umana"><i class="fas fa-phone" aria-hidden="true"></i></a>
+                                <a href="mailto:contact@diyodecors.com" class="social-icon" aria-label="Email Umana"><i class="fas fa-envelope" aria-hidden="true"></i></a>
                             </div>
                         </div>
                     </div>
@@ -46,7 +47,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <!-- Center Spotlight: Co-Founders Together on Stage -->
                 <div class="founder-card founder-spotlight-card">
                     <div class="founder-spotlight-img-wrapper">
-                        <img src="assets/images/founders-pasni.webp" width="832" height="1248" alt="Co-founders Umana and Deepa seated together on a traditional red and gold Pasni ceremony stage" class="founder-spotlight-img" decoding="async">
+                        <img src="assets/images/founders-pasni.webp" srcset={getSrcset('assets/images/founders-pasni.webp')} sizes="(max-width: 768px) 100vw, 34vw" width="832" height="1248" alt="Co-founders Umana and Deepa seated together on a traditional red and gold Pasni ceremony stage" class="founder-spotlight-img" decoding="async">
                     </div>
                     <div class="founder-details">
                         <h3>Crafted Together</h3>
@@ -58,12 +59,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <!-- Founder 2: Deepa -->
                 <div class="founder-card founder-card-3d">
                     <div class="founder-img-wrapper">
-                        <img src="assets/images/deepa.webp" width="600" height="800" alt="Deepa - Co-Founder" class="founder-img" decoding="async">
+                        <img src="assets/images/deepa.webp" srcset={getSrcset('assets/images/deepa.webp')} sizes="(max-width: 768px) 48vw, 28vw" width="600" height="800" alt="Deepa - Co-Founder" class="founder-img" decoding="async">
                         <div class="founder-3d-glare" aria-hidden="true"></div>
                         <div class="founder-info-overlay">
                             <div class="founder-socials">
-                                <a href="contact" data-phone-dial="deepa" class="social-icon" title="Call Deepa" aria-label="Call Deepa"><i class="fas fa-phone" aria-hidden="true"></i></a>
-                                <a href="mailto:contact@diyodecors.com" class="social-icon" title="Email Deepa" aria-label="Email Deepa"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                                <a href="contact" data-phone-dial="deepa" class="social-icon" aria-label="Call Deepa"><i class="fas fa-phone" aria-hidden="true"></i></a>
+                                <a href="mailto:contact@diyodecors.com" class="social-icon" aria-label="Email Deepa"><i class="fas fa-envelope" aria-hidden="true"></i></a>
                             </div>
                         </div>
                     </div>
@@ -78,7 +79,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <!-- The Diyo Essence (Logo & Story Together) -->
         <div class="about-grid about-essence">
             <div class="about-logo">
-                <img src="assets/images/logo-hq.webp" width="1024" height="1024" alt="DiyoDecors Signature Logo" loading="lazy" decoding="async">
+                <img src="assets/images/logo-hq.webp" srcset={getSrcset('assets/images/logo-hq.webp')} sizes="(max-width: 768px) 80vw, 420px" width="1024" height="1024" alt="DiyoDecors Signature Logo" loading="lazy" decoding="async">
             </div>
             <div class="about-text">
                 <div class="section-header left">

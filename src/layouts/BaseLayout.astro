@@ -61,7 +61,7 @@ const localBusinessSchema = extraSchema || {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules' https://api.web3forms.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules' https://api.web3forms.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'self' https://api.web3forms.com;">
     <meta name="description" content={description}>
     <title>{title}</title>
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
@@ -98,7 +98,7 @@ const localBusinessSchema = extraSchema || {
     )}
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/styles.css?v=2.3.3">
+    <link rel="stylesheet" href="assets/css/styles.css?v=2.3.4">
     <link rel="expect" href="#main-content" blocking="render">
 
     <!-- Google Fonts: Cinzel + Cormorant Garamond (Luxury Editorial Serif) + Montserrat (trimmed to used weights) -->
@@ -133,7 +133,7 @@ const localBusinessSchema = extraSchema || {
 
     <!-- Scripts -->
     <script is:inline defer src="assets/js/lenis.min.js"></script>
-    <script is:inline defer src="assets/js/script.js?v=2.3.3"></script>
+    <script is:inline defer src="assets/js/script.js?v=2.3.4"></script>
     <script is:inline type="speculationrules">
     {
       "prefetch": [

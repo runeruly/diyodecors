@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules' https://api.web3forms.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules' https://api.web3forms.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'self' https://api.web3forms.com;">
     <meta name="description" content="DiyoDecors - Premium Event Decoration Services. Making Moments Beautiful with elegant designs for Weddings, Birthdays, and special ceremonies.">
     <title>DiyoDecors | Premium Event Decoration Services</title>
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
@@ -64,7 +64,7 @@
     <link rel="preload" as="image" href="assets/images/hero/pasni_1_enhanced-wide.webp" fetchpriority="high">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/styles.css?v=2.3.3">
+    <link rel="stylesheet" href="assets/css/styles.css?v=2.3.4">
     <link rel="expect" href="#main-content" blocking="render">
 
     <!-- Google Fonts: Cinzel + Cormorant Garamond (Luxury Editorial Serif) + Montserrat (trimmed to used weights) -->
@@ -209,7 +209,7 @@
             <div class="services-grid" role="region" aria-label="Services showcase" tabindex="0">
                 <div class="service-card spotlight-card" data-service-category="traditional">
                         <div class="service-img">
-                            <img src="assets/images/portfolio/pasni_1_enhanced.webp" width="1248" height="832" alt="Pasni Decoration" loading="lazy" decoding="async">
+                            <img src="assets/images/portfolio/pasni_1_enhanced.webp" srcset="assets/images/responsive/portfolio/pasni_1_enhanced-480w.webp 480w, assets/images/responsive/portfolio/pasni_1_enhanced-800w.webp 800w, assets/images/portfolio/pasni_1_enhanced.webp 1248w" sizes="(max-width: 768px) 86vw, (max-width: 1100px) 45vw, 360px" width="1248" height="832" alt="Pasni Decoration" loading="lazy" decoding="async">
                             
                         </div>
                         <div class="service-content">
@@ -225,7 +225,7 @@
                         </div>
                     </div><div class="service-card spotlight-card" data-service-category="weddings">
                         <div class="service-img">
-                            <img src="assets/images/portfolio/graduation_1_enhanced.webp" width="864" height="1152" style="object-position: center 24%;" alt="Graduations Decoration" loading="lazy" decoding="async">
+                            <img src="assets/images/portfolio/graduation_1_enhanced.webp" srcset="assets/images/responsive/portfolio/graduation_1_enhanced-480w.webp 480w, assets/images/responsive/portfolio/graduation_1_enhanced-800w.webp 800w, assets/images/portfolio/graduation_1_enhanced.webp 864w" sizes="(max-width: 768px) 86vw, (max-width: 1100px) 45vw, 360px" width="864" height="1152" style="object-position: center 24%;" alt="Graduations Decoration" loading="lazy" decoding="async">
                             
                         </div>
                         <div class="service-content">
@@ -241,7 +241,7 @@
                         </div>
                     </div><div class="service-card spotlight-card" data-service-category="traditional">
                         <div class="service-img">
-                            <img src="assets/images/portfolio/gunyo_cholo_1_enhanced.webp" width="864" height="1152" style="object-position: center 46%;" alt="Gunyo Cholo Decoration" loading="lazy" decoding="async">
+                            <img src="assets/images/portfolio/gunyo_cholo_1_enhanced.webp" srcset="assets/images/responsive/portfolio/gunyo_cholo_1_enhanced-480w.webp 480w, assets/images/responsive/portfolio/gunyo_cholo_1_enhanced-800w.webp 800w, assets/images/portfolio/gunyo_cholo_1_enhanced.webp 864w" sizes="(max-width: 768px) 86vw, (max-width: 1100px) 45vw, 360px" width="864" height="1152" style="object-position: center 46%;" alt="Gunyo Cholo Decoration" loading="lazy" decoding="async">
                             
                         </div>
                         <div class="service-content">
@@ -257,8 +257,8 @@
                         </div>
                     </div><div class="service-card spotlight-card" data-service-category="weddings">
                         <div class="service-img">
-                            <img src="assets/images/hero-wedding.webp" width="800" height="800" alt="Weddings Decoration" loading="lazy" decoding="async">
-                            <button type="button" class="ai-concept-badge" data-ai-concept="Weddings" data-ai-service="weddings" aria-haspopup="dialog" aria-label="AI concept preview info for Weddings" title="AI Concept Preview">
+                            <img src="assets/images/hero-wedding.webp" srcset="assets/images/responsive/hero-wedding-480w.webp 480w, assets/images/hero-wedding.webp 800w" sizes="(max-width: 768px) 86vw, (max-width: 1100px) 45vw, 360px" width="800" height="800" alt="Weddings Decoration" loading="lazy" decoding="async">
+                            <button type="button" class="ai-concept-badge" data-ai-concept="Weddings" data-ai-service="weddings" aria-haspopup="dialog" aria-label="AI concept preview info for Weddings">
                                     <svg class="ai-sparkle-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                                         <path d="M10 2.5L11.9 7.6L17 9.5L11.9 11.4L10 16.5L8.1 11.4L3 9.5L8.1 7.6L10 2.5ZM18.5 13L19.6 15.9L22.5 17L19.6 18.1L18.5 21L17.4 18.1L14.5 17L17.4 15.9L18.5 13ZM18 3.5L18.8 5.7L21 6.5L18.8 7.3L18 9.5L17.2 7.3L15 6.5L17.2 5.7L18 3.5Z"></path>
                                     </svg>
@@ -277,8 +277,8 @@
                         </div>
                     </div><div class="service-card spotlight-card" data-service-category="modern">
                         <div class="service-img">
-                            <img src="assets/images/service-birthday.webp" width="800" height="800" alt="Birthdays Decoration" loading="lazy" decoding="async">
-                            <button type="button" class="ai-concept-badge" data-ai-concept="Birthdays" data-ai-service="birthdays" aria-haspopup="dialog" aria-label="AI concept preview info for Birthdays" title="AI Concept Preview">
+                            <img src="assets/images/service-birthday.webp" srcset="assets/images/responsive/service-birthday-480w.webp 480w, assets/images/service-birthday.webp 800w" sizes="(max-width: 768px) 86vw, (max-width: 1100px) 45vw, 360px" width="800" height="800" alt="Birthdays Decoration" loading="lazy" decoding="async">
+                            <button type="button" class="ai-concept-badge" data-ai-concept="Birthdays" data-ai-service="birthdays" aria-haspopup="dialog" aria-label="AI concept preview info for Birthdays">
                                     <svg class="ai-sparkle-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                                         <path d="M10 2.5L11.9 7.6L17 9.5L11.9 11.4L10 16.5L8.1 11.4L3 9.5L8.1 7.6L10 2.5ZM18.5 13L19.6 15.9L22.5 17L19.6 18.1L18.5 21L17.4 18.1L14.5 17L17.4 15.9L18.5 13ZM18 3.5L18.8 5.7L21 6.5L18.8 7.3L18 9.5L17.2 7.3L15 6.5L17.2 5.7L18 3.5Z"></path>
                                     </svg>
@@ -297,8 +297,8 @@
                         </div>
                     </div><div class="service-card spotlight-card" data-service-category="modern">
                         <div class="service-img">
-                            <img src="assets/images/service-babyshower.webp" width="800" height="800" alt="Baby Shower Decoration" loading="lazy" decoding="async">
-                            <button type="button" class="ai-concept-badge" data-ai-concept="Baby Shower" data-ai-service="babyshower" aria-haspopup="dialog" aria-label="AI concept preview info for Baby Shower" title="AI Concept Preview">
+                            <img src="assets/images/service-babyshower.webp" srcset="assets/images/responsive/service-babyshower-480w.webp 480w, assets/images/service-babyshower.webp 800w" sizes="(max-width: 768px) 86vw, (max-width: 1100px) 45vw, 360px" width="800" height="800" alt="Baby Shower Decoration" loading="lazy" decoding="async">
+                            <button type="button" class="ai-concept-badge" data-ai-concept="Baby Shower" data-ai-service="babyshower" aria-haspopup="dialog" aria-label="AI concept preview info for Baby Shower">
                                     <svg class="ai-sparkle-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                                         <path d="M10 2.5L11.9 7.6L17 9.5L11.9 11.4L10 16.5L8.1 11.4L3 9.5L8.1 7.6L10 2.5ZM18.5 13L19.6 15.9L22.5 17L19.6 18.1L18.5 21L17.4 18.1L14.5 17L17.4 15.9L18.5 13ZM18 3.5L18.8 5.7L21 6.5L18.8 7.3L18 9.5L17.2 7.3L15 6.5L17.2 5.7L18 3.5Z"></path>
                                     </svg>
@@ -317,8 +317,8 @@
                         </div>
                     </div><div class="service-card spotlight-card" data-service-category="modern">
                         <div class="service-img">
-                            <img src="assets/images/service-gender-reveal.webp" width="800" height="800" alt="Gender Reveal Decoration" loading="lazy" decoding="async">
-                            <button type="button" class="ai-concept-badge" data-ai-concept="Gender Reveal" data-ai-service="gender-reveal" aria-haspopup="dialog" aria-label="AI concept preview info for Gender Reveal" title="AI Concept Preview">
+                            <img src="assets/images/service-gender-reveal.webp" srcset="assets/images/responsive/service-gender-reveal-480w.webp 480w, assets/images/service-gender-reveal.webp 800w" sizes="(max-width: 768px) 86vw, (max-width: 1100px) 45vw, 360px" width="800" height="800" alt="Gender Reveal Decoration" loading="lazy" decoding="async">
+                            <button type="button" class="ai-concept-badge" data-ai-concept="Gender Reveal" data-ai-service="gender-reveal" aria-haspopup="dialog" aria-label="AI concept preview info for Gender Reveal">
                                     <svg class="ai-sparkle-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                                         <path d="M10 2.5L11.9 7.6L17 9.5L11.9 11.4L10 16.5L8.1 11.4L3 9.5L8.1 7.6L10 2.5ZM18.5 13L19.6 15.9L22.5 17L19.6 18.1L18.5 21L17.4 18.1L14.5 17L17.4 15.9L18.5 13ZM18 3.5L18.8 5.7L21 6.5L18.8 7.3L18 9.5L17.2 7.3L15 6.5L17.2 5.7L18 3.5Z"></path>
                                     </svg>
@@ -337,8 +337,8 @@
                         </div>
                     </div><div class="service-card spotlight-card" data-service-category="traditional">
                         <div class="service-img">
-                            <img src="assets/images/service-bartabanda.webp" width="800" height="800" alt="Bartabanda Decoration" loading="lazy" decoding="async">
-                            <button type="button" class="ai-concept-badge" data-ai-concept="Bartabanda" data-ai-service="bartabanda" aria-haspopup="dialog" aria-label="AI concept preview info for Bartabanda" title="AI Concept Preview">
+                            <img src="assets/images/service-bartabanda.webp" srcset="assets/images/responsive/service-bartabanda-480w.webp 480w, assets/images/service-bartabanda.webp 800w" sizes="(max-width: 768px) 86vw, (max-width: 1100px) 45vw, 360px" width="800" height="800" alt="Bartabanda Decoration" loading="lazy" decoding="async">
+                            <button type="button" class="ai-concept-badge" data-ai-concept="Bartabanda" data-ai-service="bartabanda" aria-haspopup="dialog" aria-label="AI concept preview info for Bartabanda">
                                     <svg class="ai-sparkle-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                                         <path d="M10 2.5L11.9 7.6L17 9.5L11.9 11.4L10 16.5L8.1 11.4L3 9.5L8.1 7.6L10 2.5ZM18.5 13L19.6 15.9L22.5 17L19.6 18.1L18.5 21L17.4 18.1L14.5 17L17.4 15.9L18.5 13ZM18 3.5L18.8 5.7L21 6.5L18.8 7.3L18 9.5L17.2 7.3L15 6.5L17.2 5.7L18 3.5Z"></path>
                                     </svg>
@@ -357,8 +357,8 @@
                         </div>
                     </div><div class="service-card spotlight-card" data-service-category="traditional">
                         <div class="service-img">
-                            <img src="assets/images/service-diwali.webp" width="800" height="800" alt="Diwali &amp; Festivals Decoration" loading="lazy" decoding="async">
-                            <button type="button" class="ai-concept-badge" data-ai-concept="Diwali &amp; Festivals" data-ai-service="diwali" aria-haspopup="dialog" aria-label="AI concept preview info for Diwali &amp; Festivals" title="AI Concept Preview">
+                            <img src="assets/images/service-diwali.webp" srcset="assets/images/responsive/service-diwali-480w.webp 480w, assets/images/service-diwali.webp 800w" sizes="(max-width: 768px) 86vw, (max-width: 1100px) 45vw, 360px" width="800" height="800" alt="Diwali &amp; Festivals Decoration" loading="lazy" decoding="async">
+                            <button type="button" class="ai-concept-badge" data-ai-concept="Diwali &amp; Festivals" data-ai-service="diwali" aria-haspopup="dialog" aria-label="AI concept preview info for Diwali &amp; Festivals">
                                     <svg class="ai-sparkle-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                                         <path d="M10 2.5L11.9 7.6L17 9.5L11.9 11.4L10 16.5L8.1 11.4L3 9.5L8.1 7.6L10 2.5ZM18.5 13L19.6 15.9L22.5 17L19.6 18.1L18.5 21L17.4 18.1L14.5 17L17.4 15.9L18.5 13ZM18 3.5L18.8 5.7L21 6.5L18.8 7.3L18 9.5L17.2 7.3L15 6.5L17.2 5.7L18 3.5Z"></path>
                                     </svg>
@@ -377,8 +377,8 @@
                         </div>
                     </div><div class="service-card spotlight-card" data-service-category="traditional">
                         <div class="service-img">
-                            <img src="assets/images/service-pujas.webp" width="800" height="800" alt="Special Pujas Decoration" loading="lazy" decoding="async">
-                            <button type="button" class="ai-concept-badge" data-ai-concept="Special Pujas" data-ai-service="pujas" aria-haspopup="dialog" aria-label="AI concept preview info for Special Pujas" title="AI Concept Preview">
+                            <img src="assets/images/service-pujas.webp" srcset="assets/images/responsive/service-pujas-480w.webp 480w, assets/images/service-pujas.webp 800w" sizes="(max-width: 768px) 86vw, (max-width: 1100px) 45vw, 360px" width="800" height="800" alt="Special Pujas Decoration" loading="lazy" decoding="async">
+                            <button type="button" class="ai-concept-badge" data-ai-concept="Special Pujas" data-ai-service="pujas" aria-haspopup="dialog" aria-label="AI concept preview info for Special Pujas">
                                     <svg class="ai-sparkle-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                                         <path d="M10 2.5L11.9 7.6L17 9.5L11.9 11.4L10 16.5L8.1 11.4L3 9.5L8.1 7.6L10 2.5ZM18.5 13L19.6 15.9L22.5 17L19.6 18.1L18.5 21L17.4 18.1L14.5 17L17.4 15.9L18.5 13ZM18 3.5L18.8 5.7L21 6.5L18.8 7.3L18 9.5L17.2 7.3L15 6.5L17.2 5.7L18 3.5Z"></path>
                                     </svg>
@@ -397,8 +397,8 @@
                         </div>
                     </div><div class="service-card spotlight-card" data-service-category="weddings">
                         <div class="service-img">
-                            <img src="assets/images/service-anniversaries.webp" width="800" height="800" alt="Anniversaries Decoration" loading="lazy" decoding="async">
-                            <button type="button" class="ai-concept-badge" data-ai-concept="Anniversaries" data-ai-service="anniversaries" aria-haspopup="dialog" aria-label="AI concept preview info for Anniversaries" title="AI Concept Preview">
+                            <img src="assets/images/service-anniversaries.webp" srcset="assets/images/responsive/service-anniversaries-480w.webp 480w, assets/images/service-anniversaries.webp 800w" sizes="(max-width: 768px) 86vw, (max-width: 1100px) 45vw, 360px" width="800" height="800" alt="Anniversaries Decoration" loading="lazy" decoding="async">
+                            <button type="button" class="ai-concept-badge" data-ai-concept="Anniversaries" data-ai-service="anniversaries" aria-haspopup="dialog" aria-label="AI concept preview info for Anniversaries">
                                     <svg class="ai-sparkle-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                                         <path d="M10 2.5L11.9 7.6L17 9.5L11.9 11.4L10 16.5L8.1 11.4L3 9.5L8.1 7.6L10 2.5ZM18.5 13L19.6 15.9L22.5 17L19.6 18.1L18.5 21L17.4 18.1L14.5 17L17.4 15.9L18.5 13ZM18 3.5L18.8 5.7L21 6.5L18.8 7.3L18 9.5L17.2 7.3L15 6.5L17.2 5.7L18 3.5Z"></path>
                                     </svg>
@@ -417,8 +417,8 @@
                         </div>
                     </div><div class="service-card spotlight-card" data-service-category="weddings">
                         <div class="service-img">
-                            <img src="assets/images/service-dance.webp" width="800" height="800" alt="Dance Choreography Decoration" loading="lazy" decoding="async">
-                            <button type="button" class="ai-concept-badge" data-ai-concept="Dance Choreography" data-ai-service="dance" aria-haspopup="dialog" aria-label="AI concept preview info for Dance Choreography" title="AI Concept Preview">
+                            <img src="assets/images/service-dance.webp" srcset="assets/images/responsive/service-dance-480w.webp 480w, assets/images/service-dance.webp 800w" sizes="(max-width: 768px) 86vw, (max-width: 1100px) 45vw, 360px" width="800" height="800" alt="Dance Choreography Decoration" loading="lazy" decoding="async">
+                            <button type="button" class="ai-concept-badge" data-ai-concept="Dance Choreography" data-ai-service="dance" aria-haspopup="dialog" aria-label="AI concept preview info for Dance Choreography">
                                     <svg class="ai-sparkle-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                                         <path d="M10 2.5L11.9 7.6L17 9.5L11.9 11.4L10 16.5L8.1 11.4L3 9.5L8.1 7.6L10 2.5ZM18.5 13L19.6 15.9L22.5 17L19.6 18.1L18.5 21L17.4 18.1L14.5 17L17.4 15.9L18.5 13ZM18 3.5L18.8 5.7L21 6.5L18.8 7.3L18 9.5L17.2 7.3L15 6.5L17.2 5.7L18 3.5Z"></path>
                                     </svg>
@@ -455,7 +455,7 @@
         <!-- Interactive Hotspot Stage Card -->
         <div class="featured-work-card featured-work-large hotspot-card">
             <div class="hotspot-stage-media">
-                <img src="assets/images/portfolio/pasni_1_enhanced.webp" width="1248" height="832" style="object-position: center 22%;" alt="Pasni Ceremony Stage in Germantown, MD" loading="lazy" decoding="async">
+                <img src="assets/images/portfolio/pasni_1_enhanced.webp" srcset="assets/images/responsive/portfolio/pasni_1_enhanced-480w.webp 480w, assets/images/responsive/portfolio/pasni_1_enhanced-800w.webp 800w, assets/images/portfolio/pasni_1_enhanced.webp 1248w" sizes="(max-width: 992px) 100vw, 60vw" width="1248" height="832" style="object-position: center 22%;" alt="Pasni Ceremony Stage in Germantown, MD" loading="lazy" decoding="async">
                 
                 <!-- Interactive Pins on Stage Photo -->
                 <div class="hotspot-pins-layer" role="group" aria-label="Stage detail hotspots">
@@ -507,7 +507,7 @@
         </div>
 
         <a href="portfolio" class="featured-work-card spotlight-card">
-            <img src="assets/images/portfolio/graduation_1_enhanced.webp" width="864" height="1152" style="object-position: center 24%;" alt="Custom Graduation Arch in Rockville, MD" loading="lazy" decoding="async">
+            <img src="assets/images/portfolio/graduation_1_enhanced.webp" srcset="assets/images/responsive/portfolio/graduation_1_enhanced-480w.webp 480w, assets/images/responsive/portfolio/graduation_1_enhanced-800w.webp 800w, assets/images/portfolio/graduation_1_enhanced.webp 864w" sizes="(max-width: 992px) 50vw, 28vw" width="864" height="1152" style="object-position: center 24%;" alt="Custom Graduation Arch in Rockville, MD" loading="lazy" decoding="async">
             <div class="featured-work-overlay">
                 <span class="portfolio-tag">Milestones</span>
                 <h3>Bespoke Graduation Arch &amp; Lounge</h3>
@@ -516,7 +516,7 @@
         </a>
 
         <a href="portfolio" class="featured-work-card spotlight-card">
-            <img src="assets/images/portfolio/gunyo_cholo_1_enhanced.webp" width="864" height="1152" style="object-position: center 46%;" alt="Traditional Gunyo Cholo and Dahi Chiura Setup in Germantown, MD" loading="lazy" decoding="async">
+            <img src="assets/images/portfolio/gunyo_cholo_1_enhanced.webp" srcset="assets/images/responsive/portfolio/gunyo_cholo_1_enhanced-480w.webp 480w, assets/images/responsive/portfolio/gunyo_cholo_1_enhanced-800w.webp 800w, assets/images/portfolio/gunyo_cholo_1_enhanced.webp 864w" sizes="(max-width: 992px) 50vw, 28vw" width="864" height="1152" style="object-position: center 46%;" alt="Traditional Gunyo Cholo and Dahi Chiura Setup in Germantown, MD" loading="lazy" decoding="async">
             <div class="featured-work-overlay">
                 <span class="portfolio-tag">Traditional</span>
                 <h3>Gunyo Cholo &amp; Dahi Chiura Setup</h3>
@@ -526,7 +526,7 @@
     </div>
 
     <div class="featured-portfolio-cta">
-        <a href="portfolio" class="btn btn-outline">Explore Full Portfolio <i class="fas fa-arrow-right" style="margin-left: 8px;" aria-hidden="true"></i></a>
+        <a href="portfolio" class="btn btn-outline">Explore Full Portfolio <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     </div>
 </section>
 
@@ -646,8 +646,8 @@
     <div class="footer-grid">
         <div class="footer-about">
             <div class="logo">
-                <img src="assets/images/logo.webp" width="360" height="360" alt="DiyoDecors Logo" style="height: 60px;" loading="lazy" decoding="async">
-                <span style="font-size: 1.8rem;">DiyoDecors</span>
+                <img src="assets/images/logo.webp" width="360" height="360" alt="DiyoDecors Logo" loading="lazy" decoding="async">
+                <span>DiyoDecors</span>
             </div>
             <p>Premium event decoration services inspired by the sacred and warm glow of the traditional Diyo. We
                 make moments beautiful.</p>
@@ -711,7 +711,7 @@
 
     <!-- Scripts -->
     <script defer src="assets/js/lenis.min.js"></script>
-    <script defer src="assets/js/script.js?v=2.3.3"></script>
+    <script defer src="assets/js/script.js?v=2.3.4"></script>
     <script type="speculationrules">
     {
       "prefetch": [

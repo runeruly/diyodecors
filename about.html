@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules' https://api.web3forms.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules' https://api.web3forms.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'self' https://api.web3forms.com;">
     <meta name="description" content="About DiyoDecors - Learn more about our story, the Diyo essence, and co-founders Umana and Deepa.">
     <title>About Us | DiyoDecors</title>
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
@@ -57,7 +57,7 @@
     
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/styles.css?v=2.3.3">
+    <link rel="stylesheet" href="assets/css/styles.css?v=2.3.4">
     <link rel="expect" href="#main-content" blocking="render">
 
     <!-- Google Fonts: Cinzel + Cormorant Garamond (Luxury Editorial Serif) + Montserrat (trimmed to used weights) -->
@@ -104,7 +104,7 @@
     </div>
 
     
-    <section class="about" style="padding-top: 60px;">
+    <section class="about">
         <!-- Founders Section (Top) -->
         <div class="about-founders">
             <div class="section-header">
@@ -120,8 +120,8 @@
                         <div class="founder-3d-glare" aria-hidden="true"></div>
                         <div class="founder-info-overlay">
                             <div class="founder-socials">
-                                <a href="contact" data-phone-dial="umana" class="social-icon" title="Call Umana" aria-label="Call Umana"><i class="fas fa-phone" aria-hidden="true"></i></a>
-                                <a href="mailto:contact@diyodecors.com" class="social-icon" title="Email Umana" aria-label="Email Umana"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                                <a href="contact" data-phone-dial="umana" class="social-icon" aria-label="Call Umana"><i class="fas fa-phone" aria-hidden="true"></i></a>
+                                <a href="mailto:contact@diyodecors.com" class="social-icon" aria-label="Email Umana"><i class="fas fa-envelope" aria-hidden="true"></i></a>
                             </div>
                         </div>
                     </div>
@@ -134,7 +134,7 @@
                 <!-- Center Spotlight: Co-Founders Together on Stage -->
                 <div class="founder-card founder-spotlight-card">
                     <div class="founder-spotlight-img-wrapper">
-                        <img src="assets/images/founders-pasni.webp" width="832" height="1248" alt="Co-founders Umana and Deepa seated together on a traditional red and gold Pasni ceremony stage" class="founder-spotlight-img" decoding="async">
+                        <img src="assets/images/founders-pasni.webp" srcset="assets/images/responsive/founders-pasni-480w.webp 480w, assets/images/founders-pasni.webp 832w" sizes="(max-width: 768px) 100vw, 34vw" width="832" height="1248" alt="Co-founders Umana and Deepa seated together on a traditional red and gold Pasni ceremony stage" class="founder-spotlight-img" decoding="async">
                     </div>
                     <div class="founder-details">
                         <h3>Crafted Together</h3>
@@ -146,12 +146,12 @@
                 <!-- Founder 2: Deepa -->
                 <div class="founder-card founder-card-3d">
                     <div class="founder-img-wrapper">
-                        <img src="assets/images/deepa.webp" width="600" height="800" alt="Deepa - Co-Founder" class="founder-img" decoding="async">
+                        <img src="assets/images/deepa.webp" srcset="assets/images/responsive/deepa-480w.webp 480w, assets/images/deepa.webp 600w" sizes="(max-width: 768px) 48vw, 28vw" width="600" height="800" alt="Deepa - Co-Founder" class="founder-img" decoding="async">
                         <div class="founder-3d-glare" aria-hidden="true"></div>
                         <div class="founder-info-overlay">
                             <div class="founder-socials">
-                                <a href="contact" data-phone-dial="deepa" class="social-icon" title="Call Deepa" aria-label="Call Deepa"><i class="fas fa-phone" aria-hidden="true"></i></a>
-                                <a href="mailto:contact@diyodecors.com" class="social-icon" title="Email Deepa" aria-label="Email Deepa"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                                <a href="contact" data-phone-dial="deepa" class="social-icon" aria-label="Call Deepa"><i class="fas fa-phone" aria-hidden="true"></i></a>
+                                <a href="mailto:contact@diyodecors.com" class="social-icon" aria-label="Email Deepa"><i class="fas fa-envelope" aria-hidden="true"></i></a>
                             </div>
                         </div>
                     </div>
@@ -166,7 +166,7 @@
         <!-- The Diyo Essence (Logo & Story Together) -->
         <div class="about-grid about-essence">
             <div class="about-logo">
-                <img src="assets/images/logo-hq.webp" width="1024" height="1024" alt="DiyoDecors Signature Logo" loading="lazy" decoding="async">
+                <img src="assets/images/logo-hq.webp" srcset="assets/images/responsive/logo-hq-480w.webp 480w, assets/images/responsive/logo-hq-800w.webp 800w, assets/images/logo-hq.webp 1024w" sizes="(max-width: 768px) 80vw, 420px" width="1024" height="1024" alt="DiyoDecors Signature Logo" loading="lazy" decoding="async">
             </div>
             <div class="about-text">
                 <div class="section-header left">
@@ -200,8 +200,8 @@
     <div class="footer-grid">
         <div class="footer-about">
             <div class="logo">
-                <img src="assets/images/logo.webp" width="360" height="360" alt="DiyoDecors Logo" style="height: 60px;" loading="lazy" decoding="async">
-                <span style="font-size: 1.8rem;">DiyoDecors</span>
+                <img src="assets/images/logo.webp" width="360" height="360" alt="DiyoDecors Logo" loading="lazy" decoding="async">
+                <span>DiyoDecors</span>
             </div>
             <p>Premium event decoration services inspired by the sacred and warm glow of the traditional Diyo. We
                 make moments beautiful.</p>
@@ -265,7 +265,7 @@
 
     <!-- Scripts -->
     <script defer src="assets/js/lenis.min.js"></script>
-    <script defer src="assets/js/script.js?v=2.3.3"></script>
+    <script defer src="assets/js/script.js?v=2.3.4"></script>
     <script type="speculationrules">
     {
       "prefetch": [

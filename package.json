@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/sync-build.mjs",
+    "images:responsive": "node scripts/generate-responsive-images.mjs",
     "preview": "astro preview",
     "test:a11y": "node scripts/audit-a11y.mjs"
   },

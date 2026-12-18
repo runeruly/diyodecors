@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://api.web3forms.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://api.web3forms.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'self';">
     <meta name="robots" content="noindex">
     <meta name="description" content="Page not found. Return to DiyoDecors, premium event decoration services in DC, MD, and VA.">
     <title>Page Not Found | DiyoDecors</title>
@@ -58,11 +58,13 @@
             color: #e2b740;
             text-shadow: 0 0 40px rgba(226, 183, 64, 0.4);
             line-height: 1.1;
+            text-wrap: balance;
         }
         h2 {
             font-family: 'Cinzel', serif;
             font-size: 1.6rem;
             margin: 10px 0 20px;
+            text-wrap: balance;
         }
         p {
             color: #c9baa8;
@@ -92,6 +94,18 @@
         }
         .btn:hover {
             transform: translateY(-2px);
+        }
+        .btn:focus-visible {
+            outline: 2px solid #e2b740;
+            outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .btn {
+                transition: none;
+            }
+            .btn:hover {
+                transform: none;
+            }
         }
         @media (max-width: 480px) {
             h1 { font-size: 5rem; }

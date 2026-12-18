@@ -273,9 +273,35 @@ document.addEventListener('DOMContentLoaded', () => {
         const supportsUserInvalid = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('selector(:user-invalid)');
         const formControls = contactForm.querySelectorAll('.form-control');
 
+        const getOrCreateFieldErrorEl = (field) => {
+            if (!field.id) return null;
+            const errorId = `${field.id}-error`;
+            let errorEl = document.getElementById(errorId);
+            if (!errorEl) {
+                errorEl = document.createElement('p');
+                errorEl.id = errorId;
+                errorEl.className = 'field-error-text';
+                errorEl.hidden = true;
+                field.insertAdjacentElement('afterend', errorEl);
+            }
+            return errorEl;
+        };
+
         const syncFieldValidity = (field) => {
             const valid = field.validity.valid;
             field.setAttribute('aria-invalid', valid ? 'false' : 'true');
+            const errorEl = getOrCreateFieldErrorEl(field);
+            if (errorEl) {
+                if (!valid) {
+                    errorEl.textContent = field.validationMessage || 'Please check this field.';
+                    errorEl.hidden = false;
+                    field.setAttribute('aria-describedby', errorEl.id);
+                } else {
+                    errorEl.textContent = '';
+                    errorEl.hidden = true;
+                    field.removeAttribute('aria-describedby');
+                }
+            }
             if (!supportsUserInvalid) {
                 field.classList.toggle('user-invalid-fallback', !valid);
                 field.classList.toggle('user-valid-fallback', valid && Boolean(field.value));
@@ -310,14 +336,17 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
 
             const btn = contactForm.querySelector('button[type="submit"]');
-            const originalHtml = btn ? btn.innerHTML : 'Send Inquiry';
+            const originalBtnNodes = btn ? Array.from(btn.childNodes).map((node) => node.cloneNode(true)) : [];
 
             if (formError) {
                 formError.hidden = true;
                 formError.textContent = '';
             }
             if (btn) {
-                btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Sending...';
+                const spinner = document.createElement('span');
+                spinner.className = 'spinner';
+                spinner.setAttribute('aria-hidden', 'true');
+                btn.replaceChildren(spinner, document.createTextNode(' Sending...'));
                 btn.disabled = true;
             }
             if (formStatus) {
@@ -328,7 +357,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const restoreButton = () => {
                 if (btn) {
-                    btn.innerHTML = originalHtml;
+                    btn.replaceChildren(...originalBtnNodes.map((node) => node.cloneNode(true)));
                     btn.disabled = false;
                     btn.style.background = '';
                 }
@@ -365,7 +394,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     formControls.forEach((field) => {
                         delete field.dataset.interacted;
                         field.removeAttribute('aria-invalid');
+                        field.removeAttribute('aria-describedby');
                         field.classList.remove('user-invalid-fallback', 'user-valid-fallback');
+                        const errorEl = field.id ? document.getElementById(`${field.id}-error`) : null;
+                        if (errorEl) {
+                            errorEl.textContent = '';
+                            errorEl.hidden = true;
+                        }
                     });
 
                     // Transition form to success message
@@ -752,6 +787,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const img = card.querySelector('.portfolio-img-wrap img');
             if (img && photo.src) {
+                if (photo.srcset) {
+                    img.srcset = photo.srcset;
+                } else {
+                    img.removeAttribute('srcset');
+                }
                 img.src = photo.src;
                 img.alt = photo.caption || card.getAttribute('data-title') || 'Portfolio Image';
                 img.style.objectPosition = photo.pos || 'center center';
@@ -937,11 +977,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 const deltaX = e.changedTouches[0].clientX - lbTouchStartX;
                 const deltaY = e.changedTouches[0].clientY - lbTouchStartY;
                 if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
-                    updateVisibleCards();
+                    buildVisibleSlides();
+                    if (visibleSlides.length === 0) return;
                     if (deltaX < 0) {
-                        openLightbox((currentLightboxIndex + 1) % visibleCards.length);
+                        openLightbox((currentLightboxIndex + 1) % visibleSlides.length);
                     } else {
-                        openLightbox((currentLightboxIndex - 1 + visibleCards.length) % visibleCards.length);
+                        openLightbox((currentLightboxIndex - 1 + visibleSlides.length) % visibleSlides.length);
                     }
                 }
             }
@@ -1057,8 +1098,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const renderServiceDots = () => {
             if (!servicesDotsContainer) return;
             const visibleCards = getVisibleServiceCards();
-            servicesDotsContainer.innerHTML = '';
-            visibleCards.forEach((card, idx) => {
+            const dots = visibleCards.map((card, idx) => {
                 const dot = document.createElement('button');
                 dot.type = 'button';
                 dot.classList.add('services-dot');
@@ -1066,14 +1106,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 dot.setAttribute('data-index', idx);
                 dot.setAttribute('aria-current', idx === 0 ? 'true' : 'false');
                 dot.setAttribute('aria-label', `Go to service ${idx + 1}`);
-                servicesDotsContainer.appendChild(dot);
 
                 dot.addEventListener('click', () => {
                     syncActiveServiceDot(card);
                     const targetLeft = card.offsetLeft - (servicesGrid.clientWidth - card.offsetWidth) / 2;
                     servicesGrid.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
                 });
+                return dot;
             });
+            servicesDotsContainer.replaceChildren(...dots);
         };
 
         const servicesWrapper = servicesGrid.closest('.services-carousel-wrapper');
