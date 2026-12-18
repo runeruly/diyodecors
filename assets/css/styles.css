@@ -1322,6 +1322,31 @@ section {
     .services-dots {
         display: flex !important;
     }
+    .services-carousel-wrapper:not(.has-swiped) .services-next i {
+        animation: servicesNextNudge 2.2s ease-in-out infinite;
+    }
+    .services-grid.is-swipe-peeking .service-card {
+        animation: servicesCardPeek 1.15s cubic-bezier(0.37, 0, 0.63, 1) 0.25s 1;
+    }
+}
+
+@keyframes servicesNextNudge {
+    0%, 100% { transform: translateX(0); }
+    45% { transform: translateX(3px); }
+    65% { transform: translateX(-1px); }
+}
+
+@keyframes servicesCardPeek {
+    0% { transform: translateX(0); }
+    42% { transform: translateX(-34px); }
+    100% { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .services-carousel-wrapper:not(.has-swiped) .services-next i,
+    .services-grid.is-swipe-peeking .service-card {
+        animation: none !important;
+    }
 }
 
 .service-card {

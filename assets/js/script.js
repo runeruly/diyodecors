@@ -1038,6 +1038,34 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         };
 
+        const servicesWrapper = servicesGrid.closest('.services-carousel-wrapper');
+        const markServicesSwiped = () => {
+            if (servicesWrapper) servicesWrapper.classList.add('has-swiped');
+            servicesGrid.classList.remove('is-swipe-peeking');
+        };
+
+        servicesGrid.addEventListener('touchstart', markServicesSwiped, { passive: true, once: true });
+        servicesGrid.addEventListener('pointerdown', markServicesSwiped, { passive: true, once: true });
+        if (servicesNextBtn) servicesNextBtn.addEventListener('click', markServicesSwiped, { once: true });
+        if (servicesPrevBtn) servicesPrevBtn.addEventListener('click', markServicesSwiped, { once: true });
+
+        // Subtle one-time horizontal peek nudge on mobile when Services enters view
+        if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const swipePeekObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    const isHorizontalScroll = servicesGrid.scrollWidth > servicesGrid.clientWidth + 20;
+                    const alreadySwiped = servicesWrapper && servicesWrapper.classList.contains('has-swiped');
+                    if (isHorizontalScroll && !alreadySwiped && servicesGrid.scrollLeft < 10) {
+                        servicesGrid.classList.add('is-swipe-peeking');
+                        setTimeout(() => servicesGrid.classList.remove('is-swipe-peeking'), 1500);
+                    }
+                    observer.disconnect();
+                });
+            }, { threshold: 0.35 });
+            swipePeekObserver.observe(servicesGrid);
+        }
+
         renderServiceDots();
 
         // Category Filter Pill Clicks
