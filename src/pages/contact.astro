@@ -80,7 +80,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
             <div class="contact-form">
                 <h2 id="inquiry-form-heading">Book Your Free Consultation</h2>
-                <p class="form-intro">Fill out the form below to check date availability and schedule your consultation.</p>
+                <p class="form-intro">Share a few quick details and we&rsquo;ll reach out within 24 hours.</p>
 
                 <div id="formSuccess" class="form-success-message" role="status" aria-live="polite" tabindex="-1">
                     <div class="success-icon">
@@ -104,11 +104,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <div class="form-row">
                         <div class="form-group">
                             <label for="name">Your Name <span class="required-star" aria-hidden="true">*</span></label>
-                            <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" autocomplete="name" enterkeyhint="next" required>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="Your name" autocomplete="name" enterkeyhint="next" required>
                         </div>
                         <div class="form-group">
                             <label for="email">Email Address <span class="required-star" aria-hidden="true">*</span></label>
-                            <input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required>
                         </div>
                     </div>
 
@@ -117,14 +117,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                             <label for="event">Event Type <span class="required-star" aria-hidden="true">*</span></label>
                             <select id="event" name="event_type" class="form-control" required>
                                 <option value="">Select Event Type</option>
+                                <option value="pasni">Pasni</option>
+                                <option value="graduation">Graduation</option>
+                                <option value="gunyo_cholo">Gunyo Cholo</option>
                                 <option value="wedding">Wedding</option>
                                 <option value="birthday">Birthday</option>
                                 <option value="babyshower">Baby Shower</option>
                                 <option value="gender_reveal">Gender Reveal</option>
-                                <option value="graduation">Graduation</option>
-                                <option value="pasni">Pasni</option>
                                 <option value="bartabanda">Bartabanda</option>
-                                <option value="gunyo_cholo">Gunyo Cholo</option>
                                 <option value="diwali">Diwali &amp; Festivals</option>
                                 <option value="pujas">Special Pujas</option>
                                 <option value="anniversaries">Anniversaries</option>
@@ -133,7 +133,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                             </select>
                             <div id="custom-event-group" class="custom-event-group">
                                 <label for="custom_event" class="custom-event-label">Specify Event Type</label>
-                                <input type="text" id="custom_event" name="custom_event_type" class="form-control" placeholder="E.g., Graduation, Engagement, Corporate Event" enterkeyhint="next">
+                                <input type="text" id="custom_event" name="custom_event_type" class="form-control" placeholder="E.g., Engagement, Corporate Event" enterkeyhint="next">
                             </div>
                         </div>
                         <div class="form-group">
@@ -142,52 +142,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                         </div>
                     </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="guest_count">Guest Count <span class="optional-tag">(Optional)</span></label>
-                            <select id="guest_count" name="guest_count" class="form-control">
-                                <option value="">Select guest count</option>
-                                <option value="under_50">Under 50 guests</option>
-                                <option value="50_100">50 - 100 guests</option>
-                                <option value="100_200">100 - 200 guests</option>
-                                <option value="200_300">200 - 300 guests</option>
-                                <option value="300_500">300 - 500 guests</option>
-                                <option value="500_plus">500+ guests</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="budget">Decor Budget <span class="optional-tag">(Optional)</span></label>
-                            <select id="budget" name="budget" class="form-control">
-                                <option value="">Select budget range</option>
-                                <option value="under_500">Under $500</option>
-                                <option value="500_1000">$500 - $1,000</option>
-                                <option value="1000_2500">$1,000 - $2,500</option>
-                                <option value="2500_5000">$2,500 - $5,000</option>
-                                <option value="5000_plus">$5,000+</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="phone">Phone Number <span class="optional-tag">(Optional)</span></label>
-                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="+1 (301) 000-0000" autocomplete="tel" inputmode="tel" enterkeyhint="next">
-                        </div>
-                        <div class="form-group">
-                            <label for="venue_details">Venue Name &amp; Location <span class="optional-tag">(Optional)</span></label>
-                            <input type="text" id="venue_details" name="venue_details" class="form-control" placeholder="E.g., Ritz-Carlton, Tysons Corner, VA" enterkeyhint="next">
-                        </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="optional-tag">(Optional)</span></label>
+                        <input type="tel" id="phone" name="phone" class="form-control" placeholder="+1 (301) 000-0000" autocomplete="tel" inputmode="tel" enterkeyhint="next">
                     </div>
 
                     <div class="form-group">
-                        <label for="inspiration_links">Inspiration Photos / Moodboard Link <span class="optional-tag">(Optional)</span></label>
-                        <input type="text" id="inspiration_links" name="inspiration_links" class="form-control" placeholder="Paste a Pinterest board, Instagram post, or Google Drive link" inputmode="url" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="inspiration-help">
-                        <span id="inspiration-help" class="form-field-hint">Have screenshots on your phone? You can also share photos directly with us on <a href="contact" data-wa-contact="umana" data-wa-msg="Hi DiyoDecors, here are some inspiration photos for my upcoming event." target="_blank" rel="noopener noreferrer">WhatsApp</a>.</span>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="message">Event Vision, Themes or Special Requirements <span class="optional-tag">(Optional)</span></label>
-                        <textarea id="message" name="message" class="form-control form-textarea" placeholder="Tell us more about your design vision, preferred colors, traditional requirements (Mandap, Pasni, etc.), or questions..."></textarea>
+                        <label for="message">Tell Us About Your Event <span class="optional-tag">(Optional)</span></label>
+                        <textarea id="message" name="message" rows="3" class="form-control form-textarea" placeholder="Theme, city/venue, or any questions..."></textarea>
                     </div>
 
                     <div id="formStatus" class="sr-only" role="status" aria-live="polite"></div>
