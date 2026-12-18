@@ -100,6 +100,9 @@ import { services } from '../data/services.js';
         <div class="services-dots" role="group" aria-label="Service carousel pagination"></div>
     </section>
 
+    <!-- Featured Creations + Interactive Stage Hotspot Showcase -->
+    <HotspotShowcase />
+
     <!-- Intro Teaser Section -->
     <section class="intro-teaser">
         <div class="intro-teaser-content">
@@ -141,42 +144,42 @@ import { services } from '../data/services.js';
         </div>
     </section>
 
-    <!-- Featured Creations + Interactive Stage Hotspot Showcase -->
-    <HotspotShowcase />
-
-    <!-- How It Works -->
+    <!-- How It Works (Compact 4-Step Flow) -->
     <section class="how-it-works" id="how-it-works">
         <div class="section-header">
             <span class="editorial-pretitle">Four Simple Steps</span>
             <h2>How It <span class="text-gold editorial-italic">Works</span></h2>
-            <p>From your first message to venue teardown, here is how we plan and build your event decor.</p>
         </div>
-        <div class="how-steps">
-            <div class="how-step spotlight-card reveal-up">
-                <span class="how-step-num">1</span>
-                <div class="how-step-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></div>
-                <h3>Reach Out</h3>
-                <p>Send us an inquiry or message on WhatsApp with your event type, date, and vision.</p>
-            </div>
-            <div class="how-step spotlight-card reveal-up">
-                <span class="how-step-num">2</span>
-                <div class="how-step-icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i></div>
-                <h3>Free Consultation</h3>
-                <p>We discuss your theme, colors, and layout, and check availability within 24 hours.</p>
-            </div>
-            <div class="how-step spotlight-card reveal-up">
-                <span class="how-step-num">3</span>
-                <div class="how-step-icon"><i class="fa-solid fa-file-signature" aria-hidden="true"></i></div>
-                <h3>Custom Proposal</h3>
-                <p>Receive a tailored design and quote, then lock in your date with a small deposit.</p>
-            </div>
-            <div class="how-step spotlight-card reveal-up">
-                <span class="how-step-num">4</span>
-                <div class="how-step-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
-                <h3>We Set Up</h3>
-                <p>Our team delivers, styles, and tears down on event day so you can focus on your guests.</p>
-            </div>
-        </div>
+        <ol class="how-steps">
+            <li class="how-step">
+                <span class="how-step-num" aria-hidden="true">1</span>
+                <div class="how-step-body">
+                    <h3>Reach Out</h3>
+                    <p>Share your event type, date, and vision via inquiry or WhatsApp.</p>
+                </div>
+            </li>
+            <li class="how-step">
+                <span class="how-step-num" aria-hidden="true">2</span>
+                <div class="how-step-body">
+                    <h3>Free Consultation</h3>
+                    <p>Align on theme, colors, and availability within 24 hours.</p>
+                </div>
+            </li>
+            <li class="how-step">
+                <span class="how-step-num" aria-hidden="true">3</span>
+                <div class="how-step-body">
+                    <h3>Custom Proposal</h3>
+                    <p>Review your tailored quote and reserve your date with a deposit.</p>
+                </div>
+            </li>
+            <li class="how-step">
+                <span class="how-step-num" aria-hidden="true">4</span>
+                <div class="how-step-body">
+                    <h3>We Set Up</h3>
+                    <p>Full delivery, styling, and teardown on event day.</p>
+                </div>
+            </li>
+        </ol>
     </section>
 
     <!-- Call to Action -->
