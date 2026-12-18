@@ -42,8 +42,8 @@ const servicesHref = isHome ? '#services' : '/#services';
         <div class="footer-links">
             <h2>Contact Info</h2>
             <ul>
-                <li><i class="fas fa-phone text-gold" aria-hidden="true"></i> <a href="tel:+13012817165">+1 (301) 281-7165</a> (Umana)</li>
-                <li><i class="fas fa-phone text-gold" aria-hidden="true"></i> <a href="tel:+12403967635">+1 (240) 396-7635</a> (Deepa)</li>
+                <li><i class="fas fa-phone text-gold" aria-hidden="true"></i> <a href="contact" data-phone-text="umana">Call Umana</a> (Umana)</li>
+                <li><i class="fas fa-phone text-gold" aria-hidden="true"></i> <a href="contact" data-phone-text="deepa">Call Deepa</a> (Deepa)</li>
                 <li><i class="fas fa-envelope text-gold" aria-hidden="true"></i> <a href="mailto:contact@diyodecors.com">contact@diyodecors.com</a></li>
                 <li><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Germantown, MD 20876</li>
                 <li><i class="fas fa-car text-gold" aria-hidden="true"></i> Serving DC, MD, VA</li>
@@ -58,12 +58,12 @@ const servicesHref = isHome ? '#services' : '/#services';
 
 <!-- Floating Luxury Quick-Contact Capsule -->
 <div class="mobile-contact-bar" role="region" aria-label="Quick contact actions">
-    <a href="tel:+13012817165" class="mc-bar-btn mc-call" aria-label="Call Us at DiyoDecors">
+    <a href="contact" data-phone-dial="umana" class="mc-bar-btn mc-call" aria-label="Call Us at DiyoDecors">
         <span class="mc-icon-wrap"><i class="fas fa-phone-alt" aria-hidden="true"></i></span>
         <span class="mc-label">Call Us</span>
     </a>
     <span class="mc-divider" aria-hidden="true"></span>
-    <a href="https://wa.me/13012817165?text=Hi%20DiyoDecors%2C%20I%27m%20interested%20in%20your%20event%20decoration%20services." target="_blank" rel="noopener noreferrer" class="mc-bar-btn mc-wa" aria-label="Chat on WhatsApp">
+    <a href="contact" data-wa-contact="umana" data-wa-msg="Hi DiyoDecors, I'm interested in your event decoration services." target="_blank" rel="noopener noreferrer" class="mc-bar-btn mc-wa" aria-label="Chat on WhatsApp">
         <span class="mc-icon-wrap"><i class="fab fa-whatsapp" aria-hidden="true"></i></span>
         <span class="mc-label">WhatsApp</span>
     </a>

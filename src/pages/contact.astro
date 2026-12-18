@@ -37,8 +37,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <div class="info-text">
                         <h3>Call Us</h3>
                         <div class="phone-list">
-                            <p><a href="tel:+13012817165">+1 (301) 281-7165</a> <span class="phone-name">(Umana)</span></p>
-                            <p><a href="tel:+12403967635">+1 (240) 396-7635</a> <span class="phone-name">(Deepa)</span></p>
+                            <p><a href="contact" data-phone-text="umana">Call Umana</a> <span class="phone-name">(Umana)</span></p>
+                            <p><a href="contact" data-phone-text="deepa">Call Deepa</a> <span class="phone-name">(Deepa)</span></p>
                             <p class="phone-hours"><i class="far fa-clock" aria-hidden="true"></i> Mon-Fri: 9am - 9pm</p>
                         </div>
                     </div>
@@ -182,7 +182,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <div class="form-group">
                         <label for="inspiration_links">Inspiration Photos / Moodboard Link <span class="optional-tag">(Optional)</span></label>
                         <input type="text" id="inspiration_links" name="inspiration_links" class="form-control" placeholder="Paste a Pinterest board, Instagram post, or Google Drive link" inputmode="url" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="inspiration-help">
-                        <span id="inspiration-help" class="form-field-hint">Have screenshots on your phone? You can also share photos directly with us on <a href="https://wa.me/13012817165?text=Hi%20DiyoDecors%2C%20here%20are%20some%20inspiration%20photos%20for%20my%20upcoming%20event." target="_blank" rel="noopener noreferrer">WhatsApp</a>.</span>
+                        <span id="inspiration-help" class="form-field-hint">Have screenshots on your phone? You can also share photos directly with us on <a href="contact" data-wa-contact="umana" data-wa-msg="Hi DiyoDecors, here are some inspiration photos for my upcoming event." target="_blank" rel="noopener noreferrer">WhatsApp</a>.</span>
                     </div>
 
                     <div class="form-group">

@@ -4,6 +4,42 @@ document.querySelectorAll('link[data-async-css]').forEach((link) => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Anti-scrape phone number hydration (keeps raw HTML & JS free of plaintext numbers)
+    const encodedContacts = {
+        umana: [56, 58, 55, 56, 57, 63, 56, 62, 56, 61, 60],
+        deepa: [56, 57, 59, 55, 58, 64, 61, 62, 61, 58, 60]
+    };
+    const decodeDigits = (key) => {
+        const arr = encodedContacts[key];
+        return arr ? arr.map((n) => String.fromCharCode(n - 7)).join('') : '';
+    };
+    const formatPhoneDisplay = (digits) => {
+        if (digits.length !== 11) return '';
+        return `+${digits[0]} (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7)}`;
+    };
+
+    document.querySelectorAll('[data-phone-text]').forEach((el) => {
+        const digits = decodeDigits(el.getAttribute('data-phone-text'));
+        if (!digits) return;
+        const formatted = formatPhoneDisplay(digits);
+        el.textContent = formatted;
+        if (el.tagName === 'A') el.setAttribute('href', `tel:+${digits}`);
+    });
+
+    document.querySelectorAll('[data-phone-dial]').forEach((el) => {
+        const digits = decodeDigits(el.getAttribute('data-phone-dial'));
+        if (!digits || el.tagName !== 'A') return;
+        el.setAttribute('href', `tel:+${digits}`);
+    });
+
+    document.querySelectorAll('[data-wa-contact]').forEach((el) => {
+        const digits = decodeDigits(el.getAttribute('data-wa-contact'));
+        if (!digits || el.tagName !== 'A') return;
+        const msg = el.getAttribute('data-wa-msg') || '';
+        const query = msg ? `?text=${encodeURIComponent(msg)}` : '';
+        el.setAttribute('href', `https://wa.me/${digits}${query}`);
+    });
+
     // Clean URL Bar: Strip .html extension if visited via a direct .html URL
     if (window.location.pathname.endsWith('.html') && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
         const cleanPath = window.location.pathname
@@ -352,10 +388,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         }, 400);
                     }, 800);
                 } else {
-                    showFormError('We could not send your inquiry right now. Your details are still here—please try again, or call/WhatsApp us at +1 (301) 281-7165.');
+                    const fallbackPhone = formatPhoneDisplay(decodeDigits('umana'));
+                    showFormError(`We could not send your inquiry right now. Your details are still here—please try again, or call/WhatsApp us at ${fallbackPhone}.`);
                 }
             } catch (error) {
-                showFormError('Network error—we could not reach our server. Check your connection and try again, or call/WhatsApp us at +1 (301) 281-7165.');
+                const fallbackPhone = formatPhoneDisplay(decodeDigits('umana'));
+                showFormError(`Network error—we could not reach our server. Check your connection and try again, or call/WhatsApp us at ${fallbackPhone}.`);
             }
         });
     }
