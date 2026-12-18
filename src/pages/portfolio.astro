@@ -1,5 +1,45 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AiConceptDialog from '../components/AiConceptDialog.astro';
+
+const pasniPhotos = JSON.stringify([
+  {
+    src: 'assets/images/portfolio/pasni_1_enhanced.webp',
+    caption: 'Pasni Ceremony Stage',
+    pos: 'center center'
+  },
+  {
+    src: 'assets/images/portfolio/pasni_2_enhanced.webp',
+    caption: 'Pasni Celebration Hall',
+    pos: 'center center'
+  }
+]);
+
+const graduationPhotos = JSON.stringify([
+  {
+    src: 'assets/images/portfolio/graduation_1_enhanced.webp',
+    caption: 'Congrats Kabya Graduation Arch',
+    pos: 'center 24%'
+  },
+  {
+    src: 'assets/images/portfolio/graduation_2_enhanced.webp',
+    caption: 'Graduation Table Details & Favor Boxes',
+    pos: 'center 68%'
+  }
+]);
+
+const gunyoCholoPhotos = JSON.stringify([
+  {
+    src: 'assets/images/portfolio/gunyo_cholo_1_enhanced.webp',
+    caption: 'Ceremony Backdrop & Brass Altar',
+    pos: 'center 46%'
+  },
+  {
+    src: 'assets/images/portfolio/gunyo_cholo_2_enhanced.webp',
+    caption: 'Ceremony Blessing Portrait',
+    pos: 'center 38%'
+  }
+]);
 ---
 <BaseLayout
   title="Portfolio | DiyoDecors"
@@ -34,68 +74,81 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <!-- Filterable Portfolio Grid -->
         <div class="portfolio-grid">
-            <!-- Item 1: Pasni Stage -->
-            <div class="portfolio-card spotlight-card" tabindex="0" role="button" aria-haspopup="dialog" data-category="traditional" data-title="Pasni Ceremony Stage" data-location="Germantown, MD" data-desc="An enhanced traditional Nepalese Pasni ceremony setup featuring a red draped shell sofa, gold sequined backdrop, and vibrant red and white drapes." data-image="assets/images/portfolio/pasni_1_enhanced.webp">
+            <!-- Event 1: Pasni Ceremony (2 Photos) -->
+            <article class="portfolio-card spotlight-card has-gallery" data-category="traditional" data-service="pasni" data-title="Pasni Ceremony" data-location="Germantown, MD" data-desc="Traditional Nepalese Pasni stage and banquet hall styling featuring a red draped shell loveseat, gold sequined backdrop, crimson satin runners, and fresh floral bud vases." data-image="assets/images/portfolio/pasni_1_enhanced.webp" data-photos={pasniPhotos} data-active-photo="0">
+                <button type="button" class="portfolio-card-trigger" aria-haspopup="dialog" aria-label="View photos for Pasni Ceremony"></button>
+                <button type="button" class="card-photo-nav card-photo-prev" aria-label="Previous Pasni Ceremony photo"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="card-photo-nav card-photo-next" aria-label="Next Pasni Ceremony photo"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                <span class="card-photo-counter" aria-hidden="true">1 / 2</span>
                 <div class="portfolio-img-wrap">
-                    <img src="assets/images/portfolio/pasni_1_enhanced.webp" width="1024" height="1024" alt="Pasni Ceremony Stage" loading="lazy" decoding="async">
+                    <img src="assets/images/portfolio/pasni_1_enhanced.webp" width="1248" height="832" alt="Pasni Ceremony Stage" loading="lazy" decoding="async">
+                    <div class="card-photo-dots" aria-hidden="true">
+                        <span class="card-photo-dot active"></span>
+                        <span class="card-photo-dot"></span>
+                    </div>
                     <div class="portfolio-overlay">
                         <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
                 </div>
                 <div class="portfolio-card-info">
-                    <span class="portfolio-tag">Traditional</span>
-                    <h3>Pasni Ceremony Stage</h3>
+                    <span class="portfolio-tag">Traditional &bull; 2 Photos</span>
+                    <h3>Pasni Ceremony</h3>
                     <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Germantown, MD</p>
                 </div>
-            </div>
+            </article>
 
-            <!-- Item 2: Pasni Hall Decor -->
-            <div class="portfolio-card spotlight-card" tabindex="0" role="button" aria-haspopup="dialog" data-category="traditional" data-title="Pasni Celebration Hall" data-location="Germantown, MD" data-desc="Elegant banquet hall configuration for Pasni celebration with red satin runners, floral arrangements, and custom lighting." data-image="assets/images/portfolio/pasni_2_enhanced.webp">
+            <!-- Event 2: Graduation Celebration (2 Photos) -->
+            <article class="portfolio-card spotlight-card has-gallery" data-category="graduations" data-service="graduations" data-title="Graduation Celebration" data-location="Rockville, MD" data-desc="Custom organic balloon garland arch in ivory, black, and chrome gold with personalized Class of 2026 signage, paired with matching table settings and custom favor boxes." data-image="assets/images/portfolio/graduation_1_enhanced.webp" data-photos={graduationPhotos} data-active-photo="0">
+                <button type="button" class="portfolio-card-trigger" aria-haspopup="dialog" aria-label="View photos for Graduation Celebration"></button>
+                <button type="button" class="card-photo-nav card-photo-prev" aria-label="Previous Graduation Celebration photo"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="card-photo-nav card-photo-next" aria-label="Next Graduation Celebration photo"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                <span class="card-photo-counter" aria-hidden="true">1 / 2</span>
                 <div class="portfolio-img-wrap">
-                    <img src="assets/images/portfolio/pasni_2_enhanced.webp" width="800" height="800" alt="Pasni Celebration Hall" loading="lazy" decoding="async">
+                    <img src="assets/images/portfolio/graduation_1_enhanced.webp" width="864" height="1152" style="object-position: center 24%;" alt="Congrats Kabya Graduation Arch" loading="lazy" decoding="async">
+                    <div class="card-photo-dots" aria-hidden="true">
+                        <span class="card-photo-dot active"></span>
+                        <span class="card-photo-dot"></span>
+                    </div>
                     <div class="portfolio-overlay">
                         <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
                     </div>
                 </div>
                 <div class="portfolio-card-info">
-                    <span class="portfolio-tag">Traditional</span>
-                    <h3>Pasni Celebration Hall</h3>
+                    <span class="portfolio-tag">Graduations &bull; 2 Photos</span>
+                    <h3>Graduation Celebration</h3>
+                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Rockville, MD</p>
+                </div>
+            </article>
+
+            <!-- Event 3: Gunyo Cholo & Dahi Chiura (2 Photos) -->
+            <article class="portfolio-card spotlight-card has-gallery" data-category="traditional" data-service="gunyo-cholo" data-title="Gunyo Cholo & Dahi Chiura" data-location="Germantown, MD" data-desc="Authentic red-rose floral backdrop with green vine garlands, gold-trimmed red velvet seating, traditional brass lamps, and ceremonial offerings for an intimate family celebration." data-image="assets/images/portfolio/gunyo_cholo_1_enhanced.webp" data-photos={gunyoCholoPhotos} data-active-photo="0">
+                <button type="button" class="portfolio-card-trigger" aria-haspopup="dialog" aria-label="View photos for Gunyo Cholo and Dahi Chiura"></button>
+                <button type="button" class="card-photo-nav card-photo-prev" aria-label="Previous Gunyo Cholo photo"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="card-photo-nav card-photo-next" aria-label="Next Gunyo Cholo photo"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                <span class="card-photo-counter" aria-hidden="true">1 / 2</span>
+                <div class="portfolio-img-wrap">
+                    <img src="assets/images/portfolio/gunyo_cholo_1_enhanced.webp" width="864" height="1152" style="object-position: center 46%;" alt="Ceremony Backdrop & Brass Altar" loading="lazy" decoding="async">
+                    <div class="card-photo-dots" aria-hidden="true">
+                        <span class="card-photo-dot active"></span>
+                        <span class="card-photo-dot"></span>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                    </div>
+                </div>
+                <div class="portfolio-card-info">
+                    <span class="portfolio-tag">Traditional &bull; 2 Photos</span>
+                    <h3>Gunyo Cholo &amp; Dahi Chiura</h3>
                     <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Germantown, MD</p>
                 </div>
-            </div>
+            </article>
 
-            <!-- Item 3: Graduation Arch -->
-            <div class="portfolio-card spotlight-card" tabindex="0" role="button" aria-haspopup="dialog" data-category="graduations" data-title="Congrats Kabya Graduation Arch" data-location="Rockville, MD" data-desc="Custom organic balloon garland arch in black, white, and gold with personalized arch backdrop sign for Class of 2026." data-image="assets/images/portfolio/graduation_1_enhanced.webp">
-                <div class="portfolio-img-wrap">
-                    <img src="assets/images/portfolio/graduation_1_enhanced.webp" width="800" height="800" alt="Congrats Kabya Graduation Arch" loading="lazy" decoding="async">
-                    <div class="portfolio-overlay">
-                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
-                    </div>
-                </div>
-                <div class="portfolio-card-info">
-                    <span class="portfolio-tag">Graduations</span>
-                    <h3>Graduation Backdrop Arch</h3>
-                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Rockville, MD</p>
-                </div>
-            </div>
-
-            <!-- Item 4: Graduation Table Setting -->
-            <div class="portfolio-card spotlight-card" tabindex="0" role="button" aria-haspopup="dialog" data-category="graduations" data-title="Graduation Table Details" data-location="Rockville, MD" data-desc="Intricate table setting details featuring glossy dark wood tables, crystal glassware, custom favor boxes, and signature Diyo cards." data-image="assets/images/portfolio/graduation_2_enhanced.webp">
-                <div class="portfolio-img-wrap">
-                    <img src="assets/images/portfolio/graduation_2_enhanced.webp" width="800" height="800" alt="Graduation Table Details" loading="lazy" decoding="async">
-                    <div class="portfolio-overlay">
-                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
-                    </div>
-                </div>
-                <div class="portfolio-card-info">
-                    <span class="portfolio-tag">Graduations</span>
-                    <h3>Graduation Table Details</h3>
-                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Rockville, MD</p>
-                </div>
-            </div>
-
-            <!-- Item 6: Bartabanda Ceremony Setup -->
-            <div class="portfolio-card spotlight-card" tabindex="0" role="button" aria-haspopup="dialog" data-category="traditional" data-title="Bartabanda Ceremony Setup" data-location="Gaithersburg, MD" data-desc="Authentic sacred thread ceremony setup incorporating traditional brass vessels, fresh marigold garlands, and ritual seating." data-image="assets/images/service-bartabanda.webp">
+            <!-- Item 7: Bartabanda Ceremony Setup -->
+            <article class="portfolio-card spotlight-card" data-category="traditional" data-ai-concept="true" data-service="bartabanda" data-title="Bartabanda Ceremony Setup" data-location="Gaithersburg, MD" data-desc="Authentic sacred thread ceremony setup incorporating traditional brass vessels, fresh marigold garlands, and ritual seating." data-image="assets/images/service-bartabanda.webp">
+                <button type="button" class="portfolio-card-trigger" aria-haspopup="dialog" aria-label="View details for Bartabanda Sacred Setup"></button>
+                <button type="button" class="ai-concept-badge" data-ai-concept="Bartabanda Sacred Setup" data-ai-service="bartabanda" aria-haspopup="dialog" aria-label="Concept preview info for Bartabanda Sacred Setup" title="Concept preview info">
+                    <i class="fas fa-info" aria-hidden="true"></i>
+                </button>
                 <div class="portfolio-img-wrap">
                     <img src="assets/images/service-bartabanda.webp" width="800" height="800" alt="Bartabanda Ceremony Setup" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
@@ -107,25 +160,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <h3>Bartabanda Sacred Setup</h3>
                     <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Gaithersburg, MD</p>
                 </div>
-            </div>
-
-            <!-- Item 7: Gunyo Cholo Celebration -->
-            <div class="portfolio-card spotlight-card" tabindex="0" role="button" aria-haspopup="dialog" data-category="traditional" data-title="Gunyo Cholo Backdrop" data-location="Silver Spring, MD" data-desc="Vibrant red, green, and gold coming-of-age ceremony backdrop with cultural motifs and elegant seating." data-image="assets/images/service-gunyo-cholo.webp">
-                <div class="portfolio-img-wrap">
-                    <img src="assets/images/service-gunyo-cholo.webp" width="800" height="800" alt="Gunyo Cholo Backdrop" loading="lazy" decoding="async">
-                    <div class="portfolio-overlay">
-                        <span class="portfolio-zoom-icon"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
-                    </div>
-                </div>
-                <div class="portfolio-card-info">
-                    <span class="portfolio-tag">Traditional</span>
-                    <h3>Gunyo Cholo Backdrop</h3>
-                    <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Silver Spring, MD</p>
-                </div>
-            </div>
+            </article>
 
             <!-- Item 8: Birthday Party Backdrop -->
-            <div class="portfolio-card spotlight-card" tabindex="0" role="button" aria-haspopup="dialog" data-category="birthdays" data-title="Vibrant Birthday Backdrop" data-location="Fairfax, VA" data-desc="Creative theme decoration with organic balloon sculptures, personalized backdrop signage, and cake table display." data-image="assets/images/service-birthday.webp">
+            <article class="portfolio-card spotlight-card" data-category="birthdays" data-ai-concept="true" data-service="birthdays" data-title="Vibrant Birthday Backdrop" data-location="Fairfax, VA" data-desc="Creative theme decoration with organic balloon sculptures, personalized backdrop signage, and cake table display." data-image="assets/images/service-birthday.webp">
+                <button type="button" class="portfolio-card-trigger" aria-haspopup="dialog" aria-label="View details for Vibrant Birthday Backdrop"></button>
+                <button type="button" class="ai-concept-badge" data-ai-concept="Vibrant Birthday Backdrop" data-ai-service="birthdays" aria-haspopup="dialog" aria-label="Concept preview info for Vibrant Birthday Backdrop" title="Concept preview info">
+                    <i class="fas fa-info" aria-hidden="true"></i>
+                </button>
                 <div class="portfolio-img-wrap">
                     <img src="assets/images/service-birthday.webp" width="800" height="800" alt="Vibrant Birthday Backdrop" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
@@ -137,10 +179,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <h3>Vibrant Birthday Backdrop</h3>
                     <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Fairfax, VA</p>
                 </div>
-            </div>
+            </article>
 
             <!-- Item 9: Baby Shower Celebration -->
-            <div class="portfolio-card spotlight-card" tabindex="0" role="button" aria-haspopup="dialog" data-category="birthdays" data-title="Soft Pastel Baby Shower" data-location="Tysons, VA" data-desc="Soft, elegant pastel arch and floral setup to welcome the new arrival in style." data-image="assets/images/service-babyshower.webp">
+            <article class="portfolio-card spotlight-card" data-category="birthdays" data-ai-concept="true" data-service="babyshower" data-title="Soft Pastel Baby Shower" data-location="Tysons, VA" data-desc="Soft, elegant pastel arch and floral setup to welcome the new arrival in style." data-image="assets/images/service-babyshower.webp">
+                <button type="button" class="portfolio-card-trigger" aria-haspopup="dialog" aria-label="View details for Pastel Baby Shower Setup"></button>
+                <button type="button" class="ai-concept-badge" data-ai-concept="Pastel Baby Shower Setup" data-ai-service="babyshower" aria-haspopup="dialog" aria-label="Concept preview info for Pastel Baby Shower Setup" title="Concept preview info">
+                    <i class="fas fa-info" aria-hidden="true"></i>
+                </button>
                 <div class="portfolio-img-wrap">
                     <img src="assets/images/service-babyshower.webp" width="800" height="800" alt="Soft Pastel Baby Shower" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
@@ -152,10 +198,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <h3>Pastel Baby Shower Setup</h3>
                     <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Tysons, VA</p>
                 </div>
-            </div>
+            </article>
 
             <!-- Item 10: Milestone Anniversary Gala -->
-            <div class="portfolio-card spotlight-card" tabindex="0" role="button" aria-haspopup="dialog" data-category="weddings" data-title="Milestone Anniversary Setup" data-location="Washington, DC" data-desc="Sophisticated decor with crystal accents, deep burgundy drapes, and warm candle illumination." data-image="assets/images/service-anniversaries.webp">
+            <article class="portfolio-card spotlight-card" data-category="weddings" data-ai-concept="true" data-service="anniversaries" data-title="Milestone Anniversary Setup" data-location="Washington, DC" data-desc="Sophisticated decor with crystal accents, deep burgundy drapes, and warm candle illumination." data-image="assets/images/service-anniversaries.webp">
+                <button type="button" class="portfolio-card-trigger" aria-haspopup="dialog" aria-label="View details for Milestone Anniversary Setup"></button>
+                <button type="button" class="ai-concept-badge" data-ai-concept="Milestone Anniversary Setup" data-ai-service="anniversaries" aria-haspopup="dialog" aria-label="Concept preview info for Milestone Anniversary Setup" title="Concept preview info">
+                    <i class="fas fa-info" aria-hidden="true"></i>
+                </button>
                 <div class="portfolio-img-wrap">
                     <img src="assets/images/service-anniversaries.webp" width="800" height="800" alt="Milestone Anniversary Setup" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
@@ -167,10 +217,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <h3>Milestone Anniversary Setup</h3>
                     <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Washington, DC</p>
                 </div>
-            </div>
+            </article>
 
             <!-- Item 11: Diwali Festival Setup -->
-            <div class="portfolio-card spotlight-card" tabindex="0" role="button" aria-haspopup="dialog" data-category="traditional" data-title="Diwali Light Festival Setup" data-location="Germantown, MD" data-desc="Radiant festival decor featuring handcrafted diyos, floral rangoli patterns, and warm ambient string lights." data-image="assets/images/service-diwali.webp">
+            <article class="portfolio-card spotlight-card" data-category="traditional" data-ai-concept="true" data-service="diwali" data-title="Diwali Light Festival Setup" data-location="Germantown, MD" data-desc="Radiant festival decor featuring handcrafted diyos, floral rangoli patterns, and warm ambient string lights." data-image="assets/images/service-diwali.webp">
+                <button type="button" class="portfolio-card-trigger" aria-haspopup="dialog" aria-label="View details for Diwali Festival Setup"></button>
+                <button type="button" class="ai-concept-badge" data-ai-concept="Diwali Festival Setup" data-ai-service="diwali" aria-haspopup="dialog" aria-label="Concept preview info for Diwali Festival Setup" title="Concept preview info">
+                    <i class="fas fa-info" aria-hidden="true"></i>
+                </button>
                 <div class="portfolio-img-wrap">
                     <img src="assets/images/service-diwali.webp" width="800" height="800" alt="Diwali Light Festival Setup" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
@@ -182,10 +236,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <h3>Diwali Festival Setup</h3>
                     <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Germantown, MD</p>
                 </div>
-            </div>
+            </article>
 
             <!-- Item 12: Special Puja Mandap -->
-            <div class="portfolio-card spotlight-card" tabindex="0" role="button" aria-haspopup="dialog" data-category="traditional" data-title="Spiritual Puja Altar" data-location="Frederick, MD" data-desc="Serene and peaceful traditional altar with yellow marigolds, brass kalash items, and sacred drapery." data-image="assets/images/service-pujas.webp">
+            <article class="portfolio-card spotlight-card" data-category="traditional" data-ai-concept="true" data-service="pujas" data-title="Spiritual Puja Altar" data-location="Frederick, MD" data-desc="Serene and peaceful traditional altar with yellow marigolds, brass kalash items, and sacred drapery." data-image="assets/images/service-pujas.webp">
+                <button type="button" class="portfolio-card-trigger" aria-haspopup="dialog" aria-label="View details for Spiritual Puja Altar"></button>
+                <button type="button" class="ai-concept-badge" data-ai-concept="Spiritual Puja Altar" data-ai-service="pujas" aria-haspopup="dialog" aria-label="Concept preview info for Spiritual Puja Altar" title="Concept preview info">
+                    <i class="fas fa-info" aria-hidden="true"></i>
+                </button>
                 <div class="portfolio-img-wrap">
                     <img src="assets/images/service-pujas.webp" width="800" height="800" alt="Spiritual Puja Altar" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
@@ -197,7 +255,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <h3>Spiritual Puja Altar</h3>
                     <p class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Frederick, MD</p>
                 </div>
-            </div>
+            </article>
         </div>
     </section>
 
@@ -214,8 +272,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="lightbox-details">
                     <span id="lightboxTag" class="portfolio-tag">Category</span>
                     <h2 id="lightboxTitle">Project Title</h2>
+                    <p id="lightboxPhotoCaption" class="lightbox-photo-caption" hidden></p>
                     <p id="lightboxLocation" class="portfolio-loc"><i class="fas fa-map-marker-alt text-gold" aria-hidden="true"></i> Location</p>
                     <p id="lightboxDesc">Description</p>
+                    <p id="lightboxAiNote" class="lightbox-ai-note" hidden>
+                        <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+                        <span>AI concept preview for now &mdash; waiting for your celebration to bring it to life for real!</span>
+                    </p>
                     <a href="contact" id="lightboxBookBtn" class="btn btn-primary">Book Similar Setup</a>
                 </div>
             </div>
@@ -229,4 +292,5 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             consultation.</p>
         <a href="contact" class="btn btn-primary">Book a Free Consultation</a>
     </section>
+    <AiConceptDialog />
 </BaseLayout>

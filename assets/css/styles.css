@@ -388,19 +388,19 @@ nav ul li a.nav-cta.active {
     background-size: cover;
     background-position: center;
     opacity: 0;
-    transition: opacity 1.6s ease-in-out;
-    transform: scale(1.06);
+    transition: opacity 2s ease-in-out;
+    transform: scale(1.04);
     backface-visibility: hidden;
 }
 
 .hero-slide.active {
     opacity: 1;
     will-change: transform, opacity;
-    animation: kenBurns 8s ease-out forwards;
+    animation: kenBurns 10s ease-out forwards;
 }
 
 @keyframes kenBurns {
-    0% { transform: scale(1.06); }
+    0% { transform: scale(1.04); }
     100% { transform: scale(1); }
 }
 
@@ -761,33 +761,94 @@ section {
 
 /* Meet the Founders Section */
 .about-founders {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.about-essence {
     margin-top: 80px;
-    padding-top: 60px;
+    padding-top: 70px;
     border-top: 1px solid rgba(179, 139, 34, 0.2);
 }
 
 .founders-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 420px));
-    gap: 40px;
+    grid-template-columns: minmax(0, 360px) minmax(0, 410px) minmax(0, 360px);
+    gap: 28px;
     justify-content: center;
+    align-items: stretch;
     margin-top: 40px;
+    perspective: 1200px;
+}
+
+.founder-spotlight-card {
+    border-color: rgba(179, 139, 34, 0.35);
+    box-shadow: 0 14px 36px rgba(74, 59, 50, 0.09);
+}
+
+.founder-spotlight-img-wrapper {
+    width: 100%;
+    height: 360px;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    border: 3px solid #fff;
+    box-shadow: 0 10px 26px rgba(26, 15, 10, 0.14);
+    transition: var(--transition);
+}
+
+.founder-spotlight-card:hover .founder-spotlight-img-wrapper {
+    border-color: var(--primary-gold);
+    box-shadow: 0 10px 30px rgba(226, 183, 64, 0.25);
+}
+
+.founder-spotlight-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.founder-spotlight-card:hover .founder-spotlight-img {
+    transform: scale(1.05);
 }
 
 .founder-card {
     background: #fffbef;
-    border-radius: 20px;
-    border: 1px solid rgba(179, 139, 34, 0.15);
-    padding: 30px;
+    border-radius: 22px;
+    border: 1px solid rgba(179, 139, 34, 0.18);
+    padding: 24px;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(74, 59, 50, 0.05);
-    transition: var(--transition);
+    box-shadow: 0 12px 32px rgba(74, 59, 50, 0.07);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: flex-start;
 }
 
-.founder-card:hover {
+.founder-card-3d {
+    padding: 18px 18px 26px;
+    transform-style: preserve-3d;
+    will-change: transform;
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --glare-x: 50%;
+    --glare-y: 35%;
+    --glare-opacity: 0;
+    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    box-shadow: 0 16px 38px rgba(74, 59, 50, 0.1), 0 0 0 1px rgba(226, 183, 64, 0.12);
+}
+
+.founder-card-3d:hover {
+    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-8px) scale(1.015);
+    box-shadow: 0 28px 55px rgba(26, 15, 10, 0.2), 0 0 28px rgba(226, 183, 64, 0.28);
+    border-color: var(--primary-gold);
+}
+
+.founder-card:not(.founder-card-3d):hover {
     transform: translateY(-5px);
     box-shadow: 0 15px 35px rgba(179, 139, 34, 0.15);
     border-color: var(--primary-gold);
@@ -795,19 +856,50 @@ section {
 
 .founder-img-wrapper {
     position: relative;
-    width: 240px;
-    height: 320px;
-    border-radius: 80px 80px 15px 15px; /* Cathedral archway, less aggressive, preserves heads */
+    width: 100%;
+    height: 390px;
+    border-radius: 140px 140px 18px 18px; /* Grand cathedral arch framing larger portraits */
     overflow: hidden;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
     border: 3px solid #fff;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-    transition: var(--transition);
+    box-shadow: 0 14px 32px rgba(26, 15, 10, 0.18), 0 0 0 1px rgba(226, 183, 64, 0.3);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    transform: translateZ(26px);
 }
 
-.founder-card:hover .founder-img-wrapper {
+.founder-card-3d:hover .founder-img-wrapper {
     border-color: var(--primary-gold);
-    box-shadow: 0 8px 30px rgba(226, 183, 64, 0.25);
+    box-shadow: 0 20px 42px rgba(26, 15, 10, 0.24), 0 0 26px rgba(226, 183, 64, 0.42);
+    transform: translateZ(36px);
+}
+
+.founder-3d-glare {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: var(--glare-opacity, 0);
+    background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 35%), rgba(255, 245, 205, 0.38) 0%, rgba(226, 183, 64, 0.12) 32%, transparent 65%);
+    mix-blend-mode: soft-light;
+    transition: opacity 0.3s ease;
+}
+
+.founder-card-3d .founder-details {
+    transform: translateZ(18px);
+}
+
+.founder-card-3d .founder-role {
+    margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .founder-card-3d,
+    .founder-card-3d:hover {
+        transform: none;
+    }
+    .founder-3d-glare {
+        display: none;
+    }
 }
 
 .founder-img {
@@ -910,23 +1002,144 @@ section {
     margin: 0 auto;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     .founders-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 720px;
+        margin-left: auto;
+        margin-right: auto;
+        gap: 24px;
+    }
+    .founders-grid .founder-card:nth-child(1) {
+        order: 1;
+    }
+    .founders-grid .founder-card:nth-child(3) {
+        order: 2;
+    }
+    .founders-grid .founder-spotlight-card {
+        order: 3;
+        grid-column: 1 / -1;
+        max-width: 520px;
+        width: 100%;
+        margin: 0 auto;
+    }
+    .founder-img-wrapper {
+        width: 100%;
+        max-width: 220px;
+        height: auto;
+        aspect-ratio: 3 / 4;
+    }
+    .founder-spotlight-img-wrapper {
+        height: auto;
+        aspect-ratio: 4 / 5;
+        max-height: 440px;
+    }
+    .about-essence {
+        margin-top: 56px;
+        padding-top: 48px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about {
+        padding-top: 36px !important;
+        padding-bottom: 60px;
+    }
+    .about-founders .section-header {
+        margin-bottom: 28px;
+    }
+    .founders-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 24px;
+    }
+    .founder-card {
+        padding: 12px 10px 16px;
+        border-radius: 18px;
+    }
+    .founder-card-3d {
+        padding: 10px 10px 16px;
+        box-shadow: 0 12px 26px rgba(74, 59, 50, 0.12), 0 0 0 1px rgba(226, 183, 64, 0.2);
+    }
+    .founder-spotlight-card {
+        padding: 18px 16px 22px;
+        max-width: 100%;
+    }
+    .founder-img-wrapper {
+        max-width: 100%;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 4;
+        border-radius: 76px 76px 14px 14px;
+        margin-bottom: 12px;
+        border-width: 2px;
+        transform: none;
+    }
+    .founder-spotlight-img-wrapper {
+        border-radius: 14px;
+        margin-bottom: 16px;
+        max-height: 400px;
+    }
+    .founder-details h3 {
+        font-size: 1.25rem;
+        margin-bottom: 4px;
+    }
+    .founder-role {
+        font-size: 0.72rem;
+        letter-spacing: 0.5px;
+        line-height: 1.35;
+        margin-bottom: 10px;
+    }
+    .founder-bio {
+        font-size: 0.82rem;
+        line-height: 1.48;
+    }
+    .founder-spotlight-card .founder-details h3 {
+        font-size: 1.45rem;
+    }
+    .founder-spotlight-card .founder-role {
+        font-size: 0.82rem;
+        letter-spacing: 0.8px;
+    }
+    .founder-spotlight-card .founder-bio {
+        font-size: 0.92rem;
+        line-height: 1.55;
+        max-width: 100%;
     }
     .founder-info-overlay {
         opacity: 1;
-        background: linear-gradient(to top, rgba(13, 8, 6, 0.75) 0%, transparent 48%);
-        padding-bottom: 16px;
+        background: linear-gradient(to top, rgba(13, 8, 6, 0.72) 0%, transparent 42%);
+        padding-bottom: 10px;
     }
     .founder-socials {
         transform: translateY(0);
+        gap: 10px;
     }
     .founder-socials .social-icon {
-        width: 40px;
-        height: 40px;
-        font-size: 1rem;
+        width: 34px;
+        height: 34px;
+        font-size: 0.85rem;
+    }
+    .about-essence {
+        margin-top: 44px;
+        padding-top: 40px;
+        gap: 28px;
+    }
+    .about-logo img {
+        max-width: 250px;
+    }
+    .about-text .section-header.left {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .about-text h3 {
+        font-size: 1.45rem;
+        text-align: center;
+        margin-bottom: 14px;
+    }
+    .about-text p {
+        font-size: 0.95rem;
+        margin-bottom: 14px;
     }
 }
 
@@ -3485,7 +3698,7 @@ footer {
         margin-bottom: 40px;
     }
     .about-founders {
-        margin-top: 50px;
+        margin-top: 0;
     }
     .hero-dots {
         bottom: 14px;
@@ -3820,7 +4033,7 @@ a, button, .service-card, .portfolio-card, .filter-btn, summary, .hotspot-pin, .
     background: linear-gradient(90deg, var(--primary-gold), #fff3b0);
     border-radius: 10px;
     transform-origin: left center;
-    animation: heroProgressFill 5s linear forwards;
+    animation: heroProgressFill 6.5s linear forwards;
 }
 
 @keyframes heroProgressFill {
@@ -4058,6 +4271,380 @@ a, button, .service-card, .portfolio-card, .filter-btn, summary, .hotspot-pin, .
         justify-content: center;
     }
 }
+
+/* ==========================================================================
+   AI Concept Preview Info Badge & Native <dialog> Disclaimer
+   ========================================================================== */
+.portfolio-card-trigger {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+.portfolio-card-trigger:focus-visible {
+    outline: 2px solid var(--primary-gold);
+    outline-offset: -3px;
+    border-radius: 15px;
+}
+
+.ai-concept-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(226, 183, 64, 0.55);
+    background: rgba(13, 8, 6, 0.76);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--primary-gold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.ai-concept-badge:hover,
+.ai-concept-badge:focus-visible {
+    background: var(--primary-gold);
+    color: #0d0806;
+    border-color: var(--primary-gold);
+    transform: scale(1.08);
+}
+
+.ai-concept-badge:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.lightbox-ai-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 0 22px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(226, 183, 64, 0.08);
+    border: 1px solid rgba(226, 183, 64, 0.28);
+    color: #f3e5c8;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.lightbox-ai-note[hidden] {
+    display: none;
+}
+
+.lightbox-ai-note i {
+    color: var(--primary-gold);
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.ai-concept-dialog {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: 440px;
+    width: calc(100% - 32px);
+    overflow: visible;
+    color: var(--text-main);
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ai-concept-dialog {
+        transform: scale(0.94);
+    }
+}
+
+.ai-concept-dialog:modal {
+    overscroll-behavior: contain;
+}
+
+.ai-concept-dialog[open] {
+    opacity: 1;
+}
+
+@starting-style {
+    .ai-concept-dialog[open] {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ai-concept-dialog[open] {
+        transform: scale(1);
+    }
+
+    @starting-style {
+        .ai-concept-dialog[open] {
+            transform: scale(0.94);
+        }
+    }
+}
+
+.ai-concept-dialog::backdrop {
+    background-color: rgba(8, 5, 4, 0);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+    transition-property: background-color, display, overlay;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+}
+
+.ai-concept-dialog[open]::backdrop {
+    background-color: rgba(8, 5, 4, 0.72);
+}
+
+@starting-style {
+    .ai-concept-dialog[open]::backdrop {
+        background-color: rgba(8, 5, 4, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ai-concept-dialog,
+    .ai-concept-dialog::backdrop {
+        transition-duration: 0.1s;
+    }
+}
+
+.ai-concept-dialog-card {
+    position: relative;
+    background: linear-gradient(160deg, #1b110c 0%, #120b08 100%);
+    border: 1px solid rgba(226, 183, 64, 0.35);
+    border-radius: 22px;
+    padding: 34px 28px 28px;
+    text-align: center;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+}
+
+.ai-concept-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(226, 183, 64, 0.25);
+    background: rgba(255, 255, 255, 0.05);
+    color: #f9f4ef;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.ai-concept-close:hover,
+.ai-concept-close:focus-visible {
+    background: var(--primary-gold);
+    color: #0d0806;
+    border-color: var(--primary-gold);
+}
+
+.ai-concept-icon {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: rgba(226, 183, 64, 0.14);
+    border: 1px solid rgba(226, 183, 64, 0.4);
+    color: var(--primary-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.ai-concept-eyebrow {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--primary-gold);
+    margin-bottom: 8px;
+}
+
+.ai-concept-dialog-card h2 {
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    line-height: 1.25;
+    color: #f9f4ef;
+    margin: 0 0 8px;
+}
+
+.ai-concept-subtitle {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #e2c98d;
+    margin: 0 0 14px;
+}
+
+.ai-concept-copy {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: #d9cbb8;
+    margin: 0 0 24px;
+}
+
+.ai-concept-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ai-concept-actions form {
+    margin: 0;
+}
+
+.ai-concept-actions .btn {
+    padding: 11px 22px;
+    font-size: 0.88rem;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .ai-concept-badge {
+        width: 40px;
+        height: 40px;
+    }
+    .ai-concept-close {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    .card-photo-nav {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* ==========================================================================
+   Portfolio Multi-Photo Event Card Navigation Controls
+   ========================================================================== */
+.card-photo-nav {
+    position: absolute;
+    top: 103px;
+    z-index: 5;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(226, 183, 64, 0.55);
+    background: rgba(13, 8, 6, 0.76);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--primary-gold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.card-photo-prev {
+    left: 10px;
+}
+
+.card-photo-next {
+    right: 10px;
+}
+
+.card-photo-nav:hover,
+.card-photo-nav:focus-visible {
+    background: var(--primary-gold);
+    color: #0d0806;
+    border-color: var(--primary-gold);
+    transform: scale(1.08);
+}
+
+.card-photo-nav:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.card-photo-counter {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 4;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(13, 8, 6, 0.76);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(226, 183, 64, 0.45);
+    color: #f9f4ef;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    pointer-events: none;
+}
+
+.card-photo-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(13, 8, 6, 0.58);
+    backdrop-filter: blur(6px);
+    pointer-events: none;
+}
+
+.card-photo-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.card-photo-dot.active {
+    width: 16px;
+    border-radius: 4px;
+    background: var(--primary-gold);
+}
+
+.lightbox-photo-caption {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--primary-gold);
+    letter-spacing: 0.4px;
+    margin: -6px 0 12px;
+}
+
+.lightbox-photo-caption[hidden] {
+    display: none;
+}
+
+
 
 
 

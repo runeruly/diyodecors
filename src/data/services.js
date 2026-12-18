@@ -1,6 +1,141 @@
 export const services = [
   {
+    slug: 'pasni',
+    cardTitle: 'Pasni',
+    pageTitle: 'Pasni Decoration | DiyoDecors',
+    h1Prefix: 'Pasni Ceremonies',
+    metaDescription: 'Traditional Pasni (rice-feeding) ceremony decoration in DC, MD & VA. Red & gold stages, thali backdrops, and cultural elegance.',
+    category: 'traditional',
+    icons: ['fa-solid fa-om'],
+    cardDesc: 'Traditional and beautiful decorations honoring the sacred rice-feeding ceremony with cultural elegance.',
+    cardImage: 'assets/images/portfolio/pasni_1_enhanced.webp',
+    cardImageWidth: 1248,
+    cardImageHeight: 832,
+    detailIntro: 'Honor the sacred rice-feeding ceremony with traditional and beautiful decor. DiyoDecors builds grand red-and-gold stages with thali backdrops, cushion seating, and authentic cultural touches that make your baby\'s Pasni unforgettable for family and guests.',
+    included: [
+      'Royal red & gold stage draping with auspicious signage',
+      'Traditional brass accents, marigold garlands & floral styling',
+      'Ceremonial sofa or cushion seating for baby & family',
+      'Coordinated thali display table & warm ambient lighting',
+      'Complete setup & teardown at your home or banquet hall'
+    ],
+    gallery: [
+      'assets/images/portfolio/pasni_2_enhanced.webp',
+      'assets/images/portfolio/pasni_1_enhanced.webp'
+    ],
+    faqSubtitle: 'Answers to the questions pasni ceremonies customers ask us most.',
+    faqs: [
+      {
+        q: 'What is included in a Pasni package?',
+        a: 'Our packages include a decorated stage, thali backdrop, draping, floral accents, seating, and setup on the day.'
+      },
+      {
+        q: 'Do you bring the puja items?',
+        a: 'We provide décor; sacred puja items are typically arranged by the family. We can advise on placement and styling.'
+      },
+      {
+        q: 'Can we add a modern touch to tradition?',
+        a: 'Yes — we blend traditional elements with elegant, contemporary styling to suit your taste.'
+      },
+      {
+        q: 'How long is setup on ceremony day?',
+        a: 'We set up ahead of the ceremony time and are available for adjustments throughout the event.'
+      }
+    ]
+  },
+  {
+    slug: 'graduations',
+    cardTitle: 'Graduations',
+    pageTitle: 'Graduation Decoration | DiyoDecors',
+    h1Prefix: 'Graduations',
+    metaDescription: 'Graduation party decor in DC, MD & VA. Balloon arches, personalized backdrops with year, table settings and cake table styling.',
+    category: 'weddings',
+    icons: ['fa-solid fa-graduation-cap'],
+    cardDesc: 'Stunning balloon arches, custom backdrop signs, and elegant table arrangements to celebrate your major academic milestones.',
+    cardImage: 'assets/images/portfolio/graduation_1_enhanced.webp',
+    cardImageWidth: 864,
+    cardImageHeight: 1152,
+    cardImagePosition: 'center 24%',
+    detailIntro: 'Celebrate a major academic milestone with stunning, personalized graduation decor. DiyoDecors creates custom balloon arches, graduation backdrops featuring the graduate\'s name and year, and elegant table settings that transform your venue and honor the achievement.',
+    included: [
+      'Personalized graduation arch with graduate\'s name & class year',
+      'Custom organic balloon garlands matched to school/university colors',
+      'Elegant guest table styling, centerpieces & favor displays',
+      'Photo-ready milestone props & cake table pedestals',
+      'Complete indoor or outdoor setup & teardown'
+    ],
+    gallery: [
+      'assets/images/portfolio/graduation_2_enhanced.webp',
+      'assets/images/portfolio/graduation_1_enhanced.webp'
+    ],
+    faqSubtitle: 'Answers to the questions graduations customers ask us most.',
+    faqs: [
+      {
+        q: 'Can we personalize with the graduate\'s name?',
+        a: 'Yes! Custom signage with names, year, and school colors is included in our graduation packages.'
+      },
+      {
+        q: 'Do you work with school colors?',
+        a: 'Absolutely — we build your entire palette around your school or university colors.'
+      },
+      {
+        q: 'Can you decorate for outdoor parties?',
+        a: 'We decorate indoors and outdoors across DC, MD, and VA, adapting to weather and space.'
+      },
+      {
+        q: 'How far ahead should we book?',
+        a: 'Graduation season fills quickly. We recommend booking 4-6 weeks in advance.'
+      }
+    ]
+  },
+  {
+    slug: 'gunyo-cholo',
+    cardTitle: 'Gunyo Cholo',
+    pageTitle: 'Gunyo Cholo Decoration | DiyoDecors',
+    h1Prefix: 'Gunyo Cholo',
+    metaDescription: 'Traditional Gunyo Cholo coming-of-age ceremony decor in DC, MD & VA. Vibrant red, green & gold backdrops and cultural styling.',
+    category: 'traditional',
+    icons: ['fa-solid fa-child'],
+    cardDesc: 'Beautiful, culturally rich setups featuring vibrant red, green, and gold colors for the traditional coming-of-age ceremony.',
+    cardImage: 'assets/images/portfolio/gunyo_cholo_1_enhanced.webp',
+    cardImageWidth: 864,
+    cardImageHeight: 1152,
+    cardImagePosition: 'center 46%',
+    detailIntro: 'Celebrate the traditional coming-of-age ceremony with beautiful, culturally rich decor. DiyoDecors creates vibrant red, green, and gold setups with elegant fabric drapery, floral backdrops, and photo areas that honor this cherished tradition.',
+    included: [
+      'Traditional red, green & gold fabric stage drapery',
+      'Cultural motifs, brass accents & marigold floral garlands',
+      'Ceremonial seating & gift/jewelry presentation display',
+      'Custom photo booth backdrop for family & guests',
+      'Complete setup & teardown at your home or banquet hall'
+    ],
+    gallery: [
+      'assets/images/portfolio/gunyo_cholo_1_enhanced.webp',
+      'assets/images/portfolio/gunyo_cholo_2_enhanced.webp'
+    ],
+    faqSubtitle: 'Answers to the questions gunyo cholo customers ask us most.',
+    faqs: [
+      {
+        q: 'What colors are traditional for Gunyo Cholo?',
+        a: 'Red, green, and gold are the classic ceremonial colors — and we love bringing them to life with rich fabrics and florals.'
+      },
+      {
+        q: 'Do you provide cultural props and décor?',
+        a: 'Yes, including traditional fabrics, jewelry display areas, and festive accents.'
+      },
+      {
+        q: 'Can you decorate our home or a hall?',
+        a: 'We work in homes and banquet halls throughout the DMV area.'
+      },
+      {
+        q: 'How do we get a quote?',
+        a: 'Message us with your date, venue, and guest count, and we\'ll share a tailored proposal within 24 hours.'
+      }
+    ]
+  },
+  {
     slug: 'weddings',
+    isAiConcept: true,
     cardTitle: 'Weddings',
     pageTitle: 'Wedding Decoration | DiyoDecors',
     h1Prefix: 'Weddings',
@@ -45,6 +180,7 @@ export const services = [
   },
   {
     slug: 'birthdays',
+    isAiConcept: true,
     cardTitle: 'Birthdays',
     pageTitle: 'Birthday Party Decoration | DiyoDecors',
     h1Prefix: 'Birthdays',
@@ -89,6 +225,7 @@ export const services = [
   },
   {
     slug: 'babyshower',
+    isAiConcept: true,
     cardTitle: 'Baby Shower',
     pageTitle: 'Baby Shower Decoration | DiyoDecors',
     h1Prefix: 'Baby Showers',
@@ -133,6 +270,7 @@ export const services = [
   },
   {
     slug: 'gender-reveal',
+    isAiConcept: true,
     cardTitle: 'Gender Reveal',
     pageTitle: 'Gender Reveal Decoration | DiyoDecors',
     h1Prefix: 'Gender Reveals',
@@ -176,95 +314,8 @@ export const services = [
     ]
   },
   {
-    slug: 'graduations',
-    cardTitle: 'Graduations',
-    pageTitle: 'Graduation Decoration | DiyoDecors',
-    h1Prefix: 'Graduations',
-    metaDescription: 'Graduation party decor in DC, MD & VA. Balloon arches, personalized backdrops with year, table settings and cake table styling.',
-    category: 'weddings',
-    icons: ['fa-solid fa-graduation-cap'],
-    cardDesc: 'Stunning balloon arches, custom backdrop signs, and elegant table arrangements to celebrate your major academic milestones.',
-    cardImage: 'assets/images/portfolio/graduation_1_enhanced.webp',
-    cardImageWidth: 800,
-    cardImageHeight: 800,
-    detailIntro: 'Celebrate a major academic milestone with stunning, personalized graduation decor. DiyoDecors creates custom balloon arches, graduation backdrops featuring the graduate\'s name and year, and elegant table settings that transform your venue and honor the achievement.',
-    included: [
-      'Personalized graduation arch with graduate\'s name & class year',
-      'Custom organic balloon garlands matched to school/university colors',
-      'Elegant guest table styling, centerpieces & favor displays',
-      'Photo-ready milestone props & cake table pedestals',
-      'Complete indoor or outdoor setup & teardown'
-    ],
-    gallery: [
-      'assets/images/portfolio/graduation_2_enhanced.webp',
-      'assets/images/portfolio/graduation_1_enhanced.webp'
-    ],
-    faqSubtitle: 'Answers to the questions graduations customers ask us most.',
-    faqs: [
-      {
-        q: 'Can we personalize with the graduate\'s name?',
-        a: 'Yes! Custom signage with names, year, and school colors is included in our graduation packages.'
-      },
-      {
-        q: 'Do you work with school colors?',
-        a: 'Absolutely — we build your entire palette around your school or university colors.'
-      },
-      {
-        q: 'Can you decorate for outdoor parties?',
-        a: 'We decorate indoors and outdoors across DC, MD, and VA, adapting to weather and space.'
-      },
-      {
-        q: 'How far ahead should we book?',
-        a: 'Graduation season fills quickly. We recommend booking 4-6 weeks in advance.'
-      }
-    ]
-  },
-  {
-    slug: 'pasni',
-    cardTitle: 'Pasni',
-    pageTitle: 'Pasni Decoration | DiyoDecors',
-    h1Prefix: 'Pasni Ceremonies',
-    metaDescription: 'Traditional Pasni (rice-feeding) ceremony decoration in DC, MD & VA. Red & gold stages, thali backdrops, and cultural elegance.',
-    category: 'traditional',
-    icons: ['fa-solid fa-om'],
-    cardDesc: 'Traditional and beautiful decorations honoring the sacred rice-feeding ceremony with cultural elegance.',
-    cardImage: 'assets/images/portfolio/pasni_1_enhanced.webp',
-    cardImageWidth: 1024,
-    cardImageHeight: 1024,
-    detailIntro: 'Honor the sacred rice-feeding ceremony with traditional and beautiful decor. DiyoDecors builds grand red-and-gold stages with thali backdrops, cushion seating, and authentic cultural touches that make your baby\'s Pasni unforgettable for family and guests.',
-    included: [
-      'Royal red & gold stage draping with auspicious signage',
-      'Traditional brass accents, marigold garlands & floral styling',
-      'Ceremonial sofa or cushion seating for baby & family',
-      'Coordinated thali display table & warm ambient lighting',
-      'Complete setup & teardown at your home or banquet hall'
-    ],
-    gallery: [
-      'assets/images/portfolio/pasni_2_enhanced.webp',
-      'assets/images/portfolio/pasni_1_enhanced.webp'
-    ],
-    faqSubtitle: 'Answers to the questions pasni ceremonies customers ask us most.',
-    faqs: [
-      {
-        q: 'What is included in a Pasni package?',
-        a: 'Our packages include a decorated stage, thali backdrop, draping, floral accents, seating, and setup on the day.'
-      },
-      {
-        q: 'Do you bring the puja items?',
-        a: 'We provide décor; sacred puja items are typically arranged by the family. We can advise on placement and styling.'
-      },
-      {
-        q: 'Can we add a modern touch to tradition?',
-        a: 'Yes — we blend traditional elements with elegant, contemporary styling to suit your taste.'
-      },
-      {
-        q: 'How long is setup on ceremony day?',
-        a: 'We set up ahead of the ceremony time and are available for adjustments throughout the event.'
-      }
-    ]
-  },
-  {
     slug: 'bartabanda',
+    isAiConcept: true,
     cardTitle: 'Bartabanda',
     pageTitle: 'Bartabanda Decoration | DiyoDecors',
     h1Prefix: 'Bartabanda',
@@ -308,51 +359,8 @@ export const services = [
     ]
   },
   {
-    slug: 'gunyo-cholo',
-    cardTitle: 'Gunyo Cholo',
-    pageTitle: 'Gunyo Cholo Decoration | DiyoDecors',
-    h1Prefix: 'Gunyo Cholo',
-    metaDescription: 'Traditional Gunyo Cholo coming-of-age ceremony decor in DC, MD & VA. Vibrant red, green & gold backdrops and cultural styling.',
-    category: 'traditional',
-    icons: ['fa-solid fa-child'],
-    cardDesc: 'Beautiful, culturally rich setups featuring vibrant red, green, and gold colors for the traditional coming-of-age ceremony.',
-    cardImage: 'assets/images/service-gunyo-cholo.webp',
-    cardImageWidth: 800,
-    cardImageHeight: 800,
-    detailIntro: 'Celebrate the traditional coming-of-age ceremony with beautiful, culturally rich decor. DiyoDecors creates vibrant red, green, and gold setups with elegant fabric drapery, floral backdrops, and photo areas that honor this cherished tradition.',
-    included: [
-      'Traditional red, green & gold fabric stage drapery',
-      'Cultural motifs, brass accents & marigold floral garlands',
-      'Ceremonial seating & gift/jewelry presentation display',
-      'Custom photo booth backdrop for family & guests',
-      'Complete setup & teardown at your home or banquet hall'
-    ],
-    gallery: [
-      'assets/images/service-birthday.webp',
-      'assets/images/service-gunyo-cholo.webp'
-    ],
-    faqSubtitle: 'Answers to the questions gunyo cholo customers ask us most.',
-    faqs: [
-      {
-        q: 'What colors are traditional for Gunyo Cholo?',
-        a: 'Red, green, and gold are the classic ceremonial colors — and we love bringing them to life with rich fabrics and florals.'
-      },
-      {
-        q: 'Do you provide cultural props and décor?',
-        a: 'Yes, including traditional fabrics, jewelry display areas, and festive accents.'
-      },
-      {
-        q: 'Can you decorate our home or a hall?',
-        a: 'We work in homes and banquet halls throughout the DMV area.'
-      },
-      {
-        q: 'How do we get a quote?',
-        a: 'Message us with your date, venue, and guest count, and we\'ll share a tailored proposal within 24 hours.'
-      }
-    ]
-  },
-  {
     slug: 'diwali',
+    isAiConcept: true,
     cardTitle: 'Diwali & Festivals',
     pageTitle: 'Diwali Decoration | DiyoDecors',
     h1Prefix: 'Diwali & Festivals',
@@ -397,6 +405,7 @@ export const services = [
   },
   {
     slug: 'pujas',
+    isAiConcept: true,
     cardTitle: 'Special Pujas',
     pageTitle: 'Puja Decoration | DiyoDecors',
     h1Prefix: 'Special Pujas',
@@ -441,6 +450,7 @@ export const services = [
   },
   {
     slug: 'anniversaries',
+    isAiConcept: true,
     cardTitle: 'Anniversaries',
     pageTitle: 'Anniversary Decoration | DiyoDecors',
     h1Prefix: 'Anniversaries',
@@ -485,6 +495,7 @@ export const services = [
   },
   {
     slug: 'dance',
+    isAiConcept: true,
     cardTitle: 'Dance Choreography',
     pageTitle: 'Dance Choreography | DiyoDecors',
     h1Prefix: 'Dance Choreography',

@@ -17,9 +17,68 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <!-- About Section -->
     <section class="about" style="padding-top: 60px;">
-        <div class="about-grid">
+        <!-- Founders Section (Top) -->
+        <div class="about-founders">
+            <div class="section-header">
+                <span class="editorial-pretitle dark-pretitle">Creative Leadership</span>
+                <h2>Meet the <span class="text-gold editorial-italic">Founders</span></h2>
+                <p>The creative visionaries crafting unforgettable luxury decorations</p>
+            </div>
+            <div class="founders-grid">
+                <!-- Founder 1: Umana -->
+                <div class="founder-card founder-card-3d">
+                    <div class="founder-img-wrapper">
+                        <img src="assets/images/umana.webp" width="400" height="533" alt="Umana - Co-Founder" class="founder-img" decoding="async">
+                        <div class="founder-3d-glare" aria-hidden="true"></div>
+                        <div class="founder-info-overlay">
+                            <div class="founder-socials">
+                                <a href="tel:+13012817165" class="social-icon" title="Call Umana" aria-label="Call Umana"><i class="fas fa-phone" aria-hidden="true"></i></a>
+                                <a href="mailto:contact@diyodecors.com" class="social-icon" title="Email Umana" aria-label="Email Umana"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="founder-details">
+                        <h3>Umana</h3>
+                        <span class="founder-role">Co-Founder &amp; Creative Director</span>
+                    </div>
+                </div>
+
+                <!-- Center Spotlight: Co-Founders Together on Stage -->
+                <div class="founder-card founder-spotlight-card">
+                    <div class="founder-spotlight-img-wrapper">
+                        <img src="assets/images/founders-pasni.webp" width="832" height="1248" alt="Co-founders Umana and Deepa seated together on a traditional red and gold Pasni ceremony stage" class="founder-spotlight-img" decoding="async">
+                    </div>
+                    <div class="founder-details">
+                        <h3>Crafted Together</h3>
+                        <span class="founder-role">Behind the Designs</span>
+                        <p class="founder-bio">From sacred Nepalese Pasni stages to milestone celebrations across DC, MD &amp; VA, Umana and Deepa bring hands-on artistry and heart to every event.</p>
+                    </div>
+                </div>
+
+                <!-- Founder 2: Deepa -->
+                <div class="founder-card founder-card-3d">
+                    <div class="founder-img-wrapper">
+                        <img src="assets/images/deepa.webp" width="600" height="800" alt="Deepa - Co-Founder" class="founder-img" decoding="async">
+                        <div class="founder-3d-glare" aria-hidden="true"></div>
+                        <div class="founder-info-overlay">
+                            <div class="founder-socials">
+                                <a href="tel:+12403967635" class="social-icon" title="Call Deepa" aria-label="Call Deepa"><i class="fas fa-phone" aria-hidden="true"></i></a>
+                                <a href="mailto:contact@diyodecors.com" class="social-icon" title="Email Deepa" aria-label="Email Deepa"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="founder-details">
+                        <h3>Deepa</h3>
+                        <span class="founder-role">Co-Founder &amp; Lead Designer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- The Diyo Essence (Logo & Story Together) -->
+        <div class="about-grid about-essence">
             <div class="about-logo">
-                <img src="assets/images/logo-hq.webp" width="1024" height="1024" alt="DiyoDecors Signature Logo" decoding="async">
+                <img src="assets/images/logo-hq.webp" width="1024" height="1024" alt="DiyoDecors Signature Logo" loading="lazy" decoding="async">
             </div>
             <div class="about-text">
                 <div class="section-header left">
@@ -35,52 +94,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     ordinary venues into magical settings. Whether it's the grandeur of a wedding or the intimate joy of
                     a baby shower, we craft atmospheres that leave lasting impressions. We proudly serve the Washington
                     DC, Maryland, and Virginia area.</p>
-            </div>
-        </div>
-
-        <!-- Founders Subsection -->
-        <div class="about-founders">
-            <div class="section-header">
-                <span class="editorial-pretitle dark-pretitle">Creative Leadership</span>
-                <h2>Meet the <span class="text-gold editorial-italic">Founders</span></h2>
-                <p>The creative visionaries crafting unforgettable luxury decorations</p>
-            </div>
-            <div class="founders-grid">
-                <!-- Founder 1: Umana -->
-                <div class="founder-card">
-                    <div class="founder-img-wrapper">
-                        <img src="assets/images/umana.webp" width="400" height="533" alt="Umana - Co-Founder" class="founder-img" loading="lazy" decoding="async">
-                        <div class="founder-info-overlay">
-                            <div class="founder-socials">
-                                <a href="tel:+13012817165" class="social-icon" title="Call Umana" aria-label="Call Umana"><i class="fas fa-phone" aria-hidden="true"></i></a>
-                                <a href="mailto:contact@diyodecors.com" class="social-icon" title="Email Umana" aria-label="Email Umana"><i class="fas fa-envelope" aria-hidden="true"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="founder-details">
-                        <h3>Umana</h3>
-                        <span class="founder-role">Co-Founder &amp; Creative Director</span>
-                        <p class="founder-bio">Brings elegant styling, luxury color palettes, and a keen eye for fine details to craft breathtaking event atmospheres.</p>
-                    </div>
-                </div>
-
-                <!-- Founder 2: Deepa -->
-                <div class="founder-card">
-                    <div class="founder-img-wrapper">
-                        <img src="assets/images/deepa.webp" width="400" height="517" alt="Deepa - Co-Founder" class="founder-img" loading="lazy" decoding="async">
-                        <div class="founder-info-overlay">
-                            <div class="founder-socials">
-                                <a href="tel:+12403967635" class="social-icon" title="Call Deepa" aria-label="Call Deepa"><i class="fas fa-phone" aria-hidden="true"></i></a>
-                                <a href="mailto:contact@diyodecors.com" class="social-icon" title="Email Deepa" aria-label="Email Deepa"><i class="fas fa-envelope" aria-hidden="true"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="founder-details">
-                        <h3>Deepa</h3>
-                        <span class="founder-role">Co-Founder &amp; Lead Designer</span>
-                        <p class="founder-bio">Specializes in structural execution, authentic cultural backdrops, and coordinating perfect arrangements for ceremonies.</p>
-                    </div>
-                </div>
             </div>
         </div>
     </section>

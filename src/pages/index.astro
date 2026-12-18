@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LuxuryMarquee from '../components/LuxuryMarquee.astro';
 import HotspotShowcase from '../components/HotspotShowcase.astro';
+import AiConceptDialog from '../components/AiConceptDialog.astro';
 import { services } from '../data/services.js';
 ---
 <BaseLayout
@@ -17,9 +18,9 @@ import { services } from '../data/services.js';
     <section class="hero" id="home" aria-label="DiyoDecors hero">
         <div class="hero-slider">
             <div class="hero-slide active" style="background-image: url('assets/images/hero/pasni_1_enhanced-wide.webp');"></div>
-            <div class="hero-slide" data-bg="assets/images/hero/hero-wedding-wide.webp"></div>
-            <div class="hero-slide" data-bg="assets/images/hero/service-gunyo-cholo-wide.webp"></div>
-            <div class="hero-slide" data-bg="assets/images/hero/service-diwali-wide.webp"></div>
+            <div class="hero-slide" data-bg="assets/images/hero/graduation_1_enhanced-wide.webp"></div>
+            <div class="hero-slide" data-bg="assets/images/hero/pasni_2_enhanced-wide.webp"></div>
+            <div class="hero-slide" data-bg="assets/images/hero/gunyo_cholo_1_enhanced-wide.webp"></div>
         </div>
         <div class="hero-overlay"></div>
         <div class="floating-diyos"></div>
@@ -114,7 +115,20 @@ import { services } from '../data/services.js';
                 {services.map((svc) => (
                     <div class="service-card spotlight-card" data-service-category={svc.category}>
                         <div class="service-img">
-                            <img src={svc.cardImage} width={svc.cardImageWidth} height={svc.cardImageHeight} alt={`${svc.cardTitle} Decoration`} loading="lazy" decoding="async">
+                            <img src={svc.cardImage} width={svc.cardImageWidth} height={svc.cardImageHeight} style={svc.cardImagePosition ? `object-position: ${svc.cardImagePosition};` : undefined} alt={`${svc.cardTitle} Decoration`} loading="lazy" decoding="async">
+                            {svc.isAiConcept && (
+                                <button
+                                    type="button"
+                                    class="ai-concept-badge"
+                                    data-ai-concept={svc.cardTitle}
+                                    data-ai-service={svc.slug}
+                                    aria-haspopup="dialog"
+                                    aria-label={`Concept preview info for ${svc.cardTitle}`}
+                                    title="Concept preview info"
+                                >
+                                    <i class="fas fa-info" aria-hidden="true"></i>
+                                </button>
+                            )}
                         </div>
                         <div class="service-content">
                             <div class="service-icon">
@@ -181,4 +195,5 @@ import { services } from '../data/services.js';
             consultation.</p>
         <a href="contact" class="btn btn-primary">Book a Free Consultation</a>
     </section>
+    <AiConceptDialog />
 </BaseLayout>

@@ -413,7 +413,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const startHeroTimer = () => {
             heroInterval = setInterval(() => {
                 setHeroSlide(currentHeroSlide + 1);
-            }, 5000);
+            }, 6500);
         };
 
         const resetHeroTimer = () => {
@@ -681,7 +681,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const lightboxBookBtn = document.getElementById('lightboxBookBtn');
 
         let currentLightboxIndex = 0;
-        let visibleCards = [];
+        let visibleSlides = [];
 
         const serviceParamMap = {
             'traditional': 'pasni',
@@ -690,24 +690,84 @@ document.addEventListener('DOMContentLoaded', () => {
             'birthdays': 'birthdays'
         };
 
-        const updateVisibleCards = () => {
-            visibleCards = Array.from(portfolioCards).filter(card => card.style.display !== 'none');
+        const getCardPhotos = (card) => {
+            const raw = card.getAttribute('data-photos');
+            if (raw) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                } catch {}
+            }
+            return [{
+                src: card.getAttribute('data-image') || '',
+                caption: '',
+                pos: ''
+            }];
         };
 
-        const openLightbox = (cardIndex) => {
-            updateVisibleCards();
-            if (visibleCards.length === 0) return;
+        const setCardPhoto = (card, nextIndex) => {
+            const photos = getCardPhotos(card);
+            if (photos.length <= 1) return;
+            const idx = (nextIndex + photos.length) % photos.length;
+            const photo = photos[idx];
+            card.dataset.activePhoto = String(idx);
 
-            currentLightboxIndex = cardIndex;
-            const targetCard = visibleCards[currentLightboxIndex] || visibleCards[0];
+            const img = card.querySelector('.portfolio-img-wrap img');
+            if (img && photo.src) {
+                img.src = photo.src;
+                img.alt = photo.caption || card.getAttribute('data-title') || 'Portfolio Image';
+                img.style.objectPosition = photo.pos || 'center center';
+            }
+            const counter = card.querySelector('.card-photo-counter');
+            if (counter) counter.textContent = `${idx + 1} / ${photos.length}`;
+
+            const dots = card.querySelectorAll('.card-photo-dot');
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === idx));
+        };
+
+        const buildVisibleSlides = () => {
+            visibleSlides = [];
+            portfolioCards.forEach((card) => {
+                if (card.style.display === 'none') return;
+                const photos = getCardPhotos(card);
+                photos.forEach((photo, photoIndex) => {
+                    visibleSlides.push({ card, photo, photoIndex, photoCount: photos.length });
+                });
+            });
+        };
+
+        const openLightbox = (slideIndex) => {
+            buildVisibleSlides();
+            if (visibleSlides.length === 0) return;
+
+            currentLightboxIndex = (slideIndex + visibleSlides.length) % visibleSlides.length;
+            const current = visibleSlides[currentLightboxIndex] || visibleSlides[0];
+            const targetCard = current.card;
             const cardTitle = targetCard.getAttribute('data-title') || '';
 
             if (lightboxImage) {
-                lightboxImage.src = targetCard.getAttribute('data-image') || '';
-                lightboxImage.alt = cardTitle ? `${cardTitle} portfolio decoration` : 'Portfolio Image';
+                lightboxImage.src = current.photo.src || targetCard.getAttribute('data-image') || '';
+                lightboxImage.alt = current.photo.caption || (cardTitle ? `${cardTitle} portfolio decoration` : 'Portfolio Image');
+                lightboxImage.style.objectPosition = current.photo.pos || 'center center';
             }
-            if (lightboxTag) lightboxTag.textContent = targetCard.querySelector('.portfolio-tag')?.textContent || 'Event';
+            if (lightboxTag) {
+                const rawTag = targetCard.querySelector('.portfolio-tag')?.textContent || 'Event';
+                lightboxTag.textContent = rawTag.split('•')[0].trim();
+            }
             if (lightboxTitle) lightboxTitle.textContent = cardTitle;
+
+            const lightboxPhotoCaption = document.getElementById('lightboxPhotoCaption');
+            if (lightboxPhotoCaption) {
+                if (current.photoCount > 1) {
+                    const captionSuffix = current.photo.caption ? ` \u2022 ${current.photo.caption}` : '';
+                    lightboxPhotoCaption.textContent = `Photo ${current.photoIndex + 1} of ${current.photoCount}${captionSuffix}`;
+                    lightboxPhotoCaption.hidden = false;
+                } else {
+                    lightboxPhotoCaption.textContent = '';
+                    lightboxPhotoCaption.hidden = true;
+                }
+            }
+
             if (lightboxLocation) {
                 lightboxLocation.textContent = '';
                 const pinIcon = document.createElement('i');
@@ -717,9 +777,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 lightboxLocation.appendChild(document.createTextNode(` ${targetCard.getAttribute('data-location') || ''}`));
             }
             if (lightboxDesc) lightboxDesc.textContent = targetCard.getAttribute('data-desc') || '';
+            const lightboxAiNote = document.getElementById('lightboxAiNote');
+            if (lightboxAiNote) {
+                lightboxAiNote.hidden = targetCard.getAttribute('data-ai-concept') !== 'true';
+            }
 
             const category = targetCard.getAttribute('data-category') || '';
-            const serviceParam = serviceParamMap[category];
+            const serviceParam = targetCard.getAttribute('data-service') || serviceParamMap[category];
             if (lightboxBookBtn) {
                 lightboxBookBtn.href = serviceParam ? `contact?service=${serviceParam}` : 'contact';
             }
@@ -757,13 +821,35 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         portfolioCards.forEach((card) => {
-            card.addEventListener('click', () => {
-                updateVisibleCards();
-                const indexInVisible = visibleCards.indexOf(card);
-                openLightbox(indexInVisible >= 0 ? indexInVisible : 0);
+            const prevBtn = card.querySelector('.card-photo-prev');
+            const nextBtn = card.querySelector('.card-photo-next');
+            if (prevBtn) {
+                prevBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const cur = Number(card.dataset.activePhoto || 0);
+                    setCardPhoto(card, cur - 1);
+                });
+            }
+            if (nextBtn) {
+                nextBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const cur = Number(card.dataset.activePhoto || 0);
+                    setCardPhoto(card, cur + 1);
+                });
+            }
+
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('.ai-concept-badge, .card-photo-nav')) return;
+                buildVisibleSlides();
+                const activePhotoIdx = Number(card.dataset.activePhoto || 0);
+                const targetSlideIdx = visibleSlides.findIndex(
+                    (s) => s.card === card && s.photoIndex === activePhotoIdx
+                );
+                openLightbox(targetSlideIdx >= 0 ? targetSlideIdx : 0);
             });
 
             card.addEventListener('keydown', (e) => {
+                if (e.target.closest('.ai-concept-badge, .card-photo-nav')) return;
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
                     card.click();
@@ -776,18 +862,16 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lightboxPrev) {
             lightboxPrev.addEventListener('click', (e) => {
                 e.stopPropagation();
-                updateVisibleCards();
-                const prevIndex = (currentLightboxIndex - 1 + visibleCards.length) % visibleCards.length;
-                openLightbox(prevIndex);
+                buildVisibleSlides();
+                openLightbox(currentLightboxIndex - 1);
             });
         }
 
         if (lightboxNext) {
             lightboxNext.addEventListener('click', (e) => {
                 e.stopPropagation();
-                updateVisibleCards();
-                const nextIndex = (currentLightboxIndex + 1) % visibleCards.length;
-                openLightbox(nextIndex);
+                buildVisibleSlides();
+                openLightbox(currentLightboxIndex + 1);
             });
         }
 
@@ -1199,6 +1283,106 @@ document.addEventListener('DOMContentLoaded', () => {
             }, { passive: true });
         }
         applyVisualScroll(window.scrollY);
+    }
+
+    // AI Concept Preview Disclaimer Native <dialog>
+    const aiDialog = document.getElementById('aiConceptDialog');
+    const aiBadges = document.querySelectorAll('.ai-concept-badge');
+    if (aiDialog && aiBadges.length > 0) {
+        const aiSubtitle = document.getElementById('aiConceptSubtitle');
+        const aiBookBtn = document.getElementById('aiConceptBookBtn');
+        const aiCloseBtn = aiDialog.querySelector('.ai-concept-close');
+
+        const openAiDialog = (badge) => {
+            const label = badge.getAttribute('data-ai-concept') || '';
+            const svc = badge.getAttribute('data-ai-service') || '';
+            if (aiSubtitle) {
+                aiSubtitle.textContent = label ? `Shown for: ${label}` : '';
+                aiSubtitle.hidden = !label;
+            }
+            if (aiBookBtn) {
+                aiBookBtn.href = svc ? `contact?service=${svc}` : 'contact';
+            }
+            if (typeof aiDialog.showModal === 'function') {
+                if (!aiDialog.open) aiDialog.showModal();
+            } else {
+                aiDialog.setAttribute('open', '');
+            }
+            if (lenis) lenis.stop();
+        };
+
+        const closeAiDialog = () => {
+            if (typeof aiDialog.close === 'function' && aiDialog.open) {
+                aiDialog.close();
+            } else {
+                aiDialog.removeAttribute('open');
+                if (lenis) lenis.start();
+            }
+        };
+
+        aiBadges.forEach((badge) => {
+            badge.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openAiDialog(badge);
+            });
+        });
+
+        if (aiCloseBtn) aiCloseBtn.addEventListener('click', closeAiDialog);
+
+        aiDialog.addEventListener('close', () => {
+            if (lenis) lenis.start();
+        });
+
+        // Light-dismiss fallback for browsers without closedby="any" (e.g., Safari)
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+            const isOutsideDialog = (e) => {
+                const r = aiDialog.getBoundingClientRect();
+                return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+            };
+            let pressedOutside = false;
+            aiDialog.addEventListener('pointerdown', (e) => {
+                pressedOutside = isOutsideDialog(e);
+            });
+            aiDialog.addEventListener('pointerup', (e) => {
+                if (pressedOutside && isOutsideDialog(e)) closeAiDialog();
+            });
+        }
+    }
+
+    // Interactive 3D Perspective Tilt + Warm Gold Glare on Founder Portrait Cards
+    const founder3dCards = document.querySelectorAll('.founder-card-3d');
+    const foundersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const foundersSupportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (founder3dCards.length > 0 && !foundersReducedMotion && foundersSupportsHover) {
+        founder3dCards.forEach((card) => {
+            let rafId = null;
+
+            card.addEventListener('pointermove', (e) => {
+                if (rafId) cancelAnimationFrame(rafId);
+                rafId = requestAnimationFrame(() => {
+                    const rect = card.getBoundingClientRect();
+                    const px = (e.clientX - rect.left) / rect.width;
+                    const py = (e.clientY - rect.top) / rect.height;
+                    const maxTilt = 7.5;
+                    const rotateY = ((px - 0.5) * 2 * maxTilt).toFixed(2);
+                    const rotateX = ((0.5 - py) * 2 * maxTilt).toFixed(2);
+
+                    card.style.setProperty('--tilt-x', `${rotateX}deg`);
+                    card.style.setProperty('--tilt-y', `${rotateY}deg`);
+                    card.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
+                    card.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
+                    card.style.setProperty('--glare-opacity', '1');
+                });
+            });
+
+            card.addEventListener('pointerleave', () => {
+                if (rafId) cancelAnimationFrame(rafId);
+                card.style.setProperty('--tilt-x', '0deg');
+                card.style.setProperty('--tilt-y', '0deg');
+                card.style.setProperty('--glare-opacity', '0');
+            });
+        });
     }
 });
 
